@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: pnpm
+      # pnpm comes from corepack (the version in package.json), so only GitHub's own actions are used.
+      - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter docs build
       - uses: actions/upload-pages-artifact@v5
