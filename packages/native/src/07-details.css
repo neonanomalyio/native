@@ -1,0 +1,104 @@
+/*
+ * <details>/<summary>. Give several <details> the same name="" and the
+ * browser makes them an exclusive accordion: opening one closes the others.
+ * Find-in-page opens a closed panel that contains a match.
+ */
+@layer native.patterns {
+  /* Details: hairline rows, like an accordion list. */
+  details {
+    border-block-end: 1px solid var(--border);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: var(--radius);
+    padding: var(--space) 0;
+    min-block-size: var(--control);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+  summary::-webkit-details-marker { display: none; }
+  /* A chevron (Phosphor caret-down) that turns over when the panel opens. */
+  summary::after {
+    content: "";
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--duration) ease-out;
+  }
+  details[open] > summary::after { rotate: 180deg; }
+  summary:hover { text-decoration-line: underline; }
+
+  details > :not(summary) {
+    margin-inline: 0;
+  }
+  details > :not(summary):first-of-type { margin-block-start: 0; }
+  details > :last-child:not(summary) { margin-block-end: var(--space); }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duration) ease-out,
+      content-visibility var(--duration) allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+}
+
+/*
+ * Tabs with no script: exclusive <details name> laid out as a tab row.
+ * The summaries line up as tabs; the open panel shows underneath. The
+ * selected tab is styled from details[open], which the browser keeps in sync.
+ */
+@layer native.patterns {
+  [data-layout~="tabs"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    margin-block-end: var(--space-xl);
+  }
+  [data-layout~="tabs"] > details {
+    display: contents;
+  }
+  /* The summaries sit on a muted track; the open one is raised. */
+  [data-layout~="tabs"] > details > summary {
+    order: 0;
+    font-weight: 500;
+    font-size: var(--small);
+    color: var(--muted);
+    min-block-size: calc(var(--control) - 6px);
+    padding: var(--space-2xs) var(--space);
+    margin-block: 3px;
+    border: 1px solid transparent;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 3px var(--surface);
+    text-decoration-line: none;
+  }
+  [data-layout~="tabs"] > details:first-child > summary { margin-inline-start: 3px; }
+  [data-layout~="tabs"] > details > summary::after { content: none; }
+  [data-layout~="tabs"] > details > summary:hover { color: var(--fg); }
+  [data-layout~="tabs"] > details[open] > summary {
+    color: var(--fg);
+    background: light-dark(var(--bg), oklch(1 0 0 / 7%));
+    border-color: light-dark(transparent, var(--border));
+    box-shadow: 0 0 0 3px var(--surface), 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  [data-layout~="tabs"] > details::details-content {
+    order: 1;
+    flex: 0 0 100%;
+    block-size: auto;
+    transition: none;
+    padding-block-start: var(--space-lg);
+  }
+  [data-layout~="tabs"] > details:not([open])::details-content { display: none; }
+  [data-layout~="tabs"] > details { border: 0; }
+  [data-layout~="tabs"] > details > :not(summary) { margin-inline: 0; }
+}

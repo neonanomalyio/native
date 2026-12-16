@@ -1,0 +1,84 @@
+/*
+ * <select>. Works everywhere as a normal select. Where the browser supports
+ * appearance: base-select, the button and picker become fully stylable,
+ * and <option> can hold rich content. Always keep real text in each option.
+ */
+@layer native.patterns {
+  select {
+    cursor: pointer;
+  }
+
+  @supports (appearance: base-select) {
+    select:not([multiple], [size]),
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select:not([multiple], [size]) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space);
+    }
+    /* The chevron is Phosphor's caret-down (icons/caret-down.svg, MIT), used as a mask so it takes the text color. */
+    select::picker-icon {
+      content: "";
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex: none;
+      background: var(--muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: rotate var(--duration) ease-out;
+    }
+    select:open::picker-icon { rotate: 180deg; }
+
+    ::picker(select) {
+      color: var(--fg);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-xs);
+      margin-block: var(--space-xs);
+      box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2);
+    }
+
+    option {
+      display: flex;
+      align-items: center;
+      gap: var(--space);
+      padding: var(--space-xs) var(--space);
+      border-radius: var(--radius);
+    }
+    option:is(:hover, :focus-visible) {
+      background: var(--surface);
+      outline: none;
+    }
+    option:checked { font-weight: 600; }
+    /* Phosphor check for the selected option. */
+    option::checkmark {
+      content: "" / "";
+      inline-size: 1rem;
+      block-size: 1rem;
+      background: var(--accent);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    option:disabled { opacity: 0.55; }
+  }
+}
+
+@layer native.patterns {
+  /* Listbox: select with multiple or size draws an always-open list. */
+  select:is([multiple], [size]) {
+    padding: var(--space-xs);
+    overflow-y: auto;
+  }
+  select:is([multiple], [size]) option {
+    padding: var(--space-xs) var(--space);
+    border-radius: var(--radius);
+  }
+  optgroup {
+    font-weight: 600;
+    color: var(--muted);
+  }
+  optgroup option { color: var(--fg); font-weight: 400; }
+}

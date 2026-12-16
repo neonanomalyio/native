@@ -1,0 +1,235 @@
+/* Text-level and embedded elements beyond the basics. */
+@layer native.base {
+  /* Page header: a heading with its subtitle. */
+  hgroup > :is(h1, h2, h3, h4, h5, h6) { margin-block-end: var(--space-xs); }
+  hgroup > p { color: var(--muted); font-size: 1.125rem; margin-block-start: 0; }
+  hgroup { margin-block-end: var(--space-2xl); }
+
+  /* Quotes: a blockquote in a figure gets its caption as attribution. */
+  figure:has(> blockquote) > figcaption::before { content: "\2014\00a0"; }
+  figure > blockquote { margin-block-end: var(--space); }
+  cite { font-style: italic; }
+
+  /* Changes. The hidden prefix makes screen readers say what changed. */
+  ins, del {
+    padding-inline: 0.1em;
+    border-radius: 2px;
+  }
+  ins { background: light-dark(#d9f2df, #12391d); text-decoration-line: underline; }
+  del { background: light-dark(#fbe0dd, #461a16); text-decoration-line: line-through; }
+  ins::before, del::before {
+    position: absolute;
+    clip-path: inset(100%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  ins::before { content: " [inserted: "; }
+  del::before { content: " [deleted: "; }
+  ins::after, del::after {
+    content: "] ";
+    position: absolute;
+    clip-path: inset(100%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+
+  /* Code: program output and variables. */
+  samp { color: var(--muted); }
+  pre > samp { display: block; }
+  var { font-style: italic; font-family: var(--mono); }
+
+  /* Footnotes */
+  sup, sub { line-height: 0; }
+  sup > a { text-decoration-line: none; padding-inline: 0.1em; }
+  :target { scroll-margin-block: var(--space-3xl); }
+  li:target { background: color-mix(in oklab, Mark 45%, transparent); border-radius: var(--radius); }
+
+  /* Dates and machine-readable values */
+  time, data { font-variant-numeric: tabular-nums; }
+
+  /* Contact details are not italic, despite the browser default. */
+  address { font-style: normal; margin-block-end: var(--space-xl); }
+
+  /* Table totals */
+  tfoot :is(th, td) {
+    font-weight: 600;
+    border-block-start: 2px solid var(--border);
+    border-block-end: 0;
+  }
+
+  /* Math (MathML) */
+  math { font-family: math; font-size: 1.1em; }
+  math[display="block"] { margin-block: var(--space-xl); }
+
+  /* Ruby annotations */
+  rt { font-size: 0.6em; color: var(--muted); }
+
+  /* Embeds */
+  iframe {
+    display: block;
+    inline-size: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  iframe:not([height]) { aspect-ratio: 16 / 9; }
+}
+
+@layer native.forms {
+  input[type="image"] {
+    border: 0;
+    padding: 0;
+    min-block-size: var(--control);
+    cursor: pointer;
+  }
+}
+
+@layer native.patterns {
+  /* Toolbar: <menu> is a list of commands. Buttons sit in a tight row. */
+  menu {
+    list-style: none;
+    margin: 0 0 var(--space-xl);
+    padding: var(--space-xs);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    inline-size: fit-content;
+  }
+  menu > li:has(> hr) { align-self: stretch; }
+  menu > li > hr {
+    margin: 0 var(--space-xs);
+    block-size: 100%;
+    border: 0;
+    border-inline-start: 1px solid var(--border);
+  }
+
+  /* Steps: an ordered list with aria-current="step" on the current one. */
+  ol:has(> li[aria-current="step"]) {
+    list-style: none;
+    counter-reset: step;
+    margin: 0 0 var(--space-xl);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space) var(--space-xl);
+  }
+  ol:has(> li[aria-current="step"]) > li {
+    counter-increment: step;
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+    color: var(--muted);
+  }
+  ol:has(> li[aria-current="step"]) > li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Steps before the current one are done. */
+  ol:has(> li[aria-current="step"]) > li:has(~ li[aria-current="step"]) { color: var(--fg); }
+  ol:has(> li[aria-current="step"]) > li:has(~ li[aria-current="step"])::before {
+    content: "" / "Completed:";
+    background: var(--fg);
+    /* Phosphor check, cut out of the filled circle. */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / 0.875rem no-repeat, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    border-color: var(--fg);
+    color: var(--bg);
+  }
+  ol:has(> li[aria-current="step"]) > li[aria-current="step"] { color: var(--fg); font-weight: 600; }
+  ol:has(> li[aria-current="step"]) > li[aria-current="step"]::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+}
+
+@layer native.patterns {
+  /*
+   * Inert: content that can't be focused or read by assistive tech fades,
+   * so sighted users see the same thing.
+   */
+  [inert] {
+    opacity: 0.45;
+    cursor: default;
+    user-select: none;
+  }
+
+  /*
+   * aria-current: the current item in any set. "page" in navigation, "step"
+   * in steppers (above); "location", "date", "time" and "true" here.
+   */
+  :is([aria-current="location"], [aria-current="time"], [aria-current="true"]) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  [aria-current="date"] {
+    font-weight: 600;
+    outline: 2px solid var(--fg);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+  }
+  /* A month table: centered day numbers. */
+  table:has([aria-current="date"]) :is(th, td) { text-align: center; }
+
+  /*
+   * Tabs: the ARIA roles are the API. role="tablist" holds role="tab"
+   * buttons; aria-selected="true" marks the current one, and each
+   * role="tabpanel" is shown or hidden with the hidden attribute.
+   * Switching needs a small script (see the docs).
+   */
+  [role~="tablist"] {
+    display: inline-flex;
+    gap: 0;
+    padding: 3px;
+    background: var(--surface);
+    border-radius: calc(var(--radius) * 1.25);
+    margin-block-end: var(--space-lg);
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+  button[role~="tab"],
+  button[role~="tab"]:hover:not(:disabled) {
+    background: transparent;
+    border-color: transparent;
+    min-block-size: calc(var(--control) - 6px);
+    padding: var(--space-2xs) var(--space);
+    color: var(--muted);
+  }
+  button[role~="tab"]:hover:not(:disabled) { color: var(--fg); }
+  button[role~="tab"][aria-selected="true"] {
+    color: var(--fg);
+    background: light-dark(var(--bg), oklch(1 0 0 / 7%));
+    border-color: light-dark(transparent, var(--border));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  [role~="tabpanel"] > :first-child { margin-block-start: 0; }
+  [role~="tabpanel"] > :last-child { margin-block-end: 0; }
+}
+
+/* Icons drawn with CSS masks: in forced-colors mode, paint them in the text color. */
+@media (forced-colors: active) {
+  @layer native.patterns {
+    summary::after,
+    nav ol:not(:has(> li[aria-current="step"])) > li + li::before,
+    th[aria-sort]::after,
+    button::after,
+    select::picker-icon,
+    option::checkmark,
+    ol:has(> li[aria-current="step"]) > li:has(~ li[aria-current="step"])::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

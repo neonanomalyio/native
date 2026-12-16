@@ -1,0 +1,87 @@
+@layer native.tokens {
+  :root {
+    color-scheme: light dark;
+
+    /*
+     * Color: a neutral oklch scale, light and dark (after shadcn/ui's
+     * neutral theme). Every semantic token flips with light-dark().
+     */
+    --bg: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+    --fg: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+    /* Muted fills: code, hover, pressed, the tab track. */
+    --surface: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+    --muted: light-dark(oklch(0.53 0 0), oklch(0.708 0 0));
+    /* Hairlines: dividers, cards, table rows. */
+    --border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
+    /* Field outlines keep 3:1 against the background (WCAG 1.4.11). */
+    --border-strong: light-dark(oklch(0.66 0 0), oklch(0.5 0 0));
+    --link: var(--fg);
+    --accent: light-dark(oklch(0.205 0 0), oklch(0.922 0 0));
+    --accent-fg: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
+
+    /* Status colors, adjusted per scheme to keep 4.5:1. */
+    --warning: light-dark(#88703e, #ffc857);
+    --danger: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
+    --info: light-dark(#084c61, #759ba7);
+
+    /* Type: Inter where it's installed or loaded, the OS font otherwise. */
+    --font: "Inter Variable", Inter, system-ui, sans-serif;
+    --mono: ui-monospace, monospace;
+    --small: 0.875rem;
+
+    /* Space: a 2px scale (in rem, so it follows the user's font size). md is the default. */
+    --space-2xs: 0.125rem; /* 2px */
+    --space-xs: 0.25rem;   /* 4px */
+    --space-sm: 0.375rem;  /* 6px */
+    --space-md: 0.5rem;    /* 8px */
+    --space-lg: 0.75rem;   /* 12px */
+    --space-xl: 1rem;      /* 16px */
+    --space-2xl: 1.5rem;   /* 24px */
+    --space-3xl: 2rem;     /* 32px */
+    --space: var(--space-md);
+
+    /* Height of buttons, inputs and other controls (32px, above the 24px WCAG minimum). */
+    --control: 2rem;
+
+    /* Shape and motion */
+    --radius: 0.375rem;
+    --measure: 70ch;
+    --duration: 160ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration: 0ms;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --muted: var(--fg);
+      --border: var(--fg);
+    }
+  }
+}
+
+/*
+ * A page that declares one scheme with <meta name="color-scheme" content="dark">
+ * (or "light") gets only that scheme.
+ */
+@layer native.tokens {
+  :root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+  :root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+}
+
+/*
+ * Color scheme switch with no JavaScript. Any <select name="color-scheme">
+ * with light, dark and system options flips the page. To restore a saved
+ * choice, set the real property on <html>: style="color-scheme: dark".
+ */
+@layer native.tokens {
+  :root:has(select[name="color-scheme"] option[value="light"]:checked) {
+    color-scheme: light;
+  }
+  :root:has(select[name="color-scheme"] option[value="dark"]:checked) {
+    color-scheme: dark;
+  }
+}

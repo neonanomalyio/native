@@ -1,0 +1,5 @@
+/*
+ * native — native HTML elements as the components.
+ * Everything lives in cascade layers so your own unlayered CSS always wins.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;

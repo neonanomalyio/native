@@ -1,0 +1,274 @@
+/*
+ * Layout. Landmark elements get sensible defaults; a few data-layout
+ * primitives cover what HTML has no element for.
+ */
+@layer native.layout {
+  body > header,
+  body > footer {
+    padding: var(--space) var(--space-xl);
+  }
+  body > header {
+    border-block-end: 1px solid var(--border);
+  }
+  body > footer > :last-child { margin-block-end: 0; }
+  body > footer {
+    border-block-start: 1px solid var(--border);
+    color: var(--muted);
+    font-size: var(--small);
+  }
+
+  main {
+    display: block;
+    padding: var(--space-xl);
+    min-inline-size: 0;
+  }
+  main > * { max-inline-size: var(--measure); }
+
+  /* Navigation lists render inline by default; inside an aside they stack. */
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space) var(--space-xl);
+  }
+  aside nav ul { flex-direction: column; gap: var(--space-xs); }
+  nav a { text-decoration-line: none; }
+  nav a:hover { text-decoration-line: underline; }
+  nav a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+
+  aside {
+    font-size: var(--small);
+  }
+
+  /*
+   * Stack: a form or a figure puts its children in a column with one even gap
+   * (8px) instead of each child's own margins. Anything else can opt in with
+   * data-layout="stack".
+   */
+  [data-layout~="stack"], form, figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+  }
+  :is([data-layout~="stack"], form, figure) > :not(dialog, [popover]) { margin-block: 0; }
+  /* Buttons and images keep their own size instead of stretching to the column. */
+  :where([data-layout~="stack"], form, figure) > :where(button, input:is([type="submit"], [type="reset"], [type="button"], [type="image"]), img, picture, canvas, svg) {
+    align-self: flex-start;
+  }
+  figure:has(> audio) { gap: var(--space-xs); }
+
+  /* Cluster: a row of buttons wraps. Any p, div, footer or form holding only buttons. */
+  :is([data-layout~="cluster"], :is(p, div, footer, form):has(> :is(button, input:is([type="submit"], [type="reset"], [type="button"]))):not(:has(> :not(button, input:is([type="submit"], [type="reset"], [type="button"]))))) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+  :is([data-layout~="cluster"], :is(p, div, footer, form):has(> :is(button, input:is([type="submit"], [type="reset"], [type="button"]))):not(:has(> :not(button, input:is([type="submit"], [type="reset"], [type="button"]))))) > :not(dialog, [popover]) { margin: 0; }
+
+  /* Spread: a header with a nav or menu puts its title at one end and the rest at the other. */
+  :is([data-layout~="spread"], header:has(> nav, > menu)) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+  :is([data-layout~="spread"], header:has(> nav, > menu)) > :not(dialog, [popover]) { margin: 0; }
+  /* The first child takes the spare space, so everything after it sits at the far end. */
+  :is([data-layout~="spread"], header:has(> nav, > menu)) > :first-child:not(dialog, [popover]) { margin-inline-end: auto; }
+
+  /* Sidebar: an aside followed by one content element. The aside wraps above on narrow screens. */
+  :is([data-layout~="sidebar"], :has(> aside:first-child + :last-child)) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  :is([data-layout~="sidebar"], :has(> aside:first-child + :last-child)) > :first-child {
+    flex: 1 1 14rem;
+    padding: var(--space-xl);
+  }
+  /* The sidebar only sticks when it sits beside the content, not when it wraps above it. */
+  @media (min-width: 48rem) {
+    :is([data-layout~="sidebar"], :has(> aside:first-child + :last-child)) > :first-child {
+      position: sticky;
+      inset-block-start: 0;
+      max-block-size: 100dvh;
+      overflow-y: auto;
+    }
+  }
+  :is([data-layout~="sidebar"], :has(> aside:first-child + :last-child)) > :last-child {
+    flex: 999 1 0;
+    min-inline-size: min(60%, 100%);
+  }
+
+  /* Grid: a list of articles or figures (or data-layout="grid"). */
+  :is([data-layout~="grid"], :is(ul, ol):has(> li > :is(article, figure))) {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+    gap: var(--space-xl);
+    margin-block: var(--space-xl);
+  }
+}
+
+@layer native.layout {
+  /* The first same-page link directly in <body> is a skip link: hidden until focused. */
+  body > a[href^="#"]:first-of-type {
+    position: absolute;
+    inset-block-start: var(--space);
+    inset-inline-start: var(--space);
+    z-index: 1;
+    padding: var(--space) var(--space-lg);
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-radius: var(--radius);
+    translate: 0 -200%;
+  }
+  body > a[href^="#"]:first-of-type:focus-visible {
+    translate: 0 0;
+  }
+
+  /* Sidebar section headings read like a figcaption: small, muted, regular. */
+  aside h2 {
+    font-size: var(--small);
+    font-weight: normal;
+    color: var(--muted);
+    margin-block: var(--space-2xl) var(--space);
+  }
+  aside :is(nav, aside) > h2:first-child { margin-block-start: 0; }
+}
+
+
+@layer native.layout {
+  /* Wide tables scroll sideways inside a labelled region instead of widening the page. */
+  [role="region"]:has(> table) {
+    overflow-x: auto;
+    margin-block-end: var(--space-xl);
+  }
+  [role="region"]:has(> table) > table { margin-block-end: 0; }
+}
+
+@layer native.layout {
+  /* Breadcrumbs: an ordered list inside a nav, separated by slashes. */
+  nav ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  /* Separator: Phosphor caret-right, flipped for right-to-left. */
+  nav ol:not(:has(> li[aria-current="step"])) > li + li::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    margin-inline-end: var(--space-xs);
+    vertical-align: -0.0625em;
+    background: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  nav ol:not(:has(> li[aria-current="step"])) > li + li:dir(rtl)::before { scale: -1 1; }
+
+  /* The search landmark lays out its form in one row. */
+  search > form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space);
+    align-items: flex-end;
+  }
+  search > form > :is(input, p, label + input) { flex: 1 1 12rem; margin: 0; }
+  search > form > :is(button, input) { align-self: auto; }
+
+  /* Articles in a grid become cards. */
+  :is([data-layout~="grid"] > article, :is(ul, ol) > li > article:only-child) {
+    border: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
+    border-radius: calc(var(--radius) * 1.25);
+    padding: var(--space-xl);
+    background: var(--bg);
+  }
+  /* Cards in a row share one height. */
+  :is(ul, ol) > li > article:only-child { box-sizing: border-box; block-size: 100%; }
+  :is([data-layout~="grid"] > article, :is(ul, ol) > li > article:only-child) > :first-child { margin-block-start: 0; }
+  :is([data-layout~="grid"] > article, :is(ul, ol) > li > article:only-child) > :last-child { margin-block-end: 0; }
+
+  /*
+   * Carousel: a list with aria-roledescription="carousel", laid out as a horizontal scroll-snap row. Where supported, the browser
+   * adds previous and next buttons and one dot per item, all keyboard
+   * accessible, with no script. Elsewhere it's a swipeable row.
+   */
+  [aria-roledescription~="carousel"] {
+    list-style: none;
+    margin: 0 0 var(--space-xl);
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(100%, 24rem);
+    gap: var(--space-xl);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-marker-group: after;
+    anchor-name: --carousel;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [aria-roledescription~="carousel"] { scroll-behavior: auto; }
+  }
+  [aria-roledescription~="carousel"] > * {
+    scroll-snap-align: start;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    background: var(--surface);
+  }
+  [aria-roledescription~="carousel"] > * > :first-child { margin-block-start: 0; }
+  [aria-roledescription~="carousel"] > * > :last-child { margin-block-end: 0; }
+
+  [aria-roledescription~="carousel"]::scroll-button(*) {
+    position: absolute;
+    position-anchor: --carousel;
+    position-area: center span-inline-start;
+    inline-size: var(--control);
+    block-size: var(--control);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  [aria-roledescription~="carousel"]::scroll-button(*):disabled { opacity: 0.4; cursor: default; }
+  [aria-roledescription~="carousel"]::scroll-button(inline-start) {
+    content: "\2190" / "Previous";
+    position-area: center inline-start;
+    translate: 50% 0;
+  }
+  [aria-roledescription~="carousel"]::scroll-button(inline-end) {
+    content: "\2192" / "Next";
+    position-area: center inline-end;
+    translate: -50% 0;
+  }
+  [aria-roledescription~="carousel"]::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: var(--space);
+    margin-block: var(--space-lg) var(--space-xl);
+  }
+  [aria-roledescription~="carousel"] > *::scroll-marker {
+    content: "" / attr(aria-label);
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--fg);
+  }
+  [aria-roledescription~="carousel"] > *::scroll-marker:target-current { background: var(--fg); }
+}

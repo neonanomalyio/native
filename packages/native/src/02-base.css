@@ -1,0 +1,183 @@
+@layer native.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11";
+  }
+
+  /* Focus: a solid 2px ring outside the element (3:1 against the background). */
+  :focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 2px;
+  }
+
+  /* Text */
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-block: 1.6em 0.5em;
+    text-wrap: balance;
+  }
+  h1 { font-size: 2.25rem; margin-block-start: 0; }
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.25rem; }
+  h4 { font-size: 1.125rem; }
+  h5 { font-size: 1rem; }
+  h6 { font-size: 0.875rem; }
+
+  p, ul, ol, dl, blockquote, pre, table, figure {
+    margin-block: 0 var(--space-xl);
+  }
+  p { text-wrap: pretty; }
+
+  a { color: var(--link); }
+
+  /*
+   * One underline everywhere: links, ins, u and abbr all use the font's own
+   * underline position and thickness, and it doesn't change on hover.
+   */
+  :is(a, ins, u, abbr[title]) {
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+  }
+
+  small { font-size: var(--small); }
+  mark { background: Mark; color: MarkText; padding-inline: 0.1em; }
+  abbr[title] { text-decoration-line: underline; text-decoration-style: dotted; cursor: help; }
+
+  hr {
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    margin-block: var(--space-3xl);
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding-inline-start: var(--space-xl);
+    border-inline-start: 3px solid var(--border);
+    color: var(--muted);
+  }
+
+  dt { font-weight: 600; }
+  dd { margin-inline-start: 0; margin-block-end: var(--space-lg); }
+
+  /* Code */
+  code, kbd, samp, pre {
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+  :not(pre) > code {
+    background: var(--surface);
+    border-radius: calc(var(--radius) * 0.66);
+    padding: 0.15em 0.35em;
+  }
+  kbd {
+    font-family: var(--font);
+    font-size: var(--small);
+    font-weight: 500;
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: calc(var(--radius) * 0.66);
+    padding: 0.1em 0.4em;
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.25);
+    padding: var(--space-lg);
+    overflow-x: auto;
+    tab-size: 2;
+    line-height: 1.5;
+  }
+
+  /*
+   * Icons: a decorative inline SVG (aria-hidden) inside a control or a line of text is drawn
+   * at 1rem in the text color. Phosphor's icons fit as they are.
+   */
+  :is(button, a, summary, option, label, span, li, p) > svg[aria-hidden="true"]:not([width]) {
+    display: inline-block;
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex: none;
+    fill: currentColor;
+    vertical-align: -0.1875em;
+  }
+
+  /* Media */
+  img, svg, video, canvas, picture {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  figure { margin-inline: 0; }
+  figcaption { color: var(--muted); font-size: var(--small); margin-block-start: var(--space); }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  caption { text-align: start; color: var(--muted); padding-block-end: var(--space); }
+  th, td {
+    text-align: start;
+    vertical-align: middle;
+    padding: var(--space);
+    border-block-end: 1px solid var(--border);
+  }
+  th { font-weight: 500; }
+  thead th { block-size: 2.5rem; white-space: nowrap; }
+  tbody tr:last-child > * { border-block-end: 0; }
+  tbody tr:hover > * { background: color-mix(in oklch, var(--surface) 50%, transparent); }
+}
+
+@layer native.base {
+  /* Description lists read as a two-column table of terms and details. */
+  dl {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: var(--space-lg) var(--space-xl);
+  }
+  dt { grid-column: 1; }
+  /* A note under a term, like a type spec, reads as secondary. */
+  dt > small { font-weight: normal; color: var(--muted); }
+  dd { grid-column: 2; margin: 0; }
+  /* Details that hold whole blocks (a heading, paragraphs) get room between rows. */
+  dd > :first-child { margin-block-start: 0; }
+  dd > :last-child { margin-block-end: 0; }
+  dd:has(> :is(h1, h2, h3, h4, h5, h6, p, ul, ol, pre, blockquote, figure)) {
+    padding-block-end: var(--space-xl);
+  }
+
+  /* Media */
+  video, audio { inline-size: 100%; }
+  figure > img, figure > video, figure > picture img {
+    border-radius: var(--radius);
+  }
+}
+
+@layer native.base {
+  /* Audio: a full-width player that sits in the flow, with room around its caption and transcript. */
+  audio { display: block; block-size: var(--control); margin-block: var(--space-xs); }
+  /* Chromium and WebKit expose the player's insides: trim the pill's padding to match the compact controls. */
+  audio::-webkit-media-controls-enclosure { border-radius: var(--radius); }
+  audio::-webkit-media-controls-panel { padding-inline: var(--space-xs); }
+}

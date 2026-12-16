@@ -1,0 +1,77 @@
+import { Shell } from "@/components/Shell";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Example } from "@/components/Example";
+import { getPattern, patterns } from "@/content/patterns";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return patterns.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const pattern = getPattern((await params).slug);
+  return { title: pattern?.title, description: pattern?.summary };
+}
+
+export default async function PatternPage({ params }: Props) {
+  const pattern = getPattern((await params).slug);
+  if (!pattern) notFound();
+
+  return (
+    <Shell current={`/patterns/${pattern.slug}/`}>
+      <h1>{pattern.title}</h1>
+      <p>
+        <code>{pattern.element}</code> {pattern.summary}
+      </p>
+
+      {pattern.sections ? (
+        <>
+          <nav aria-label="On this page">
+            <ul>
+              {pattern.sections.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`}>{section.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {pattern.sections.map((section) => (
+            <section key={section.id} aria-labelledby={section.id}>
+              <h2 id={section.id}>{section.title}</h2>
+              {section.intro && <div dangerouslySetInnerHTML={{ __html: section.intro }} />}
+              <Example html={section.html} label={section.title} live={section.live} />
+            </section>
+          ))}
+        </>
+      ) : (
+        <>
+          <h2>Example</h2>
+          <Example html={pattern.html ?? ""} label={pattern.title} live={pattern.live} />
+        </>
+      )}
+
+      <h2>What the browser gives you</h2>
+      <ul>
+        {pattern.free.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+
+      <h2>What you add</h2>
+      <ul>
+        {pattern.add.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+
+      <h2>Browser support</h2>
+      <ul>
+        {pattern.support.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}

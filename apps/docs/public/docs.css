@@ -1,0 +1,80 @@
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns, docs;
+
+/* Inter for the docs (latin, variable weight). native names it first in --font. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/*
+ * The docs' own app shell. native leaves page shells to each app; this is
+ * the docs site's, and the only CSS here besides the library.
+ *
+ * The body fills the viewport. The header and
+ * footer stay put and only <main> scrolls. On wide screens a sidebar layout
+ * keeps its own independent scroll; on narrow ones the sidebar wraps above
+ * <main> and they scroll together.
+ */
+@layer docs {
+  body {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    block-size: 100dvh;
+    overflow: hidden;
+  }
+  /* Skip links and other out-of-flow children don't take a grid row. */
+  body > a[href^="#"]:first-of-type { position: fixed; }
+
+  body > :is(main, :has(> aside:first-child + :last-child)) {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  body > header,
+  body > footer {
+    display: flex;
+    align-items: center;
+  }
+
+  @media (min-width: 48rem) {
+    body > :is(:has(> aside:first-child + :last-child)) {
+      overflow: hidden;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+    body > :is(:has(> aside:first-child + :last-child)) > * {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      max-block-size: none;
+      position: static;
+    }
+    body > :is(:has(> aside:first-child + :last-child)) > :first-child {
+      flex: 0 0 16rem;
+      border-inline-end: 1px solid var(--border);
+    }
+  }
+
+  /* A scrolling main that the skip link focuses gets no focus ring. */
+  body main:focus { outline: none; }
+}
+
+/*
+ * Each docs page is a full page load, so the sidebar would open scrolled to the
+ * top. scroll-initial-target opens it scrolled to the current page's link
+ * instead, with no script. Wide screens only: on narrow ones the sidebar sits
+ * above main and they scroll together.
+ */
+@layer docs {
+  @media (min-width: 48rem) {
+    body > div > aside li:has(> a[aria-current="page"]) {
+      scroll-initial-target: nearest;
+      scroll-snap-align: center;
+    }
+  }
+}
+
+/* Home: the three headline principles use small text inside their cards. */
+main > ul > li > article p { font-size: var(--small); }

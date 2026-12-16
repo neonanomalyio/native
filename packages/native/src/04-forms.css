@@ -1,0 +1,372 @@
+@layer native.forms {
+  label {
+    display: block;
+    font-size: var(--small);
+    font-weight: 500;
+    margin-block-end: var(--space-xs);
+  }
+  /* Checkbox and radio labels sit inline with their control. */
+  label:has(> input:is([type="checkbox"], [type="radio"])) {
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+    font-weight: 400;
+  }
+
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="reset"], [type="button"], [type="image"]),
+  textarea,
+  select {
+    display: block;
+    inline-size: 100%;
+    font: inherit;
+    color: inherit;
+    background: light-dark(transparent, oklch(1 0 0 / 4.5%));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: var(--field-text, var(--small));
+    line-height: 1.6;
+    padding: var(--space-2xs) var(--space);
+    min-block-size: var(--control); /* 32px: above the 24px WCAG 2.5.8 minimum */
+    transition: border-color var(--duration) ease-out, outline-color var(--duration) ease-out;
+  }
+
+  /*
+   * Focus on a control: its border darkens and a soft ring surrounds it.
+   * The border change alone meets 3:1; the ring adds the halo.
+   */
+  :is(input, textarea, select, button, summary):focus-visible,
+  ::file-selector-button:focus-visible {
+    outline: 3px solid color-mix(in oklch, var(--muted) 40%, transparent);
+    outline-offset: 0;
+    border-color: var(--muted);
+  }
+
+  textarea {
+    resize: vertical;
+    field-sizing: content;
+    min-block-size: 5lh;
+  }
+
+  ::placeholder { color: var(--muted); opacity: 1; }
+
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  progress,
+  meter {
+    accent-color: var(--accent);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+  }
+  progress, meter { inline-size: 100%; }
+
+  /* Meter: the browser picks the segment from low, high and optimum. */
+  meter::-webkit-meter-optimum-value { background: var(--fg); }
+  meter::-webkit-meter-suboptimum-value { background: var(--warning); }
+  meter::-webkit-meter-even-less-good-value { background: var(--danger); }
+  meter:-moz-meter-optimum::-moz-meter-bar { background: var(--fg); }
+  meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--warning); }
+  meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--danger); }
+
+  input[type="file"] { font: inherit; display: block; }
+
+  input[type="range"] {
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--control);
+    margin: 0;
+  }
+
+  input[type="color"] {
+    display: block;
+    inline-size: 3rem;
+    block-size: var(--control);
+    padding: var(--space-2xs);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  /* Stacked checkboxes and radios get breathing room. */
+  label:has(> input:is([type="checkbox"], [type="radio"])) + label:has(> input:is([type="checkbox"], [type="radio"])) {
+    margin-block-start: var(--space);
+  }
+
+  output {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  fieldset {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.25);
+    padding: var(--space-lg);
+    margin: 0 0 var(--space-xl);
+  }
+  legend {
+    font-weight: 500;
+    padding-inline: var(--space);
+  }
+
+  /* Hints and errors. A <small> after a control is its hint. */
+  label + :is(input, select, textarea) + small,
+  :is(input, select, textarea) + small {
+    display: block;
+    color: var(--muted);
+    margin-block-start: var(--space-xs);
+  }
+
+  /*
+   * Validation. :user-invalid only matches after the person has interacted
+   * with the field (or tried to submit), so empty forms don't start out red.
+   */
+  :is(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) {
+    border-color: var(--danger);
+    outline-color: color-mix(in oklch, var(--danger) 25%, transparent);
+  }
+  /*
+   * Error messages: a role="alert" next to the field. Hidden until the field
+   * is invalid; when it appears, screen readers announce it.
+   */
+  :is(input, select, textarea) ~ [role~="alert"] {
+    display: none;
+    color: var(--danger);
+    font-size: var(--small);
+    margin-block-start: var(--space-xs);
+  }
+  :is(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) ~ [role~="alert"] {
+    display: block;
+  }
+  :has(> :is(:user-invalid, [aria-invalid="true"])) > label {
+    color: var(--danger);
+  }
+
+  /* Buttons */
+  button,
+  input:is([type="submit"], [type="reset"], [type="button"]),
+  ::file-selector-button {
+    font: inherit;
+    font-size: var(--small);
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: nowrap;
+    color: var(--fg);
+    background: light-dark(var(--bg), oklch(1 0 0 / 4.5%));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 var(--space);
+    min-block-size: var(--control);
+    min-inline-size: var(--control);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    transition: background-color var(--duration) ease-out, border-color var(--duration) ease-out;
+  }
+  button:hover:not(:disabled),
+  input:is([type="submit"], [type="reset"], [type="button"]):hover:not(:disabled) {
+    background: var(--surface);
+  }
+
+  /*
+   * Primary: a form's default button (the first submit button, :default)
+   * is its main action. Other buttons in the form use type="button".
+   */
+  :is(button, input[type="submit"]):default {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  :is(button, input[type="submit"]):default:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--accent) 85%, var(--bg));
+  }
+
+  /* Danger: the default button of an alert dialog confirms something serious. */
+  [role~="alertdialog"] :is(button, input[type="submit"]):default {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: oklch(1 0 0);
+  }
+  [role~="alertdialog"] :is(button, input[type="submit"]):default:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--danger) 85%, black);
+  }
+
+  /* Toggle buttons: aria-pressed shows the pressed state as a muted fill. */
+  button[aria-pressed="true"],
+  button[aria-pressed="true"]:hover:not(:disabled) {
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+
+  /*
+   * Icon buttons: named by aria-label, with only a hidden icon inside.
+   * They drop the frame and keep the full target size.
+   */
+  button[aria-label]:has(> [aria-hidden="true"]:only-child) {
+    background: transparent;
+    border-color: transparent;
+    color: var(--fg);
+  }
+  button[aria-label]:has(> [aria-hidden="true"]:only-child):hover:not(:disabled) {
+    background: var(--surface);
+  }
+}
+
+@layer native.forms {
+  /* Inside an inline layout, fields size to their content instead of filling the row. */
+  :is([data-layout~="cluster"], [data-layout~="spread"], header:has(> nav, > menu)) > :is(input, select) {
+    inline-size: auto;
+  }
+}
+
+/*
+ * ARIA states as styling hooks. The attribute that tells assistive tech
+ * the state is the same one that styles it, so they can't drift apart.
+ * Server-rendered pages can set these without any script.
+ */
+@layer native.forms {
+  /*
+   * Busy: aria-busy="true" on any element shows a busy cursor and a thin bar
+   * sweeping across its top edge. Content stays at full contrast.
+   */
+  [aria-busy="true"]:not(progress) {
+    cursor: progress;
+    background-image: linear-gradient(90deg, transparent, var(--fg), transparent);
+    background-size: 40% 2px;
+    background-repeat: no-repeat;
+    background-position: -66% 0;
+    animation: native-busy 1.2s linear infinite;
+  }
+  @keyframes native-busy {
+    to { background-position: 166% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [aria-busy="true"]:not(progress) {
+      animation: none;
+      background-size: 100% 2px;
+      background-image: linear-gradient(var(--muted), var(--muted));
+    }
+  }
+}
+@layer native.base {
+  th[aria-sort] { white-space: nowrap; }
+  /* Sort arrows: Phosphor arrow-up and arrow-down. */
+  th[aria-sort]:is([aria-sort="ascending"], [aria-sort="descending"])::after {
+    content: "";
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-start: var(--space-xs);
+    vertical-align: -0.125em;
+    background: currentColor;
+  }
+  th[aria-sort="ascending"]::after { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  th[aria-sort="descending"]::after { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+}
+
+@layer native.forms {
+  /* iOS zooms into fields with text under 16px, so touch screens keep 16px. */
+  @media (pointer: coarse) {
+    :root { --field-text: max(1rem, var(--small)); }
+  }
+}
+
+/*
+ * Suggestions (input with a datalist). Chromium draws its own arrow; repaint
+ * it to match the select's picker icon. The suggestion popup itself is
+ * browser UI and can't be styled.
+ */
+@layer native.forms {
+  input[list]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    padding: 0;
+    margin-inline-start: var(--space);
+    background: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 2h10L5 9z'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 1;
+  }
+}
+
+/*
+ * Attributes that assistive tech already needs, doing the styling too.
+ */
+@layer native.forms {
+  /* Switch: a checkbox with role="switch" is announced as on/off and drawn as a toggle. */
+  input[type="checkbox"][role~="switch"] {
+    appearance: none;
+    inline-size: 2rem;
+    block-size: 1.125rem;
+    flex: none;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background:
+      radial-gradient(circle, var(--muted) 0 0.3125rem, transparent calc(0.3125rem + 0.5px))
+      no-repeat left center / 1.125rem 100%,
+      var(--bg);
+    cursor: pointer;
+    transition: background-position var(--duration) ease-out, background-color var(--duration) ease-out;
+  }
+  input[type="checkbox"][role~="switch"]:checked {
+    border-color: var(--accent);
+    background:
+      radial-gradient(circle, var(--bg) 0 0.3125rem, transparent calc(0.3125rem + 0.5px))
+      no-repeat right center / 1.125rem 100%,
+      var(--fg);
+  }
+  input[type="checkbox"][role~="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
+  @media (forced-colors: active) {
+    input[type="checkbox"][role~="switch"] { appearance: auto; }
+  }
+
+  /*
+   * Required: the label of a required field gets a marker. Screen readers
+   * already say "required", so the marker has empty alt text.
+   */
+  label:has(+ :is(input, select, textarea):is(:required, [aria-required="true"]))::after,
+  label:has(> :is(input, select, textarea):is(:required, [aria-required="true"]))::after,
+  fieldset:has(:required, [aria-required="true"]) > legend::after {
+    content: " *" / "";
+    color: var(--danger);
+    font-weight: normal;
+  }
+  /* Inline checkbox labels already space their children with a gap. */
+  label:has(> :is(input, select, textarea):is(:required, [aria-required="true"]))::after {
+    content: "*" / "";
+    margin-inline-start: calc(var(--space-xs) - var(--space));
+  }
+}
+
+@layer native.patterns {
+  /*
+   * Menu buttons: a button that opens a popup gets a caret, which turns over
+   * while the popup is open (aria-expanded, or an open popover right after it).
+   * Icon buttons and buttons that open a hint (interestfor) don't get one.
+   */
+  button:is([aria-haspopup]:not([aria-haspopup="false"]), [command="toggle-popover"], [popovertarget]:not([popovertargetaction="show"], [popovertargetaction="hide"])):not([interestfor], [aria-label]:has(> [aria-hidden="true"]:only-child))::after {
+    content: "";
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+    background: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--duration) ease-out;
+  }
+  button:is([aria-expanded="true"], :has(+ [popover]:popover-open))::after {
+    rotate: 180deg;
+  }
+}
