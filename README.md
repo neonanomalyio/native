@@ -1,6 +1,6 @@
 # native
 
-**Write HTML. Get a design system.**
+**HTML, finished.**
 
 No classes, no JavaScript, no components to install. Just the elements you already know, styled and accessible.
 
@@ -23,6 +23,18 @@ Every pattern comes with an accessibility contract: what the browser gives you f
   </form>
 </dialog>
 ```
+
+## Theming
+
+Build a theme at [native.neonanomaly.io/themes](https://native.neonanomaly.io/themes/). Pick your brand color and a few options, and you get a theme hash. The CLI turns that hash into a stylesheet, converting your hex colors to OKLCH. It runs in Node only and adds nothing to the browser.
+
+```sh
+npx @neonanomaly/native init 71717a2563eb4rs   # writes ./native-theme.css (--out to change)
+npx @neonanomaly/native theme 71717a2563eb4rs  # prints the CSS instead
+npx @neonanomaly/native help                   # explains the hash
+```
+
+Load `native-theme.css` after `native.css`.
 
 ## Repository
 

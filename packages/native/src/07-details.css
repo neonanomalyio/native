@@ -67,35 +67,36 @@
   [data-layout~="tabs"] > details {
     display: contents;
   }
-  /* The summaries sit on a muted track; the open one is raised. */
+  /* The summaries sit on a line; the open one is underlined in the text color. */
   [data-layout~="tabs"] > details > summary {
     order: 0;
+    position: relative;
+    z-index: 1;
     font-weight: 500;
     font-size: var(--small);
     color: var(--muted);
-    min-block-size: calc(var(--control) - 6px);
-    padding: var(--space-2xs) var(--space);
-    margin-block: 3px;
-    border: 1px solid transparent;
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: 0 0 0 3px var(--surface);
+    min-block-size: var(--control);
+    padding: var(--space-2xs) var(--space-md);
+    margin: 0 0 -1px;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    border-radius: 0;
+    background: none;
     text-decoration-line: none;
   }
-  [data-layout~="tabs"] > details:first-child > summary { margin-inline-start: 3px; }
   [data-layout~="tabs"] > details > summary::after { content: none; }
   [data-layout~="tabs"] > details > summary:hover { color: var(--fg); }
   [data-layout~="tabs"] > details[open] > summary {
     color: var(--fg);
-    background: light-dark(var(--bg), oklch(1 0 0 / 7%));
-    border-color: light-dark(transparent, var(--border));
-    box-shadow: 0 0 0 3px var(--surface), 0 1px 2px rgb(0 0 0 / 0.08);
+    border-block-end-color: var(--fg);
   }
   [data-layout~="tabs"] > details::details-content {
     order: 1;
     flex: 0 0 100%;
+    min-inline-size: 0;
     block-size: auto;
     transition: none;
+    border-block-start: 1px solid var(--border);
     padding-block-start: var(--space-lg);
   }
   [data-layout~="tabs"] > details:not([open])::details-content { display: none; }

@@ -2,7 +2,7 @@
 // Only the icons the docs use are listed. Run: node scripts/icons.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const docsIcons = ["info", "dots-three", "x", "sun", "moon", "sparkle", "arrow-u-up-left"];
+const docsIcons = ["info", "dots-three", "x", "sun", "moon", "sparkle", "arrow-u-up-left", "copy", "check", "github-logo"];
 const symbols = docsIcons.map((name) => {
   const svg = readFileSync(new URL(`../packages/native/icons/${name}.svg`, import.meta.url), "utf8");
   const inner = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");

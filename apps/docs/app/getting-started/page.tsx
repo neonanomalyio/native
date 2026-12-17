@@ -1,7 +1,12 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Getting started" };
+export const metadata: Metadata = pageMeta({
+  title: "Getting started",
+  description: "Add one stylesheet and write plain HTML. Install native from npm or link the CSS file directly.",
+  path: "/getting-started/",
+});
 
 const html = `<!doctype html>
 <html lang="en">

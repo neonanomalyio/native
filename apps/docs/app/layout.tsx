@@ -1,10 +1,31 @@
 import { tabsScript } from "@/lib/tabs-script";
-import type { Metadata } from "next";
+import { copyScript } from "@/lib/copy-script";
+import type { Metadata, Viewport } from "next";
+import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: "native", template: "%s · native" },
-  description:
-    "Write HTML. Get a design system. No classes, no JavaScript, accessible by default. By Neon Anomaly.",
+  ...pageMeta({ path: "/" }),
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}: ${site.tagline}`, template: `%s · ${site.name}` },
+  applicationName: site.name,
+  keywords: [
+    "design system", "HTML", "CSS", "semantic HTML", "accessibility", "a11y",
+    "no JavaScript", "classless CSS", "CSS framework", "native HTML elements", "dialog", "popover",
+  ],
+  authors: [site.author],
+  creator: site.author.name,
+  icons: {
+    icon: { url: "/favicon.svg", type: "image/svg+xml" },
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 };
 
 /*
@@ -22,41 +43,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* The library, loaded as one plain stylesheet: no bundler, no transforms. */}
         <link rel="stylesheet" href="/native.css" />
-        {/* The docs' own page shell: fixed header and footer, scrolling main. */}
+        {/* The docs' own page shells: a scrolling marketing page, and the docs' sidebar layout. */}
         <link rel="stylesheet" href="/docs.css" />
         <script dangerouslySetInnerHTML={{ __html: restore }} />
       </head>
       <body>
         <a href="#content">Skip to content</a>
-        <header>
-          <a href="/">
-            <strong>native</strong>
-          </a>
-          <nav aria-label="Site">
-              <ul>
-                <li>
-                  <a href="/getting-started/">Docs</a>
-                </li>
-                <li>
-                  <a href="https://github.com/neonanomalyio/native">GitHub</a>
-                </li>
-              </ul>
-          </nav>
-          <select name="color-scheme" aria-label="Color scheme" defaultValue="system" suppressHydrationWarning>
-              <option value="system">System</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-          </select>
-        </header>
         {children}
-        <footer>
-          <p>
-            MIT licensed. Made by <a href="https://neonanomaly.io">Neon Anomaly</a>.
-          </p>
-        </footer>
         <script dangerouslySetInnerHTML={{ __html: remember }} />
         {/* Docs only: runs the ARIA tabs demo. The library itself has no JavaScript. */}
         <script dangerouslySetInnerHTML={{ __html: tabsScript }} />
+        {/* Docs only: copy buttons on install snippets. */}
+        <script dangerouslySetInnerHTML={{ __html: copyScript }} />
       </body>
     </html>
   );

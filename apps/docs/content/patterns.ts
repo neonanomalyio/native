@@ -307,7 +307,7 @@ const basePatterns: Pattern[] = [
       {
         id: "inline",
         title: "Inline text",
-        intro: `<p>Each element says what the text <em>is</em>, not how it looks. Code, keyboard keys and quotes have their own pages: <a href="/patterns/code/">Code</a>, <a href="/patterns/quotes/">Quotes and citations</a>, <a href="/patterns/changes/">Changes</a> and <a href="/patterns/dates-and-data/">Dates and data</a>.</p>`,
+        intro: `<p>Each element says what the text <em>is</em>, not how it looks. Code, keyboard keys and quotes have their own pages: <a href="/components/code/">Code</a>, <a href="/components/quotes/">Quotes and citations</a>, <a href="/components/changes/">Changes</a> and <a href="/components/dates-and-data/">Dates and data</a>.</p>`,
         html: `<p>
   <a href="#inline">A link</a>,
   <strong>strong importance</strong>,
@@ -327,7 +327,7 @@ const basePatterns: Pattern[] = [
       {
         id: "lists",
         title: "Lists",
-        intro: `<p>Unordered, ordered and nested lists. For term and description pairs, see <a href="/patterns/description-list/">Description list</a>.</p>`,
+        intro: `<p>Unordered, ordered and nested lists. For term and description pairs, see <a href="/components/description-list/">Description list</a>.</p>`,
         html: `<ul>
   <li>An unordered list</li>
   <li>With a nested list
@@ -349,7 +349,7 @@ const basePatterns: Pattern[] = [
       {
         id: "quotes",
         title: "Block quotes",
-        intro: `<p>A <code>&lt;blockquote&gt;</code> is set off with an edge and muted text. To add attribution, see <a href="/patterns/quotes/">Quotes and citations</a>.</p>`,
+        intro: `<p>A <code>&lt;blockquote&gt;</code> is set off with an edge and muted text. To add attribution, see <a href="/components/quotes/">Quotes and citations</a>.</p>`,
         html: `<blockquote>
   <p>A quotation, set off from the text around it.</p>
 </blockquote>`,

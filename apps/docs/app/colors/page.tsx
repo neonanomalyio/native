@@ -1,10 +1,12 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Colors",
   description: "The neutral palette, status colors, and how they map to light and dark mode.",
-};
+  path: "/colors/",
+});
 
 type Swatch = { name: string; token: string; hex: string; use: string };
 

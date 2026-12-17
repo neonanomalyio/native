@@ -190,29 +190,30 @@
    * Switching needs a small script (see the docs).
    */
   [role~="tablist"] {
-    display: inline-flex;
+    display: flex;
     gap: 0;
-    padding: 3px;
-    background: var(--surface);
-    border-radius: calc(var(--radius) * 1.25);
+    border-block-end: 1px solid var(--border);
     margin-block-end: var(--space-lg);
     max-inline-size: 100%;
     overflow-x: auto;
   }
+  /* The tabs sit on a line; the selected one is underlined in the text color. */
   button[role~="tab"],
   button[role~="tab"]:hover:not(:disabled) {
     background: transparent;
-    border-color: transparent;
-    min-block-size: calc(var(--control) - 6px);
-    padding: var(--space-2xs) var(--space);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    border-radius: 0;
+    margin-block-end: -1px;
+    min-block-size: var(--control);
+    padding: var(--space-2xs) var(--space-md);
     color: var(--muted);
+    box-shadow: none;
   }
   button[role~="tab"]:hover:not(:disabled) { color: var(--fg); }
   button[role~="tab"][aria-selected="true"] {
     color: var(--fg);
-    background: light-dark(var(--bg), oklch(1 0 0 / 7%));
-    border-color: light-dark(transparent, var(--border));
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+    border-block-end-color: var(--fg);
   }
   [role~="tabpanel"] > :first-child { margin-block-start: 0; }
   [role~="tabpanel"] > :last-child { margin-block-end: 0; }

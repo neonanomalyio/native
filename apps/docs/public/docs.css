@@ -13,22 +13,22 @@
  * The docs' own app shell. native leaves page shells to each app; this is
  * the docs site's, and the only CSS here besides the library.
  *
- * The body fills the viewport. The header and
- * footer stay put and only <main> scrolls. On wide screens a sidebar layout
- * keeps its own independent scroll; on narrow ones the sidebar wraps above
- * <main> and they scroll together.
+ * Two shells. Marketing pages (a <main> right in the body) scroll as a normal page
+ * under a sticky header. Docs pages (header, then a sidebar layout) fill the
+ * viewport: the header stays put, and on wide screens the sidebar and main
+ * scroll on their own; on narrow ones the sidebar wraps above <main>.
  */
 @layer docs {
-  body {
+  body:has(> div > aside:first-child) {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
     block-size: 100dvh;
     overflow: hidden;
   }
   /* Skip links and other out-of-flow children don't take a grid row. */
   body > a[href^="#"]:first-of-type { position: fixed; }
 
-  body > :is(main, :has(> aside:first-child + :last-child)) {
+  body > :has(> aside:first-child + :last-child) {
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -76,5 +76,490 @@
   }
 }
 
-/* Home: the three headline principles use small text inside their cards. */
-main > ul > li > article p { font-size: var(--small); }
+
+/* Brand: the outline logo in the header, the wordmark inside a focus-style ring. */
+body > header > a:first-of-type,
+footer:has(> nav[aria-label="Footer"]) > div > a:first-child {
+  display: inline-block;
+  padding: 0 0.5rem 0.125rem;
+  border: 2px solid currentColor;
+  border-radius: calc(var(--radius) * 1.5);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  color: var(--fg);
+}
+body > header > a:first-of-type:focus-visible { outline-offset: 3px; border-radius: calc(var(--radius) * 1.5); }
+
+/* Keyboard focus echoes the logo: a ring in the text color, offset from the element. */
+:focus-visible { outline-color: var(--fg); }
+a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
+
+/* The site nav marks the current section (aria-current="true") like the current page. */
+body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
+
+/* Marketing shell: a sticky, translucent header over a normally scrolling page. */
+@layer docs {
+  body > header:has(~ main) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: color-mix(in oklch, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  body > main {
+    padding: 0 var(--space-xl);
+  }
+  body > main > section {
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding-block: 5rem;
+  }
+  body > main > section > h2 {
+    margin-block: 0 var(--space-2xl);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing: -0.03em;
+  }
+  body > main > section > p { max-inline-size: 40rem; }
+  body > main > section > p { color: var(--muted); font-size: 1.125rem; }
+
+  /* Hero */
+  body > main > section[aria-labelledby="hero"] {
+    padding-block: 7rem 5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+  body > main > section[aria-labelledby="hero"] h1 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    max-inline-size: 14ch;
+    margin-inline: auto;
+  }
+  /* Wide screens: headline left, install + calls to action right, the headline
+     sized to match their height. */
+  @media (min-width: 64rem) {
+    body > main > section[aria-labelledby="hero"] {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3rem;
+      text-align: start;
+    }
+    body > main > section[aria-labelledby="hero"] h1 {
+      margin: 0;
+      max-inline-size: none;
+      font-size: clamp(4.5rem, 8vw, 6.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.055em;
+      white-space: nowrap;
+    }
+    body > main > section[aria-labelledby="hero"] > div { inline-size: 22rem; }
+  }
+
+  /* Install snippet with the calls to action under it, both one width. */
+  body > main > section[aria-labelledby="hero"] > div {
+    display: grid;
+    gap: var(--space-md);
+  }
+  body > main > section[aria-labelledby="hero"] > div > pre {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
+    user-select: all;
+  }
+  body > main > section[aria-labelledby="hero"] > div > pre > code { user-select: all; }
+  body > main > section[aria-labelledby="hero"] > div > pre > button {
+    margin-inline-start: auto;
+    user-select: none;
+  }
+  body > main > section[aria-labelledby="hero"] > div > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  body > main > section[aria-labelledby="hero"] > div > div > a { justify-content: center; }
+
+  /* Calls to action: links styled like native's buttons. The first is the primary one. */
+  body > main > section div:has(> a) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+    justify-content: inherit;
+  }
+  body > main > section div > a {
+    display: inline-flex;
+    align-items: center;
+    block-size: 2.5rem;
+    padding: 0 var(--space-xl);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--small);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--fg);
+  }
+  body > main > section div > a:hover { background: var(--surface); }
+  body > main > section div > a:first-child {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  body > main > section div > a:first-child:hover { background: color-mix(in oklch, var(--accent) 88%, var(--bg)); }
+
+  /* Numbers: four cards. Each one rises in as it scrolls into view, and wears the
+     brand's focus ring on hover. Motion is skipped for people who ask for less. */
+  body > main > section > dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--space-lg);
+    margin: 0;
+  }
+  body > main > section > dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-md);
+    padding: var(--space-2xl);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 2);
+    background:
+      radial-gradient(120% 90% at 0% 0%, color-mix(in oklch, var(--fg) 5%, transparent), transparent 60%),
+      var(--bg);
+    outline: 2px solid transparent;
+    outline-offset: 0;
+    transition: outline-color 0.2s, outline-offset 0.2s, translate 0.2s;
+  }
+  body > main > section > dl > div:hover {
+    outline-color: var(--fg);
+    outline-offset: 4px;
+    translate: 0 -2px;
+  }
+  body > main > section > dl dd {
+    margin: 0;
+    font-size: clamp(3rem, 6vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  body > main > section > dl dt { color: var(--muted); font-size: var(--small); font-weight: 400; }
+
+  /* The label is the hint's invoker; it stretches over the whole card, so the
+     card itself is the hover and click target. */
+  body > main > section > dl > div { position: relative; }
+  body > main > section > dl dt > button {
+    all: unset;
+    cursor: help;
+    color: inherit;
+    font: inherit;
+  }
+  body > main > section > dl dt > button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  body > main > section > dl > div:has(:focus-visible) { outline-color: var(--fg); outline-offset: 4px; }
+  body > main > section > dl [popover="hint"] {
+    max-inline-size: 20rem;
+    padding: var(--space-md) var(--space-lg);
+    line-height: 1.5;
+    text-align: start;
+  }
+  @supports (position-area: block-start) {
+    body > main > section > dl [popover="hint"] {
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+      margin: var(--space) 0 0;
+    }
+    body > main > section > dl [popover="hint"]::after { content: none; }
+    body > main > section > dl > div:last-child [popover="hint"] { position-area: block-end span-inline-start; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      body > main > section > dl > div {
+        animation: stat-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+      body > main > section > dl > div:nth-child(2) { animation-range: entry 8% entry 88%; }
+      body > main > section > dl > div:nth-child(3) { animation-range: entry 16% entry 96%; }
+      body > main > section > dl > div:nth-child(4) { animation-range: entry 24% entry 100%; }
+    }
+  }
+  body > main > section:has(> dl) { padding-block: 0 1rem; }
+
+
+  /* The source spans the full width; on wide screens the live form floats over
+     its right side, bobbing gently (still for people who ask for less motion). */
+  body > main > section > figure > [role="group"] {
+    padding: var(--space-2xl);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--bg);
+  }
+  body > main > section > figure > pre {
+    margin: 0;
+    padding: var(--space-2xl);
+    border-radius: calc(var(--radius) * 2);
+  }
+  @media (min-width: 56rem) {
+    body > main > section > figure {
+      display: grid;
+      grid-template: 1fr / 1fr;
+      align-items: center;
+    }
+    body > main > section > figure > * { grid-area: 1 / 1; }
+    body > main > section > figure > pre { padding-block: 3rem; }
+    body > main > section > figure > [role="group"] {
+      z-index: 1;
+      justify-self: end;
+      inline-size: min(24rem, 45%);
+      margin-inline-end: 3rem;
+      box-shadow:
+        0 1px 2px color-mix(in oklch, black 8%, transparent),
+        0 24px 48px -12px color-mix(in oklch, black 22%, transparent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body > main > section > figure > [role="group"] {
+        animation: float 6s ease-in-out infinite;
+      }
+    }
+  }
+
+  /* Footer on a marketing page. */
+}
+
+@layer docs {
+}
+
+/* Narrow screens: logo and scheme select share the top row; the nav scrolls sideways below. */
+@layer docs {
+  @media (max-width: 40rem) {
+    body > header {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      row-gap: var(--space-xs);
+    }
+    body > header > select { inline-size: auto; justify-self: end; }
+    body > header > nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; }
+    body > header > nav ul { flex-wrap: nowrap; white-space: nowrap; }
+  }
+}
+
+/* Site footer: logo, tagline and attribution, then link columns. */
+@layer docs {
+  footer:has(> nav[aria-label="Footer"]) {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1fr) 2fr;
+    align-items: start;
+    gap: var(--space-2xl) 3rem;
+    inline-size: min(72rem, 100% - 2 * var(--space-xl));
+    margin-inline: auto;
+    padding: 4rem 0;
+    border-block-start: 1px solid var(--border);
+    box-sizing: border-box;
+  }
+  footer:has(> nav[aria-label="Footer"]) > div > a:first-child { margin-block-end: var(--space-lg); }
+  footer:has(> nav[aria-label="Footer"]) > div > p { margin: var(--space-md) 0 0; font-size: var(--small); color: var(--muted); }
+  footer:has(> nav[aria-label="Footer"]) > nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--space-2xl);
+  }
+  footer:has(> nav[aria-label="Footer"]) > nav h2 {
+    margin: 0 0 var(--space-md);
+    color: var(--fg);
+    font-size: var(--small);
+    font-weight: 600;
+  }
+  footer:has(> nav[aria-label="Footer"]) > nav ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  footer:has(> nav[aria-label="Footer"]) > nav a {
+    font-size: var(--small);
+    text-decoration: none;
+    color: var(--muted);
+  }
+  footer:has(> nav[aria-label="Footer"]) > nav a:hover { color: var(--fg); text-decoration: underline; }
+  @media (max-width: 40rem) {
+    footer:has(> nav[aria-label="Footer"]) { grid-template-columns: 1fr; }
+  }
+}
+
+@keyframes stat-rise {
+  from { opacity: 0; translate: 0 1.5rem; scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 -6px; rotate: -0.4deg; }
+  50% { translate: 0 6px; rotate: 0.4deg; }
+}
+
+/* GitHub link in the header: the logo with the star count beside it. */
+@layer docs {
+  body > header nav a[href^="https://github.com/"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  body > header nav a[href^="https://github.com/"] > svg { inline-size: 1.25rem; block-size: 1.25rem; }
+  /* Short dividers either side set it apart from the page links and the scheme select. */
+  body > header nav li:has(> a[href^="https://github.com/"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+  /* A ghost button: no underline, a light fill on hover. */
+  body > header nav a[href^="https://github.com/"] {
+    block-size: var(--control);
+    padding-inline: var(--space);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+  body > header nav a[href^="https://github.com/"]:hover { background: var(--surface); text-decoration: none; }
+  body > header nav li:has(> a[href^="https://github.com/"])::before,
+  body > header nav li:has(> a[href^="https://github.com/"])::after {
+    content: "";
+    inline-size: 1px;
+    block-size: 1rem;
+    background: var(--border);
+  }
+}
+@layer docs {
+  body > header nav ul { align-items: center; }
+}
+
+/* Theme builder: the controls beside a live preview, the CSS under them. */
+@layer docs {
+  body > main > section[aria-labelledby="themes-title"] { padding-block: 3rem 5rem; }
+  body > main > section[aria-labelledby="themes-title"] > h1 { margin-block: 0 var(--space-3xl); }
+  body > main > section[aria-labelledby="themes-title"] h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+  body > main > section[aria-labelledby="themes-title"] > div {
+    display: grid;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    body > main > section[aria-labelledby="themes-title"] > div { grid-template-columns: 15rem minmax(0, 1fr); }
+    form[aria-label="Theme"] { position: sticky; inset-block-start: 5rem; }
+  }
+  form[aria-label="Theme"] select { inline-size: 100%; }
+  /* A color field: the hex is typed or pasted; the swatch sits inside it and opens the picker. */
+  form[aria-label="Theme"] > label:has(+ div) { margin-block-end: calc(var(--space-xs) - var(--space)); }
+  form[aria-label="Theme"] > div:has(> [type="color"]) { display: grid; }
+  form[aria-label="Theme"] > div:has(> [type="color"]) > * { grid-area: 1 / 1; }
+  form[aria-label="Theme"] > div > input:not([type="color"]) {
+    inline-size: 100%;
+    padding-inline-start: calc(var(--control) - 2px);
+    font-family: var(--mono);
+    text-transform: lowercase;
+  }
+  form[aria-label="Theme"] > div > [type="color"] {
+    align-self: center;
+    justify-self: start;
+    inline-size: calc(var(--control) - 14px);
+    block-size: calc(var(--control) - 14px);
+    margin-inline-start: 6px;
+    padding: 0;
+    border: 1px solid oklch(0 0 0 / 15%);
+    border-radius: calc(var(--radius) * 0.6);
+    overflow: hidden;
+  }
+  form[aria-label="Theme"] > div > [type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  form[aria-label="Theme"] > div > [type="color"]::-webkit-color-swatch { border: 0; }
+  form[aria-label="Theme"] > div > [type="color"]::-moz-color-swatch { border: 0; }
+
+  /* The preview wears the theme's tokens (set by the page's script). */
+  /* The blocks run in two rows that scroll sideways. */
+  #theme-preview {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: min(20rem, 80vw);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--space-xl);
+    gap: var(--space-xl);
+    align-items: start;
+    padding: var(--space-xl);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--surface);
+    color: var(--fg);
+    font-family: var(--font);
+  }
+  #theme-preview > article {
+    scroll-snap-align: start;
+    margin: 0;
+    padding: var(--space-2xl);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--bg);
+  }
+  #theme-preview h2 { margin-block: 0 var(--space-xs); font-size: 1.125rem; }
+  #theme-preview h2 + p { margin-block: 0 var(--space-xl); color: var(--muted); font-size: var(--small); }
+  #theme-preview :is(progress, meter, input[type="range"]) { inline-size: 100%; }
+  #theme-preview:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+
+  /* "Use theme" is the builder's main action, so it wears the primary look. */
+  form[aria-label="Theme"] button[command="show-modal"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  form[aria-label="Theme"] button[command="show-modal"] { flex: 1; }
+  form[aria-label="Theme"] button[command="show-modal"]:hover {
+    background: color-mix(in oklch, var(--accent) 85%, var(--bg));
+  }
+
+  /* The install dialog: CLI and copy-paste tabs, each a numbered list of steps. */
+  #use-theme { inline-size: min(40rem, calc(100vw - 2 * var(--space-xl))); }
+  #use-theme ol { margin-block: var(--space-lg) 0; padding-inline-start: 1.25rem; }
+  #use-theme li + li { margin-block-start: var(--space-lg); }
+  /* Code with its copy button: tight padding, the first line centered on the button. */
+  #use-theme pre {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    margin-block: var(--space-xs) 0;
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
+  }
+  #use-theme pre > code {
+    min-inline-size: 0;
+    overflow-x: auto;
+    padding-block: calc((var(--control) - 1lh) / 2);
+  }
+  #use-theme pre > button { margin-inline-start: auto; flex: none; }
+}
+
+/* The same footer at the end of a docs page: aligned with the content column. */
+@layer docs {
+  body > div > main > footer:has(> nav[aria-label="Footer"]) {
+    inline-size: auto;
+    max-inline-size: 64rem;
+    margin-inline: 0;
+    margin-block-start: 4rem;
+    padding-block: 3rem 1rem;
+    grid-template-columns: minmax(12rem, 1fr) 3fr;
+  }
+  body > div > main > footer:has(> nav[aria-label="Footer"]) > nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 64rem) {
+    body > div > main > footer:has(> nav[aria-label="Footer"]) { grid-template-columns: 1fr; }
+  }
+}

@@ -5,6 +5,17 @@
     font-weight: 500;
     margin-block-end: var(--space-xs);
   }
+  /* A label sits 4px above its control, and a hint 4px below it; separate fields
+     keep the stack's 8px gap. */
+  :is([data-layout~="stack"], form, figure) > label:not([popover]) { margin-block-end: 0; }
+  :is([data-layout~="stack"], form, figure) > label:not([popover]):has(+ :is(input, select, textarea)) {
+    margin-block-end: calc(var(--space-xs) - var(--space));
+  }
+  :is([data-layout~="stack"], form, figure) > :is(input, select, textarea) + small:not([popover]) {
+    margin-block-start: calc(var(--space-xs) - var(--space));
+  }
+  /* A field wrapped in its own paragraph: 8px to the next field, like the stack. */
+  p:has(> label + :is(input, select, textarea)):not(:is([data-layout~="stack"], form, figure) > *) { margin-block: var(--space); }
   /* Checkbox and radio labels sit inline with their control. */
   label:has(> input:is([type="checkbox"], [type="radio"])) {
     display: flex;
@@ -64,11 +75,33 @@
   }
   progress, meter { inline-size: 100%; }
 
-  /* Meter: the browser picks the segment from low, high and optimum. */
-  meter::-webkit-meter-optimum-value { background: var(--fg); }
+  /*
+   * Meter: drawn like a range track, a thin rounded bar with an accent fill.
+   * The browser picks the segment from low, high and optimum.
+   */
+  meter {
+    appearance: none;
+    block-size: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  /* Chrome sizes the inner bar on its own, so it gets the track's inner height. */
+  meter::-webkit-meter-bar {
+    block-size: calc(0.5rem - 2px);
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  meter::-webkit-meter-optimum-value,
+  meter::-webkit-meter-suboptimum-value,
+  meter::-webkit-meter-even-less-good-value { block-size: calc(0.5rem - 2px); border-radius: 999px; }
+  meter::-moz-meter-bar { border-radius: 999px; }
+  meter::-webkit-meter-optimum-value { background: var(--accent); }
   meter::-webkit-meter-suboptimum-value { background: var(--warning); }
   meter::-webkit-meter-even-less-good-value { background: var(--danger); }
-  meter:-moz-meter-optimum::-moz-meter-bar { background: var(--fg); }
+  meter:-moz-meter-optimum::-moz-meter-bar { background: var(--accent); }
   meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--warning); }
   meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--danger); }
 
@@ -323,9 +356,9 @@
   input[type="checkbox"][role~="switch"]:checked {
     border-color: var(--accent);
     background:
-      radial-gradient(circle, var(--bg) 0 0.3125rem, transparent calc(0.3125rem + 0.5px))
+      radial-gradient(circle, var(--accent-fg) 0 0.3125rem, transparent calc(0.3125rem + 0.5px))
       no-repeat right center / 1.125rem 100%,
-      var(--fg);
+      var(--accent);
   }
   input[type="checkbox"][role~="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
   @media (forced-colors: active) {

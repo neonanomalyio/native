@@ -1,5 +1,6 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { comparisons, getComparison, nativeDialog } from "@/content/compare";
 
@@ -30,7 +31,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getComparison((await params).slug);
-  return { title: c && `native vs ${c.name}`, description: c?.summary };
+  return pageMeta({ title: c && `native vs ${c.name}`, description: c?.summary, path: `/compare/${c?.slug}/`, absolute: true });
 }
 
 export default async function ComparePage({ params }: Props) {

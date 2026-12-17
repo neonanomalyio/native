@@ -1,9 +1,14 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const metadata: Metadata = { title: "Tokens" };
+export const metadata: Metadata = pageMeta({
+  title: "Tokens",
+  description: "Every custom property in native: colors, type, spacing, sizes, radius and motion, and how to override them.",
+  path: "/tokens/",
+});
 
 async function readTokens() {
   // Runs at build time only. The workspace package is linked into node_modules.

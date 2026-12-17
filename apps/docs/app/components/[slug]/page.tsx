@@ -1,5 +1,6 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { Example } from "@/components/Example";
 import { getPattern, patterns } from "@/content/patterns";
@@ -12,7 +13,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pattern = getPattern((await params).slug);
-  return { title: pattern?.title, description: pattern?.summary };
+  const slug = (await params).slug;
+  return pageMeta({ title: pattern?.title, description: pattern?.summary, path: `/components/${slug}/` });
 }
 
 export default async function PatternPage({ params }: Props) {
@@ -20,7 +22,7 @@ export default async function PatternPage({ params }: Props) {
   if (!pattern) notFound();
 
   return (
-    <Shell current={`/patterns/${pattern.slug}/`}>
+    <Shell current={`/components/${pattern.slug}/`}>
       <h1>{pattern.title}</h1>
       <p>
         <code>{pattern.element}</code> {pattern.summary}

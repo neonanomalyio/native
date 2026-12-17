@@ -1,17 +1,24 @@
 {
   "name": "@neonanomaly/native",
   "version": "0.1.0",
-  "description": "Write HTML. Get a design system. No classes, no JavaScript, accessible by default.",
+  "description": "HTML, finished. No classes, no JavaScript, accessible by default.",
   "license": "MIT",
   "type": "module",
   "files": [
     "dist",
-    "src"
+    "src",
+    "bin",
+    "theme.mjs",
+    "theme.d.ts"
   ],
   "style": "dist/native.css",
   "exports": {
     ".": "./dist/native.css",
     "./native.css": "./dist/native.css",
+    "./theme": {
+      "types": "./theme.d.ts",
+      "default": "./theme.mjs"
+    },
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
@@ -24,5 +31,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/neonanomalyio/native"
+  },
+  "bin": {
+    "native": "./bin/native.mjs"
   }
 }

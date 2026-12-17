@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { Fragment } from "react";
 import { Shell } from "@/components/Shell";
 
-export const metadata: Metadata = { title: "Not native yet" };
+export const metadata: Metadata = pageMeta({
+  title: "Not native yet",
+  description: "What HTML and CSS can't do natively yet, what native does instead, and what to reach for.",
+  path: "/not-native/",
+});
 
 const gaps = [
   {
@@ -43,7 +48,7 @@ export default function NotNative() {
         native only documents what the browser does on its own. These common components still need
         script today, so they aren't part of the library. Use a headless library for
         them, or write the script yourself following the{" "}
-        <a href="https://www.w3.org/WAI/ARIA/apg/patterns/">ARIA Authoring Practices</a>.
+        <a href="https://www.w3.org/WAI/ARIA/apg/components/">ARIA Authoring Practices</a>.
       </p>
       <dl>
         {gaps.map((g) => (
