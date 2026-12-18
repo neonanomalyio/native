@@ -57,13 +57,7 @@ export default function Home() {
       <SiteHeader section="home" current="/" />
       <main id="content" tabIndex={-1}>
         <section aria-labelledby="hero">
-          <hgroup>
-            <h1 id="hero">HTML, finished.</h1>
-            <p>
-              One stylesheet for any HTML, whatever renders it: static pages, server-rendered apps, React, Markdown or a
-              CMS.
-            </p>
-          </hgroup>
+          <h1 id="hero">HTML, finished.</h1>
           <div>
             <pre>
               <code>npm install @neonanomaly/native</code>
