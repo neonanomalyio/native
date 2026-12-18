@@ -600,3 +600,24 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     pre > button { display: none; }
   }
 }
+
+/*
+ * Syntax colors for code blocks. lib/highlight-script.ts registers the ranges;
+ * these only paint them, so the markup stays plain <pre><code>. Each color keeps
+ * 4.5:1 on the code block's surface in both schemes.
+ */
+@layer docs {
+  :root {
+    --code-tag: light-dark(oklch(0.5 0.13 150), oklch(0.8 0.13 150));
+    --code-attr: light-dark(oklch(0.5 0.16 260), oklch(0.78 0.1 250));
+    --code-string: light-dark(oklch(0.5 0.12 50), oklch(0.82 0.1 70));
+    --code-keyword: light-dark(oklch(0.5 0.18 330), oklch(0.78 0.13 330));
+    --code-number: light-dark(oklch(0.5 0.1 200), oklch(0.8 0.09 200));
+  }
+  ::highlight(code-tag) { color: var(--code-tag); }
+  ::highlight(code-attr), ::highlight(code-property) { color: var(--code-attr); }
+  ::highlight(code-string) { color: var(--code-string); }
+  ::highlight(code-keyword), ::highlight(code-command) { color: var(--code-keyword); }
+  ::highlight(code-number) { color: var(--code-number); }
+  ::highlight(code-comment), ::highlight(code-punct) { color: var(--muted); }
+}
