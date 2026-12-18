@@ -148,14 +148,6 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     max-inline-size: 14ch;
     margin-inline: auto;
   }
-  /* The line under the headline: where native fits. */
-  body > main > section[aria-labelledby="hero"] > hgroup > p {
-    margin: var(--space-lg) auto 0;
-    max-inline-size: 36rem;
-    color: var(--muted);
-    font-size: 1.125rem;
-    text-wrap: balance;
-  }
   /* Wide screens: headline left, install + calls to action right, the headline
      sized to match their height. */
   @media (min-width: 64rem) {
@@ -175,7 +167,6 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
       white-space: nowrap;
     }
     body > main > section[aria-labelledby="hero"] > div { inline-size: 22rem; }
-    body > main > section[aria-labelledby="hero"] > hgroup > p { margin-inline: 0; }
   }
 
   /* Install snippet with the calls to action under it, both one width. */
