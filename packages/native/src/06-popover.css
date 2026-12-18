@@ -102,7 +102,8 @@
     }
 
     /* When there's no room above, the tooltip flips below and the caret flips with it. */
-    @container anchored(fallback: flip-block) {
+    /* Extra parentheses: same query, but Lightning CSS (the CSS parser in Next.js) can read it. */
+    @container (anchored(fallback: flip-block)) {
       [popover="hint"]::after {
         inset-block-start: auto;
         inset-block-end: 100%;

@@ -72,6 +72,23 @@ export const examples: Example[] = [
     ],
     height: 720,
   },
+  {
+    slug: "nextjs",
+    title: "Next.js",
+    summary: "A projects screen in a Next.js App Router app: Server Components, a Server Action form, useActionState.",
+    how: [
+      "layout.tsx imports @neonanomaly/native/native.css. That's the whole setup: no provider, no theme object, no className.",
+      "page.tsx is a Server Component that renders the table. new-project.tsx is the one client component, for the form's state.",
+      "The demo is a real round trip: the docs build runs next build and next start, submits the form with no JavaScript, and shows what the server sends back. The errors are aria-invalid plus role=\"alert\", same as the plain Node form.",
+    ],
+    sources: [
+      { file: "app/page.tsx", lang: "tsx" },
+      { file: "app/new-project.tsx", lang: "tsx" },
+      { file: "app/actions.ts", lang: "ts" },
+      { file: "app/layout.tsx", lang: "tsx" },
+    ],
+    height: 1000,
+  },
 ];
 
 export const getExample = (slug: string) => examples.find((e) => e.slug === slug);
