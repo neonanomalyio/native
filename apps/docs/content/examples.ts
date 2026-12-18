@@ -19,6 +19,38 @@ export type Example = {
 
 export const examples: Example[] = [
   {
+    slug: "react",
+    title: "React",
+    summary: "A team settings screen as a React component, server-rendered with react-dom/server.",
+    how: [
+      "App.tsx uses plain elements only: a dialog, details, a table, progress, a form with real labels. No component library, no className.",
+      "The Invite button opens the dialog with invoker commands, so even the modal needs no state.",
+      "render.tsx turns it into HTML with renderToStaticMarkup, the way an SSR framework renders the first load.",
+    ],
+    sources: [
+      { file: "App.tsx", lang: "tsx" },
+      { file: "render.tsx", lang: "tsx" },
+    ],
+    height: 720,
+  },
+  {
+    slug: "nextjs",
+    title: "Next.js",
+    summary: "A projects screen in a Next.js App Router app: Server Components, a Server Action form, useActionState.",
+    how: [
+      "layout.tsx imports @neonanomaly/native/native.css. That's the whole setup: no provider, no theme object, no className.",
+      "page.tsx is a Server Component that renders the table. new-project.tsx is the one client component, for the form's state.",
+      "The demo is a real round trip: the docs build runs next build and next start, submits the form with no JavaScript, and shows what the server sends back. The errors are aria-invalid plus role=\"alert\", same as the plain Node form.",
+    ],
+    sources: [
+      { file: "app/page.tsx", lang: "tsx" },
+      { file: "app/new-project.tsx", lang: "tsx" },
+      { file: "app/actions.ts", lang: "ts" },
+      { file: "app/layout.tsx", lang: "tsx" },
+    ],
+    height: 1000,
+  },
+  {
     slug: "markdown",
     title: "Markdown",
     summary: "Release notes written in GitHub-flavored Markdown and rendered by marked with its defaults.",
@@ -56,38 +88,6 @@ export const examples: Example[] = [
     ],
     sources: [{ file: "server.mjs", lang: "js" }],
     height: 820,
-  },
-  {
-    slug: "react",
-    title: "React",
-    summary: "A team settings screen as a React component, server-rendered with react-dom/server.",
-    how: [
-      "App.tsx uses plain elements only: a dialog, details, a table, progress, a form with real labels. No component library, no className.",
-      "The Invite button opens the dialog with invoker commands, so even the modal needs no state.",
-      "render.tsx turns it into HTML with renderToStaticMarkup, the way an SSR framework renders the first load.",
-    ],
-    sources: [
-      { file: "App.tsx", lang: "tsx" },
-      { file: "render.tsx", lang: "tsx" },
-    ],
-    height: 720,
-  },
-  {
-    slug: "nextjs",
-    title: "Next.js",
-    summary: "A projects screen in a Next.js App Router app: Server Components, a Server Action form, useActionState.",
-    how: [
-      "layout.tsx imports @neonanomaly/native/native.css. That's the whole setup: no provider, no theme object, no className.",
-      "page.tsx is a Server Component that renders the table. new-project.tsx is the one client component, for the form's state.",
-      "The demo is a real round trip: the docs build runs next build and next start, submits the form with no JavaScript, and shows what the server sends back. The errors are aria-invalid plus role=\"alert\", same as the plain Node form.",
-    ],
-    sources: [
-      { file: "app/page.tsx", lang: "tsx" },
-      { file: "app/new-project.tsx", lang: "tsx" },
-      { file: "app/actions.ts", lang: "ts" },
-      { file: "app/layout.tsx", lang: "tsx" },
-    ],
-    height: 1000,
   },
 ];
 
