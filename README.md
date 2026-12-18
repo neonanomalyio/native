@@ -34,7 +34,7 @@ npm install @neonanomaly/native
 import "@neonanomaly/native"; // once, in your root layout or entry file
 ```
 
-Or link it with no install (once the package is on npm):
+Or link it with no install:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">

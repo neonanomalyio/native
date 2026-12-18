@@ -1,8 +1,26 @@
 {
   "name": "@neonanomaly/native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTML, finished. No classes, no JavaScript, accessible by default.",
+  "keywords": [
+    "css",
+    "html",
+    "design-system",
+    "accessibility",
+    "a11y",
+    "no-javascript",
+    "classless",
+    "native-html"
+  ],
+  "homepage": "https://native.neonanomaly.io",
+  "bugs": "https://github.com/neonanomalyio/native/issues",
   "license": "MIT",
+  "author": "Neon Anomaly (https://neonanomaly.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neonanomalyio/native.git",
+    "directory": "packages/native"
+  },
   "type": "module",
   "files": [
     "dist",
@@ -30,11 +48,13 @@
   "scripts": {
     "build": "node build.mjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/neonanomalyio/native"
-  },
   "bin": {
-    "native": "./bin/native.mjs"
+    "native": "bin/native.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

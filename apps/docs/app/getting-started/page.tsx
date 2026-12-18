@@ -52,7 +52,7 @@ export default function GettingStarted() {
       </pre>
 
       <h3>No install</h3>
-      <p>Or skip npm and link the file from a CDN. This works once the package is published.</p>
+      <p>Or skip npm and link the file from a CDN.</p>
       <pre tabIndex={0}>
         <code>{`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">`}</code>
       </pre>

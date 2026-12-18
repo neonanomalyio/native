@@ -1,0 +1,58 @@
+# native
+
+**HTML, finished.**
+
+One stylesheet for any HTML, whatever renders it: static pages, server-rendered apps, React, Markdown or a CMS. No classes, no JavaScript, no components to install. Just the elements you already know, styled and accessible.
+
+Docs: [native.neonanomaly.io](https://native.neonanomaly.io)
+
+## Install
+
+```sh
+npm install @neonanomaly/native
+```
+
+```js
+import "@neonanomaly/native"; // once, in your root layout or entry file
+```
+
+Or link it with no install:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">
+```
+
+Then write plain HTML:
+
+```html
+<button type="button" commandfor="confirm" command="show-modal">Delete…</button>
+
+<dialog id="confirm" role="alertdialog" closedby="any" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete this project?</h2>
+  <form method="dialog">
+    <footer>
+      <button type="button" commandfor="confirm" command="close" autofocus>Cancel</button>
+      <button value="delete">Delete</button>
+    </footer>
+  </form>
+</dialog>
+```
+
+## Theming
+
+Build a theme at [native.neonanomaly.io/themes](https://native.neonanomaly.io/themes/), then turn its hash into a stylesheet:
+
+```sh
+npx @neonanomaly/native init <hash>   # writes ./native-theme.css (--out to change)
+npx @neonanomaly/native theme <hash>  # prints the CSS instead
+```
+
+Load `native-theme.css` after `native.css`. The CLI runs in Node only and adds nothing to the browser.
+
+## For coding agents
+
+`AGENTS.md` in this package spells out the HTML contract: which elements, attributes and ARIA states native styles, and what not to write. The docs also serve [llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
+
+## License
+
+MIT

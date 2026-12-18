@@ -17,7 +17,7 @@ const install = `## Install
 npm install @neonanomaly/native
 \`\`\`
 
-Or link it with no install (from jsDelivr, once the package is on npm):
+Or link it with no install, from jsDelivr:
 
 \`\`\`html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">
