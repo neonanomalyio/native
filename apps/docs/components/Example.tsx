@@ -9,6 +9,12 @@ export function Example({ html, label, live = true }: { html: string; label: str
       <pre tabIndex={0}>
         <code>{html}</code>
       </pre>
+      {/* Shown by the copy script; without JavaScript the code is still selectable. */}
+      <button type="button" aria-label={`Copy ${label} code`} hidden>
+        <svg aria-hidden="true">
+          <use href="/icons.svg#copy" />
+        </svg>
+      </button>
     </figure>
   );
 }

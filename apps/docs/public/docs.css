@@ -635,3 +635,42 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   /* Room for the summary too: below this width the page scrolls sideways instead of squeezing it. */
   table[aria-labelledby^="group-"] { min-inline-size: 48rem; }
 }
+
+/*
+ * Examples: one framed block. The live demo sits on its own canvas, the source
+ * below it, and a copy button in the corner of the source.
+ */
+@layer docs {
+  figure:has(> pre + button) {
+    display: grid;
+    grid-template: "demo" auto "code" auto / minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.25);
+    overflow: hidden;
+  }
+  figure:has(> pre + button) > [role="group"] {
+    grid-area: demo;
+    padding: var(--space-2xl);
+    background: var(--bg);
+    border-block-end: 1px solid var(--border);
+  }
+  figure:has(> pre + button) > pre {
+    grid-area: code;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding-inline-end: calc(var(--control) + var(--space-lg) * 2);
+    max-block-size: 28rem;
+    overflow: auto;
+  }
+  figure:has(> pre + button) > button {
+    grid-area: code;
+    justify-self: end;
+    align-self: start;
+    margin: var(--space-sm);
+    background: var(--surface);
+  }
+  figure:has(> pre + button) > button { border: 1px solid var(--border); }
+  figure:has(> pre + button) > button:hover { background: var(--bg); }
+}
