@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Example } from "@/components/Example";
 import { getPattern, patterns } from "@/content/patterns";
 import { TestResults } from "@/components/TestResults";
+import { statusLabel, supportFor, worstStatus } from "@/lib/support";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -50,7 +51,8 @@ export default async function PatternPage({ params }: Props) {
         </>
       ) : (
         <>
-          <h2>Example</h2>
+          {/* Hidden from view, kept for screen readers and the heading outline (demos use h3). */}
+          <h2 id="example">Example</h2>
           <Example html={pattern.html ?? ""} label={pattern.title} live={pattern.live} />
         </>
       )}
@@ -69,12 +71,38 @@ export default async function PatternPage({ params }: Props) {
         ))}
       </ul>
 
-      <h2>Browser support</h2>
-      <ul>
-        {pattern.support.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      {(() => {
+        const rows = supportFor(pattern.slug);
+        const worst = worstStatus(rows.map((r) => r.status));
+        return (
+          // A closed card like Test results: the summary shows the weakest status across browsers.
+          <details>
+            <summary>
+              <h2 id="browser-support">Browser support</h2>
+              <data value={worst}>{statusLabel[worst]}</data>
+            </summary>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Browser</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((b) => (
+                  <tr key={b.id}>
+                    <th scope="row">{b.name}</th>
+                    <td>
+                      <data value={b.status}>{statusLabel[b.status]}</data>
+                      {b.note && <small>{b.note}.</small>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        );
+      })()}
 
       <TestResults slug={pattern.slug} />
     </Shell>

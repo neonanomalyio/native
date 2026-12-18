@@ -41,8 +41,11 @@ export function TestResults({ slug }: { slug: string }) {
   const tabStops = stops(result.keyboard);
 
   return (
-    <>
-      <h2 id="test-results">Test results</h2>
+    // A closed card: the results are one click away, and find-in-page still opens it.
+    <details>
+      <summary>
+        <h2 id="test-results">Test results</h2>
+      </summary>
       <p>
         Automated checks ran on {date((audit as Audit).date)} in {(audit as Audit).browser} with axe-core {(audit as Audit).axe}.
         Screen reader passes are done by hand.
@@ -97,14 +100,12 @@ export function TestResults({ slug }: { slug: string }) {
           })}
         </tbody>
       </table>
-      <details>
-        <summary>Accessibility tree in Chromium</summary>
-        {result.tree.map((t) => (
-          <pre key={t.label} tabIndex={0}>
-            <code>{t.snapshot}</code>
-          </pre>
-        ))}
-      </details>
-    </>
+      <h3>Accessibility tree in Chromium</h3>
+      {result.tree.map((t) => (
+        <pre key={t.label} tabIndex={0}>
+          <code>{t.snapshot}</code>
+        </pre>
+      ))}
+    </details>
   );
 }

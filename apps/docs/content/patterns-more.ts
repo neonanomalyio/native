@@ -25,7 +25,7 @@ export const morePatterns: Pattern[] = [
       "A term can have several dd elements, and they line up under it.",
     ],
     add: ["Use it for real term and detail pairs, not as a layout shortcut."],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "media",
@@ -48,7 +48,7 @@ export const morePatterns: Pattern[] = [
       "Captions for video: a track element with kind=\"captions\".",
       "Don't autoplay with sound.",
     ],
-    support: ["All Baseline."],
+    support: [],
   },
   {
     slug: "audio",
@@ -78,7 +78,7 @@ export const morePatterns: Pattern[] = [
       "Never autoplay. If you must, start muted and keep the controls.",
       "Several formats with source elements if you can't rely on one codec.",
     ],
-    support: ["audio and controls are Baseline. The player's look differs by browser and can't be styled, beyond its width and color scheme."],
+    support: ["The player's look differs by browser and can't be styled, beyond its width and color scheme."],
   },
   {
     slug: "card",
@@ -118,7 +118,7 @@ export const morePatterns: Pattern[] = [
       "Link text that makes sense alone. Three \"Read more\" links are ambiguous, so name the topic, visibly or with aria-label.",
       "Don't wrap a whole card in one link if it has other links inside.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "carousel",
@@ -143,7 +143,7 @@ export const morePatterns: Pattern[] = [
       "Never auto-advance. If you must, add a pause button.",
     ],
     support: [
-      "Scroll buttons and markers shipped in Chrome 135. Safari and Firefox don't have them yet and show a plain swipeable row, which still works.",
+      "Without scroll buttons and markers (Firefox and Safari for now), the carousel is a plain swipeable row, which still works.",
     ],
   },
   {
@@ -178,7 +178,7 @@ export const morePatterns: Pattern[] = [
       "A distinct aria-label for each nav on the page.",
       "Nothing for the separators: the slashes between breadcrumbs are CSS and aren't read aloud.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "search",
@@ -200,7 +200,7 @@ export const morePatterns: Pattern[] = [
       "type=\"search\" gives a clear button in some browsers and a Search key on phones.",
     ],
     add: ["A label, even if you hide it visually."],
-    support: ["The search element is Baseline (2023). Older browsers treat it as a plain div."],
+    support: ["Older browsers treat search as a plain div."],
   },
   {
     slug: "drawer",
@@ -232,7 +232,7 @@ export const morePatterns: Pattern[] = [
       "The same as a dialog: a name, a deliberate first focus, and a visible way to close.",
       "Put it in a header for page tools, like filters. A dialog anywhere else stays a centered dialog.",
     ],
-    support: ["Same as the dialog pattern. The slide animation needs @starting-style."],
+    support: ["Same as the dialog pattern. Without @starting-style, the drawer appears without sliding in."],
   },
   {
     slug: "tooltip",
@@ -253,7 +253,8 @@ export const morePatterns: Pattern[] = [
       "Only extra information. Anything people need must be visible without hovering.",
     ],
     support: [
-      "interestfor and popover=\"hint\" shipped in Chrome and Edge 142. Safari and Firefox don't support them yet: the button still works and its description is still read, but nothing appears on hover.",
+      "Without interestfor (Firefox and Safari for now), the button still works and its description is still read, but nothing appears on hover.",
+      "Flipping below the button when there is no room above uses anchored container queries (Chrome and Edge only). Elsewhere the tooltip always opens above.",
     ],
   },
   {
@@ -279,6 +280,6 @@ export const morePatterns: Pattern[] = [
       "Auto-hiding needs a script and can give people too little time to read. Prefer a dismiss button.",
       "role=\"alert\" only for urgent errors.",
     ],
-    support: ["Popover and invoker commands are both Baseline."],
+    support: [],
   },
 ];

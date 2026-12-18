@@ -27,7 +27,7 @@ export const layoutPatterns: Pattern[] = [
       "Any other element (a section, a div) can opt in with data-layout=\"stack\".",
       "Nest freely: a row of buttons inside a form lays itself out as a cluster.",
     ],
-    support: ["Flexbox gap is Baseline (2021)."],
+    support: [],
   },
   {
     slug: "cluster",
@@ -53,7 +53,7 @@ export const layoutPatterns: Pattern[] = [
       "For mixed content (a field next to its buttons), add data-layout=\"cluster\" to opt in.",
       "A list element (ul) when the items are a list, so screen readers announce the count.",
     ],
-    support: ["Flexbox gap is Baseline (2021)."],
+    support: [],
   },
   {
     slug: "spread",
@@ -74,7 +74,7 @@ export const layoutPatterns: Pattern[] = [
       "A menu for a header's actions (a list of commands) or a nav for its links.",
       "Anything other than a header can opt in with data-layout=\"spread\".",
     ],
-    support: ["Flexbox gap is Baseline (2021)."],
+    support: [],
   },
   {
     slug: "sidebar",
@@ -106,7 +106,7 @@ export const layoutPatterns: Pattern[] = [
       "The sidebar comes first in the DOM, so keyboard and screen reader users reach it first. Add a skip link if it's long.",
       "A label on the aside, so it stands apart from the page's other sidebars and landmarks.",
     ],
-    support: ["Flexbox wrapping works everywhere; the sticky sidebar is Baseline."],
+    support: [],
   },
   {
     slug: "grid",
@@ -149,6 +149,6 @@ export const layoutPatterns: Pattern[] = [
       "A different minimum width is your CSS: :is(ul, ol):has(> li > article) { grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr)) }.",
       "A heading in each article, so screen reader users can jump between cards.",
     ],
-    support: ["CSS grid is Baseline (2017)."],
+    support: [],
   },
 ];

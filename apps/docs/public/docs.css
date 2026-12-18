@@ -308,6 +308,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     border-radius: calc(var(--radius) * 2);
     background: var(--bg);
   }
+  /* The copy button needs the overlapping layout below; on small screens the source is selectable as is. */
+  body > main > section > figure > button { display: none; border: 1px solid var(--border); }
   body > main > section > figure > pre {
     margin: 0;
     padding: var(--space-2xl);
@@ -321,6 +323,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     }
     body > main > section > figure > * { grid-area: 1 / 1; }
     body > main > section > figure > pre { padding-block: 3rem; }
+    body > main > section > figure > button:not([hidden]) { display: inline-flex; }
+    body > main > section > figure > button { justify-self: end; align-self: start; margin: var(--space-sm); z-index: 2; }
     body > main > section > figure > [role="group"] {
       z-index: 1;
       justify-self: end;
@@ -634,4 +638,97 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   table[aria-labelledby^="group-"] tr > :not(:last-child) { white-space: nowrap; }
   /* Room for the summary too: below this width the page scrolls sideways instead of squeezing it. */
   table[aria-labelledby^="group-"] { min-inline-size: 48rem; }
+}
+
+/*
+ * Examples: one framed block. The live demo sits on its own canvas, the source
+ * below it, and a copy button in the corner of the source.
+ */
+@layer docs {
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) {
+    display: grid;
+    grid-template: "demo" auto "code" auto / minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.25);
+    overflow: hidden;
+  }
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > [role="group"] {
+    grid-area: demo;
+    padding: var(--space-2xl);
+    background: var(--bg);
+    border-block-end: 1px solid var(--border);
+  }
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > pre {
+    grid-area: code;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding-inline-end: calc(var(--control) + var(--space-lg) * 2);
+    max-block-size: 28rem;
+    overflow: auto;
+  }
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button {
+    grid-area: code;
+    justify-self: end;
+    align-self: start;
+    margin: var(--space-sm);
+    background: var(--surface);
+  }
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button { border: 1px solid var(--border); }
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button:hover { background: var(--bg); }
+}
+
+/* Component pages: the "Example" heading is for screen readers and the outline only. */
+@layer docs {
+  #example {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Component pages: test results sit in a card that opens on click. */
+@layer docs {
+  details:has(> summary > :is(#test-results, #browser-support)) {
+    margin-block-start: var(--space-2xl);
+    padding-inline: var(--space-lg);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.25);
+  }
+  details:has(> summary > :is(#test-results, #browser-support)) > summary { padding-block: var(--space-lg); }
+  details:has(> summary > :is(#test-results, #browser-support)) > summary:hover { text-decoration-line: none; }
+  :is(#test-results, #browser-support) { margin: 0; font-size: 1.125rem; }
+  summary > :is(#test-results, #browser-support) + data { margin-inline-start: auto; }
+  details:has(> summary > :is(#test-results, #browser-support)) > :last-child { margin-block-end: var(--space-lg); }
+  details:has(> summary > #browser-support) + details { margin-block-start: var(--space-lg); }
+}
+
+/* Browser support tags: the status is the data element's value, shown as a colored dot (text stays full contrast). */
+@layer docs {
+  :is(td, summary) > data[value] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0.125rem var(--space-sm);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: var(--small);
+    font-weight: 500;
+    color: var(--fg);
+    --tone: var(--success);
+  }
+  :is(td, summary) > data[value]::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  :is(td, summary) > data[value="fallback"] { --tone: var(--warning); }
+  :is(td, summary) > data[value="unsupported"] { --tone: var(--danger); }
+  td > data[value] + small { margin-inline-start: var(--space); color: var(--muted); }
 }

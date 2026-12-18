@@ -16,7 +16,7 @@ export const textPatterns: Pattern[] = [
       "Keep the subtitle a p, not another heading, so the outline stays clean.",
       "Use whatever heading level fits. On a page's own header that's the h1.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "steps",
@@ -41,7 +41,7 @@ export const textPatterns: Pattern[] = [
       "Move aria-current to the current step on each page.",
       "If the steps are links, make them real links to each step.",
     ],
-    support: ["Works everywhere. The done styling uses :has(), Baseline (2023)."],
+    support: [],
   },
   {
     slug: "embeds",
@@ -61,7 +61,7 @@ export const textPatterns: Pattern[] = [
       "A title on every iframe. Screen readers use it to name the frame.",
       "sandbox for anything you don't fully trust.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "toolbar",
@@ -84,7 +84,7 @@ export const textPatterns: Pattern[] = [
       "An aria-label naming the group.",
       "Don't add role=\"toolbar\" unless you also script arrow-key movement, which that role promises. Without it, Tab through the buttons is correct.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "listbox",
@@ -118,7 +118,7 @@ export const textPatterns: Pattern[] = [
       "For a handful of options, checkboxes are easier to use.",
       "A single choice you can type into is the combobox (input list + datalist). Typing into a multi-select, like tags, needs script.",
     ],
-    support: ["Works everywhere. It's left out of the customizable select styling, which only covers the dropdown."],
+    support: ["It's left out of the customizable select styling, which only covers the dropdown."],
   },
   {
     slug: "quotes",
@@ -141,7 +141,7 @@ export const textPatterns: Pattern[] = [
       "A figcaption for attribution. The cite attribute isn't shown or announced.",
       "cite is for the title of a work, not the person's name.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "code",
@@ -157,7 +157,7 @@ export const textPatterns: Pattern[] = [
       "tabindex=\"0\" on any pre that can scroll, so keyboard users can scroll it. To name it, put it in a figure with a figcaption (aria-label isn't allowed on pre).",
       "A copy button needs a script.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "changes",
@@ -174,7 +174,7 @@ export const textPatterns: Pattern[] = [
     add: [
       "Don't rely on color alone. The underline and strikethrough stay.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "footnotes",
@@ -196,7 +196,7 @@ and no dependencies<sup><a href="#fn-2" id="ref-2" aria-label="Footnote 2">2</a>
       "The note you jump to is highlighted with :target.",
     ],
     add: ["aria-labels on the numbers and back links, since \"1\" and an arrow mean nothing alone."],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "dates-and-data",
@@ -231,7 +231,7 @@ The build is <data value="17408">17 KB</data>.</p>
       "aria-current=\"date\" tells screen readers which day is today, and native rings it.",
     ],
     add: ["Only use address for contact details, not every postal address on the page."],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "math",
@@ -254,7 +254,7 @@ The build is <data value="17408">17 KB</data>.</p>
       "Screen readers with math support read it as math.",
     ],
     add: ["Write MathML by hand or export it from a tool. Don't put formulas in images."],
-    support: ["MathML Core is Baseline (2023)."],
+    support: [],
   },
   {
     slug: "ruby",
@@ -268,6 +268,6 @@ The build is <data value="17408">17 KB</data>.</p>
       "rp shows parentheses in the rare browser that can't render ruby.",
     ],
     add: ["A lang attribute so the text is pronounced correctly."],
-    support: ["Works everywhere."],
+    support: [],
   },
 ];
