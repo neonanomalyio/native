@@ -51,3 +51,9 @@ export function supportFor(slug: string) {
     return { id, name, status, version };
   });
 }
+
+const rank: Status[] = ["supported", "fallback", "unsupported"];
+/** The weakest status in a list: one fallback makes the whole component "Uses fallback". */
+export function worstStatus(statuses: Status[]): Status {
+  return rank[Math.max(...statuses.map((s) => rank.indexOf(s)))];
+}

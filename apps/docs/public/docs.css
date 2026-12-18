@@ -693,21 +693,23 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
 
 /* Component pages: test results sit in a card that opens on click. */
 @layer docs {
-  details:has(> summary > #test-results) {
+  details:has(> summary > :is(#test-results, #browser-support)) {
     margin-block-start: var(--space-2xl);
     padding-inline: var(--space-lg);
     border: 1px solid var(--border);
     border-radius: calc(var(--radius) * 1.25);
   }
-  details:has(> summary > #test-results) > summary { padding-block: var(--space-lg); }
-  details:has(> summary > #test-results) > summary:hover { text-decoration-line: none; }
-  #test-results { margin: 0; font-size: 1.125rem; }
-  details:has(> summary > #test-results) > :last-child { margin-block-end: var(--space-lg); }
+  details:has(> summary > :is(#test-results, #browser-support)) > summary { padding-block: var(--space-lg); }
+  details:has(> summary > :is(#test-results, #browser-support)) > summary:hover { text-decoration-line: none; }
+  :is(#test-results, #browser-support) { margin: 0; font-size: 1.125rem; }
+  summary > :is(#test-results, #browser-support) + data { margin-inline-start: auto; }
+  details:has(> summary > :is(#test-results, #browser-support)) > :last-child { margin-block-end: var(--space-lg); }
+  details:has(> summary > #browser-support) + details { margin-block-start: var(--space-lg); }
 }
 
 /* Browser support tags: the status is the data element's value, shown as a colored dot (text stays full contrast). */
 @layer docs {
-  td > data[value] {
+  :is(td, summary) > data[value] {
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
@@ -719,13 +721,13 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     color: var(--fg);
     --tone: var(--success);
   }
-  td > data[value]::before {
+  :is(td, summary) > data[value]::before {
     content: "";
     inline-size: 0.5rem;
     block-size: 0.5rem;
     border-radius: 50%;
     background: var(--tone);
   }
-  td > data[value="fallback"] { --tone: var(--warning); }
-  td > data[value="unsupported"] { --tone: var(--danger); }
+  :is(td, summary) > data[value="fallback"] { --tone: var(--warning); }
+  :is(td, summary) > data[value="unsupported"] { --tone: var(--danger); }
 }
