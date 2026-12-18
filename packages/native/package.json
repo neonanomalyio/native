@@ -9,7 +9,8 @@
     "src",
     "bin",
     "theme.mjs",
-    "theme.d.ts"
+    "theme.d.ts",
+    "AGENTS.md"
   ],
   "style": "dist/native.css",
   "exports": {
@@ -20,7 +21,8 @@
       "default": "./theme.mjs"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./AGENTS.md": "./AGENTS.md"
   },
   "sideEffects": [
     "*.css"

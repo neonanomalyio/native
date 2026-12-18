@@ -24,6 +24,26 @@ Every pattern comes with an accessibility contract: what the browser gives you f
 </dialog>
 ```
 
+## Install
+
+```sh
+npm install @neonanomaly/native
+```
+
+```js
+import "@neonanomaly/native"; // once, in your root layout or entry file
+```
+
+Or link it with no install (once the package is on npm):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">
+```
+
+### For coding agents
+
+[`packages/native/AGENTS.md`](packages/native/AGENTS.md) spells out the HTML contract: which elements, attributes and ARIA states native styles, and what not to write. It ships in the package (`node_modules/@neonanomaly/native/AGENTS.md`), and the docs serve it with every component's markup at [native.neonanomaly.io/llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
+
 ## Theming
 
 Build a theme at [native.neonanomaly.io/themes](https://native.neonanomaly.io/themes/). Pick your brand color and a few options, and you get a theme hash. The CLI turns that hash into a stylesheet, converting your hex colors to OKLCH. It runs in Node only and adds nothing to the browser.
