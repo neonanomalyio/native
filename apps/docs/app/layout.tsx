@@ -1,5 +1,6 @@
 import { tabsScript } from "@/lib/tabs-script";
 import { copyScript } from "@/lib/copy-script";
+import { highlightScript } from "@/lib/highlight-script";
 import type { Metadata, Viewport } from "next";
 import { pageMeta, site } from "@/lib/site";
 
@@ -57,6 +58,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="module" src="/elements/index.js" />
         {/* Docs only: copy buttons on install snippets. */}
         <script dangerouslySetInnerHTML={{ __html: copyScript }} />
+        {/* Docs only: syntax colors via the CSS Custom Highlight API (no spans added). */}
+        <script dangerouslySetInnerHTML={{ __html: highlightScript }} />
       </body>
     </html>
   );

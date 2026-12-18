@@ -23,6 +23,7 @@ const palette: Swatch[] = [
 ];
 
 const status: (Swatch & { light: string; dark: string })[] = [
+  { name: "Success", token: "--success", hex: "#22C55E", light: "#15803D", dark: "#4ADE80", use: "Meters in their good range" },
   { name: "Warning", token: "--warning", hex: "#FFC857", light: "#88703E", dark: "#FFC857", use: "Meters past their limit" },
   { name: "Danger", token: "--danger", hex: "#E7000B", light: "#E7000B", dark: "#FF6467", use: "Errors, destructive actions, alerts" },
   { name: "Info", token: "--info", hex: "#084C61", light: "#084C61", dark: "#759BA7", use: "Status messages" },

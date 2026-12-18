@@ -23,6 +23,7 @@
     --warning: light-dark(#88703e, #ffc857);
     --danger: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
     --info: light-dark(#084c61, #759ba7);
+    --success: light-dark(#15803d, #4ade80);
 
     /* Type: Inter where it's installed or loaded, the OS font otherwise. */
     --font: "Inter Variable", Inter, system-ui, sans-serif;

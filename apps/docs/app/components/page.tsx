@@ -22,18 +22,29 @@ export default function Components() {
       {patternsByGroup().map(({ group, items }) => (
         <section key={group} aria-labelledby={`group-${group}`}>
           <h2 id={`group-${group}`}>{group}</h2>
-          <ul>
-            {items.map((p) => (
-              <li key={p.slug}>
-                <article>
-                  <h3>
+          {/* A plain index: one row each, so the whole set scans at a glance. */}
+          <table aria-labelledby={`group-${group}`}>
+            <thead>
+              <tr>
+                <th scope="col">Component</th>
+                <th scope="col">Elements</th>
+                <th scope="col">What it is</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((p) => (
+                <tr key={p.slug}>
+                  <th scope="row">
                     <a href={`/components/${p.slug}/`}>{p.title}</a>
-                  </h3>
-                  <p>{p.summary}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
+                  </th>
+                  <td>
+                    <code>{p.element}</code>
+                  </td>
+                  <td>{p.summary}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       ))}
     </Shell>

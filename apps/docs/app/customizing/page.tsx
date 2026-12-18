@@ -101,7 +101,7 @@ button.setAttribute("aria-expanded", "true");
 panel.hidden = false;`;
 
 const tokenGroups: [string, string[], string][] = [
-  ["Color", ["--bg", "--fg", "--surface", "--muted", "--border", "--border-strong", "--link", "--accent", "--accent-fg", "--warning", "--danger", "--info"], "Use light-dark() to give each scheme its own value."],
+  ["Color", ["--bg", "--fg", "--surface", "--muted", "--border", "--border-strong", "--link", "--accent", "--accent-fg", "--success", "--warning", "--danger", "--info"], "Use light-dark() to give each scheme its own value."],
   ["Type", ["--font", "--mono", "--small"], "Body text follows the reader's font size; --small is for labels, controls and captions."],
   ["Space", ["--space-2xs", "--space-xs", "--space-sm", "--space-md", "--space-lg", "--space-xl", "--space-2xl", "--space-3xl", "--space"], "A 2px-based scale in rem. --space (8px) is the default gap."],
   ["Size and shape", ["--control", "--radius", "--measure"], "Control height, corner radius (cards and dialogs scale from it) and line length."],

@@ -57,6 +57,13 @@
     }
   }
 
+  /*
+   * Docs pages use the whole width beside the sidebar. Only running text keeps
+   * the library's measure, so lines stay readable on wide screens.
+   */
+  body > :has(> aside:first-child + :last-child) > main > * { max-inline-size: none; }
+  body > :has(> aside:first-child + :last-child) > main :is(p, li, dd, blockquote) { max-inline-size: var(--measure); }
+
   /* A scrolling main that the skip link focuses gets no focus ring. */
   body main:focus { outline: none; }
 }
@@ -599,4 +606,32 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     body > a[href^="#"]:first-of-type,
     pre > button { display: none; }
   }
+}
+
+/*
+ * Syntax colors for code blocks. lib/highlight-script.ts registers the ranges;
+ * these only paint them, so the markup stays plain <pre><code>. Each color keeps
+ * 4.5:1 on the code block's surface in both schemes.
+ */
+@layer docs {
+  :root {
+    --code-tag: light-dark(oklch(0.5 0.13 150), oklch(0.8 0.13 150));
+    --code-attr: light-dark(oklch(0.5 0.16 260), oklch(0.78 0.1 250));
+    --code-string: light-dark(oklch(0.5 0.12 50), oklch(0.82 0.1 70));
+    --code-keyword: light-dark(oklch(0.5 0.18 330), oklch(0.78 0.13 330));
+    --code-number: light-dark(oklch(0.5 0.1 200), oklch(0.8 0.09 200));
+  }
+  ::highlight(code-tag) { color: var(--code-tag); }
+  ::highlight(code-attr), ::highlight(code-property) { color: var(--code-attr); }
+  ::highlight(code-string) { color: var(--code-string); }
+  ::highlight(code-keyword), ::highlight(code-command) { color: var(--code-keyword); }
+  ::highlight(code-number) { color: var(--code-number); }
+  ::highlight(code-comment), ::highlight(code-punct) { color: var(--muted); }
+}
+
+/* Components index: names and elements stay on one line; only the summary wraps. */
+@layer docs {
+  table[aria-labelledby^="group-"] tr > :not(:last-child) { white-space: nowrap; }
+  /* Room for the summary too: below this width the page scrolls sideways instead of squeezing it. */
+  table[aria-labelledby^="group-"] { min-inline-size: 48rem; }
 }
