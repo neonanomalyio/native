@@ -28,6 +28,9 @@ jobs:
       - run: pnpm --filter docs build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Docs analytics (PostHog project key is public by design). Unset = no analytics.
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/docs/out
