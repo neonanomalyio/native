@@ -730,4 +730,5 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   }
   :is(td, summary) > data[value="fallback"] { --tone: var(--warning); }
   :is(td, summary) > data[value="unsupported"] { --tone: var(--danger); }
+  td > data[value] + small { margin-inline-start: var(--space); color: var(--muted); }
 }

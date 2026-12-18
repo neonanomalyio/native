@@ -41,14 +41,17 @@ function since(feature: string, browser: string): number | null {
 
 /** Status per browser for a component, and the version it reached that status in. */
 export function supportFor(slug: string) {
-  const { core = [], enhance = [] } = needs[slug] ?? {};
+  const { core = [], enhance: notes = {} } = needs[slug] ?? {};
+  const enhance = Object.keys(notes);
   return browsers.map(({ id, name }) => {
     const coreSince = core.map((f) => since(f, id));
     const enhanceSince = enhance.map((f) => since(f, id));
     const status: Status = coreSince.includes(null) ? "unsupported" : enhanceSince.includes(null) ? "fallback" : "supported";
     const counted = status === "supported" ? [...coreSince, ...enhanceSince] : coreSince;
     const version = counted.length && status !== "unsupported" ? Math.max(...(counted as number[])) : null;
-    return { id, name, status, version };
+    // What a browser without some enhancement shows instead, each note once.
+    const note = [...new Set(enhance.filter((_, i) => enhanceSince[i] === null).map((f) => notes[f]))].join(". ");
+    return { id, name, status, version, note };
   });
 }
 

@@ -94,18 +94,12 @@ export default async function PatternPage({ params }: Props) {
                     <th scope="row">{b.name}</th>
                     <td>
                       <data value={b.status}>{statusLabel[b.status]}</data>
+                      {b.note && <small>{b.note}.</small>}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            {pattern.support.length > 0 && (
-              <ul>
-                {pattern.support.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            )}
           </details>
         );
       })()}
