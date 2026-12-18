@@ -57,6 +57,13 @@
     }
   }
 
+  /*
+   * Docs pages use the whole width beside the sidebar. Only running text keeps
+   * the library's measure, so lines stay readable on wide screens.
+   */
+  body > :has(> aside:first-child + :last-child) > main > * { max-inline-size: none; }
+  body > :has(> aside:first-child + :last-child) > main :is(p, li, dd, blockquote) { max-inline-size: var(--measure); }
+
   /* A scrolling main that the skip link focuses gets no focus ring. */
   body main:focus { outline: none; }
 }
