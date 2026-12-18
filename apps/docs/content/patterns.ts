@@ -74,8 +74,8 @@ const basePatterns: Pattern[] = [
       "A visible way to close it. Not everyone knows about Escape.",
     ],
     support: [
-      "command and commandfor are Baseline as of January 2026 (Chrome 135, Firefox 144, Safari 26.2). For older browsers, add the invokers polyfill or a one-line showModal() handler.",
-      "closedby is an Interop 2026 focus area. Where it isn't supported, the backdrop click does nothing and Escape still works.",
+      "For browsers older than the ones in the table, add the invokers polyfill or a one-line showModal() handler.",
+      "In browsers without closedby, a click on the backdrop does nothing. Escape still closes the dialog.",
       "The open and close animation uses @starting-style. Without it the dialog simply appears.",
     ],
   },
@@ -136,8 +136,8 @@ const basePatterns: Pattern[] = [
       "A text label on the button, or aria-label if it's icon-only.",
     ],
     support: [
-      "The Popover API is Baseline (2024).",
-      "Positioning next to the button uses CSS anchor positioning, an Interop 2026 focus area. Without it, the popover opens in the center of the screen and still works.",
+      
+      "Without CSS anchor positioning, the popover opens in the center of the screen and still works.",
     ],
   },
   {
@@ -170,7 +170,7 @@ const basePatterns: Pattern[] = [
       "Don't nest interactive elements like links inside summary.",
     ],
     support: [
-      "details with name is Baseline (2024).",
+      
       "The open animation uses ::details-content and interpolate-size. Where those aren't supported, panels open instantly.",
     ],
   },
@@ -199,8 +199,8 @@ const basePatterns: Pattern[] = [
       "To let people type to find an option, use the combobox (input list + datalist) instead.",
     ],
     support: [
-      "Customizable select works in Chrome and Edge 135+, and WebKit has announced it for Safari 27.",
-      "Everywhere else it falls back to the normal select, styled to match the other fields. The extra markup inside options is ignored.",
+      
+      "Without customizable select (Firefox for now), it's the normal select, styled to match the other fields. The extra markup inside options is ignored.",
     ],
   },
   {
@@ -244,7 +244,7 @@ const basePatterns: Pattern[] = [
       "Group related checkboxes or radios in a fieldset with a legend.",
     ],
     support: [
-      ":user-invalid is Baseline (2023).",
+      
       "The browser's own error bubbles can't be styled and their wording differs by browser.",
     ],
   },
@@ -401,7 +401,7 @@ const basePatterns: Pattern[] = [
       "A lang attribute on <html> so text is pronounced in the right language.",
       "Link text that makes sense on its own. Avoid \"click here\".",
     ],
-    support: ["All of it works in every browser."],
+    support: [],
   },
   {
     slug: "table",
@@ -438,7 +438,7 @@ const basePatterns: Pattern[] = [
       "If the table can be wider than the screen, wrap it in a region with a label and tabindex=\"0\" so keyboard users can scroll it.",
       "Don't use tables for layout.",
     ],
-    support: ["Works everywhere. The scroll wrapper uses :has(), which is Baseline (2023)."],
+    support: ["Without :has(), a wide table overflows instead of scrolling inside its wrapper."],
   },
   {
     slug: "buttons",
@@ -476,7 +476,7 @@ const basePatterns: Pattern[] = [
       "aria-disabled=\"true\" instead of disabled when the button should stay focusable and explain why it's unavailable. native styles both the same.",
       "Use a link, not a button, when it goes to another page.",
     ],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "text-fields",
@@ -527,7 +527,7 @@ const basePatterns: Pattern[] = [
       "The right autocomplete token for anything about the person.",
       "Use inputmode=\"numeric\" rather than type=\"number\" for ZIP codes, card numbers and other digits that aren't quantities.",
     ],
-    support: ["All of these types are Baseline."],
+    support: [],
   },
   {
     slug: "date-and-time",
@@ -558,7 +558,7 @@ const basePatterns: Pattern[] = [
       "For a date range, two fields with min on the second, updated by a small script.",
     ],
     support: [
-      "date, time and datetime-local work in every current browser.",
+      
       "month and week are left out here: they aren't supported in Safari or Firefox and fall back to a plain text box.",
     ],
   },
@@ -593,7 +593,7 @@ const basePatterns: Pattern[] = [
       "indeterminate (\"some selected\") can only be set from script.",
     ],
     support: [
-      "Checkboxes and radios work everywhere. The switch attribute is Safari only for now; other browsers show a regular checkbox.",
+      "The switch attribute is Safari only for now; other browsers show a regular checkbox.",
     ],
   },
   {
@@ -672,9 +672,9 @@ const basePatterns: Pattern[] = [
       "For the scripted version, wrap the field in <native-combobox> and load @neonanomaly/native-elements. Nothing else changes.",
     ],
     support: [
-      "Baseline. The native suggestion popup is browser UI: it can't be styled, and its look differs by browser (Chrome on macOS shows a dark bubble).",
+      "The native suggestion popup is browser UI: it can't be styled, and its look differs by browser (Chrome on macOS shows a dark bubble).",
       "native repaints Chromium's arrow to match the select's. Firefox and Safari show no arrow.",
-      "The scripted popup is anchored to the field with CSS anchor positioning. Without it, it still opens, in the middle of the screen.",
+      "The scripted popup is anchored to the field with CSS anchor positioning. In older browsers it opens in the middle of the screen instead.",
     ],
   },
   {
@@ -709,7 +709,7 @@ const basePatterns: Pattern[] = [
       "A list pointing at a datalist draws tick marks, with no script. A live number next to the slider (an output) needs a script, so native leaves it out.",
       "aria-valuetext on a range when the number alone isn't meaningful, like \"60 percent\".",
     ],
-    support: ["All three are Baseline. The color and file pickers look different on each OS."],
+    support: ["The color and file pickers look different on each OS."],
   },
   {
     slug: "fieldset",
@@ -748,7 +748,7 @@ const basePatterns: Pattern[] = [
       "disabled on the fieldset disables every field inside it.",
     ],
     add: ["Keep legends short, since they're repeated for each field in some screen readers."],
-    support: ["Works everywhere."],
+    support: [],
   },
   {
     slug: "progress-and-meter",
@@ -782,7 +782,7 @@ const basePatterns: Pattern[] = [
       "Don't use meter for task progress; that's what progress is for.",
       "Updating the value is a script's job.",
     ],
-    support: ["Both are Baseline. Their look differs a little by browser."],
+    support: ["Their look differs a little by browser."],
   },
   {
     slug: "tabs",
@@ -849,7 +849,7 @@ ${tabsScript}
       "ARIA tabs: the script above (or your own) to keep aria-selected, tabindex and hidden in sync, plus aria-controls and aria-labelledby.",
     ],
     support: [
-      "No script: exclusive details are Baseline (2024). The tab layout uses ::details-content (Chrome 131, Safari 18.4, Firefox 143); elsewhere it falls back to a stacked accordion.",
+      "No script: in browsers without ::details-content, the tabs fall back to a stacked accordion.",
       "ARIA tabs: the roles work in every browser and screen reader.",
     ],
   },

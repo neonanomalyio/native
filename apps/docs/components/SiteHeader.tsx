@@ -81,6 +81,9 @@ export function SiteFooter() {
         <p>
           MIT licensed. Made by <a href="https://neonanomaly.io">Neon Anomaly</a>.
         </p>
+        <p>
+          Icons by <a href="https://phosphoricons.com">Phosphor</a>.
+        </p>
       </div>
       <nav aria-label="Footer">
         {footerGroups.map((g) => (

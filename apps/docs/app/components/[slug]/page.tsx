@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Example } from "@/components/Example";
 import { getPattern, patterns } from "@/content/patterns";
 import { TestResults } from "@/components/TestResults";
+import { statusLabel, supportFor } from "@/lib/support";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -71,11 +72,31 @@ export default async function PatternPage({ params }: Props) {
       </ul>
 
       <h2>Browser support</h2>
-      <ul>
-        {pattern.support.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Browser</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {supportFor(pattern.slug).map((b) => (
+            <tr key={b.id}>
+              <th scope="row">{b.name}</th>
+              <td>
+                <data value={b.status}>{statusLabel[b.status]}</data>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {pattern.support.length > 0 && (
+        <ul>
+          {pattern.support.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
 
       <TestResults slug={pattern.slug} />
     </Shell>

@@ -702,5 +702,30 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   details:has(> summary > #test-results) > summary { padding-block: var(--space-lg); }
   details:has(> summary > #test-results) > summary:hover { text-decoration-line: none; }
   #test-results { margin: 0; font-size: 1.125rem; }
-  details:has(> summary > #test-results) > details:last-child { border-block-end: 0; }
+  details:has(> summary > #test-results) > :last-child { margin-block-end: var(--space-lg); }
+}
+
+/* Browser support tags: the status is the data element's value, shown as a colored dot (text stays full contrast). */
+@layer docs {
+  td > data[value] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0.125rem var(--space-sm);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: var(--small);
+    font-weight: 500;
+    color: var(--fg);
+    --tone: var(--success);
+  }
+  td > data[value]::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  td > data[value="fallback"] { --tone: var(--warning); }
+  td > data[value="unsupported"] { --tone: var(--danger); }
 }

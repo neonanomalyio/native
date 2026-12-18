@@ -100,14 +100,12 @@ export function TestResults({ slug }: { slug: string }) {
           })}
         </tbody>
       </table>
-      <details>
-        <summary>Accessibility tree in Chromium</summary>
-        {result.tree.map((t) => (
-          <pre key={t.label} tabIndex={0}>
-            <code>{t.snapshot}</code>
-          </pre>
-        ))}
-      </details>
+      <h3>Accessibility tree in Chromium</h3>
+      {result.tree.map((t) => (
+        <pre key={t.label} tabIndex={0}>
+          <code>{t.snapshot}</code>
+        </pre>
+      ))}
     </details>
   );
 }
