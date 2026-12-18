@@ -51,6 +51,20 @@ export default function GettingStarted() {
         <code>{`import "@neonanomaly/native";`}</code>
       </pre>
 
+      <h3>No install</h3>
+      <p>Or skip npm and link the file from a CDN. This works once the package is published.</p>
+      <pre tabIndex={0}>
+        <code>{`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">`}</code>
+      </pre>
+
+      <h3>For coding agents</h3>
+      <p>
+        native&apos;s rules fit in one file. Point your agent at{" "}
+        <a href="/llms.txt">llms.txt</a>, or at <code>node_modules/@neonanomaly/native/AGENTS.md</code>{" "}
+        once the package is installed. It spells out the markup native expects, so agents write HTML that
+        native can style.
+      </p>
+
       <h2>Plain HTML</h2>
       <pre tabIndex={0}>
         <code>{html}</code>

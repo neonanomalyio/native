@@ -1,0 +1,17 @@
+{
+  "name": "examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs ../apps/docs/public/demos"
+  },
+  "dependencies": {
+    "@neonanomaly/native": "workspace:*",
+    "marked": "^18.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

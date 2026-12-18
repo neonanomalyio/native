@@ -1,5 +1,6 @@
 import { patternsByGroup } from "@/content/patterns";
 import { comparisons } from "@/content/compare";
+import { examples } from "@/content/examples";
 import { SiteFooter, SiteHeader, type Section } from "@/components/SiteHeader";
 
 const guides = [
@@ -7,7 +8,7 @@ const guides = [
   { href: "/customizing/", label: "Customizing" },
   { href: "/colors/", label: "Colors" },
   { href: "/tokens/", label: "Tokens" },
-  { href: "/not-native/", label: "Not native yet" },
+  { href: "/llms.txt", label: "llms.txt" },
 ];
 
 const sectionOf = (path: string): Section =>
@@ -60,7 +61,7 @@ export function Shell({ current, children }: { current: string; children: React.
             </>
           ) : (
             <>
-            <h2>Get started</h2>
+            <h2>Documentation</h2>
             <ul>
               {guides.map((g) => (
                 <li key={g.href}>
@@ -69,6 +70,19 @@ export function Shell({ current, children }: { current: string; children: React.
                   </a>
                 </li>
               ))}
+            </ul>
+            <h2>Examples</h2>
+            <ul>
+              {examples.map((e) => {
+                const href = `/examples/${e.slug}/`;
+                return (
+                  <li key={e.slug}>
+                    <a href={href} aria-current={mark(href)}>
+                      {e.title}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
             <h2>Compare</h2>
             <ul>

@@ -63,6 +63,34 @@
   [popover] > ul > hr {
     margin-block: var(--space-xs);
   }
+
+  /*
+   * Listbox popup, as a script-driven combobox draws it (@neonanomaly/native-elements).
+   * Options look like menu items. The script marks the active option with
+   * aria-selected="true", the same attribute screen readers announce.
+   */
+  ul[role~="listbox"] {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-xs);
+  }
+  [role~="listbox"][popover] {
+    max-block-size: min(20rem, 50dvh);
+    overflow-y: auto;
+  }
+  @supports (min-inline-size: anchor-size(inline)) {
+    [role~="listbox"][popover] { min-inline-size: anchor-size(inline); }
+  }
+  [role~="option"] {
+    display: flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space);
+    min-block-size: var(--control);
+    border-radius: calc(var(--radius) * 0.75);
+    cursor: default;
+  }
+  [role~="option"]:hover,
+  [role~="option"][aria-selected="true"] { background: var(--surface); }
 }
 
 @layer native.patterns {
@@ -102,7 +130,8 @@
     }
 
     /* When there's no room above, the tooltip flips below and the caret flips with it. */
-    @container anchored(fallback: flip-block) {
+    /* Extra parentheses: same query, but Lightning CSS (the CSS parser in Next.js) can read it. */
+    @container (anchored(fallback: flip-block)) {
       [popover="hint"]::after {
         inset-block-start: auto;
         inset-block-end: 100%;

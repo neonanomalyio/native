@@ -1,0 +1,73 @@
+/*
+ * Print: black on white, everything expanded, nothing cut off by a scroll box.
+ * Links and abbreviations print what they point to, since paper can't hover.
+ */
+@media print {
+  @layer native.tokens {
+    :root { color-scheme: light; }
+  }
+
+  @layer native.patterns {
+    @page { margin: 1.5cm; }
+
+    html { font-size: 11pt; }
+    body { background: none; }
+
+    h1, h2, h3, h4, h5, h6, dt, caption, legend, summary { break-after: avoid; }
+    p, li, dd, blockquote { orphans: 3; widows: 3; }
+    pre, blockquote, figure, img, video, svg, tr, fieldset, article { break-inside: avoid; }
+
+    /* A link's address, after the text. Skip in-page links and links that already show their address. */
+    a[href^="http"]:not(:has(img))::after {
+      content: " (" attr(href) ")";
+      font-size: 0.85em;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    abbr[title]::after { content: " (" attr(title) ")"; }
+
+    /* Scroll boxes grow to fit, and code wraps instead of running off the page. */
+    pre { white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere; }
+    [role="region"]:has(> table),
+    [role~="tablist"],
+    :is([data-layout~="sidebar"], :has(> aside:first-child + :last-child)) > :first-child {
+      overflow: visible;
+      position: static;
+      max-block-size: none;
+    }
+
+    /* Every disclosure prints open. */
+    details::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+    summary::after { content: none; }
+
+    /* Tabs with no script print as sections, each under its own title. */
+    [data-layout~="tabs"] { display: block; }
+    [data-layout~="tabs"] > details > summary {
+      border: 0;
+      color: var(--fg);
+      font-weight: 600;
+      padding-inline: 0;
+    }
+    [data-layout~="tabs"] > details:is([open], :not([open]))::details-content { display: block; border: 0; padding-block-start: 0; }
+
+    /* A carousel prints as a plain list of its items. */
+    [aria-roledescription~="carousel"] {
+      overflow: visible;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+      grid-auto-columns: auto;
+    }
+
+    /*
+     * Browsers drop backgrounds when printing. Controls keep theirs, since
+     * a primary button or a checked switch would lose its text or its state.
+     */
+    :is(button, input, select, progress, meter, mark, ins, del, kbd) { print-color-adjust: exact; }
+
+    /* Only one thing on paper should look busy: nothing. */
+    [aria-busy="true"] { background-image: none; }
+  }
+}

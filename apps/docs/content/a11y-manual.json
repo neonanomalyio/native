@@ -1,0 +1,17 @@
+{
+  "visual": {
+    "date": "2026-12-18",
+    "browser": "Chromium 158",
+    "how": "Every example screenshotted with forced colors on, with dir=\"rtl\" on the page, and with print media, then checked by eye.",
+    "fixed": [
+      "Forced colors: pressed buttons, the selected tab, the current carousel dot, the busy bar and invalid fields lost their state. They now use system colors.",
+      "Right to left: the switch knob started on the wrong side, code ran backwards, and URL, email and phone fields reversed their text.",
+      "Print: closed disclosures and tabs hid their content and scroll boxes cut it off. The new print styles open them and let them grow."
+    ]
+  },
+  "screenReaders": [
+    { "name": "VoiceOver with Safari", "platform": "macOS" },
+    { "name": "NVDA with Firefox", "platform": "Windows" }
+  ],
+  "results": {}
+}

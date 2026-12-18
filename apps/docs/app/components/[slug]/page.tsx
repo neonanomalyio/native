@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { Example } from "@/components/Example";
 import { getPattern, patterns } from "@/content/patterns";
+import { TestResults } from "@/components/TestResults";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -74,6 +75,8 @@ export default async function PatternPage({ params }: Props) {
           <li key={item}>{item}</li>
         ))}
       </ul>
+
+      <TestResults slug={pattern.slug} />
     </Shell>
   );
 }

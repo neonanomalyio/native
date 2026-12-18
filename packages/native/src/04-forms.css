@@ -184,6 +184,21 @@
   :has(> :is(:user-invalid, [aria-invalid="true"])) > label {
     color: var(--danger);
   }
+  /* A checkbox or radio sits inside its label, so its message follows the label. */
+  label:has(> input) ~ [role~="alert"] {
+    display: none;
+    color: var(--danger);
+    font-size: var(--small);
+    margin-block-start: var(--space-xs);
+  }
+  label:has(> :is(:user-invalid, [aria-invalid="true"])) ~ [role~="alert"] { display: block; }
+  label:has(> :is(:user-invalid, [aria-invalid="true"])) { color: var(--danger); }
+  input:is([type="checkbox"], [type="radio"]):is(:user-invalid, [aria-invalid="true"]) {
+    outline: 2px solid var(--danger);
+    outline-offset: 1px;
+  }
+  /* A form-level message ("There are 2 problems with the form") reads as an error too. */
+  p[role~="alert"] { color: var(--danger); font-weight: 500; }
 
   /* Buttons */
   button,
@@ -360,6 +375,14 @@
       no-repeat right center / 1.125rem 100%,
       var(--accent);
   }
+  /* Addresses, emails and phone numbers read left to right, even on a right-to-left page. */
+  input:is([type="url"], [type="email"], [type="tel"]):dir(rtl):not([dir]) {
+    direction: ltr;
+    text-align: end;
+  }
+  /* Right to left: the knob starts at the right and slides left. */
+  input[type="checkbox"][role~="switch"]:dir(rtl) { background-position: right center, 0 0; }
+  input[type="checkbox"][role~="switch"]:dir(rtl):checked { background-position: left center, 0 0; }
   input[type="checkbox"][role~="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
   @media (forced-colors: active) {
     input[type="checkbox"][role~="switch"] { appearance: auto; }

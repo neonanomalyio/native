@@ -24,6 +24,26 @@ Every pattern comes with an accessibility contract: what the browser gives you f
 </dialog>
 ```
 
+## Install
+
+```sh
+npm install @neonanomaly/native
+```
+
+```js
+import "@neonanomaly/native"; // once, in your root layout or entry file
+```
+
+Or link it with no install (once the package is on npm):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">
+```
+
+### For coding agents
+
+[`packages/native/AGENTS.md`](packages/native/AGENTS.md) spells out the HTML contract: which elements, attributes and ARIA states native styles, and what not to write. It ships in the package (`node_modules/@neonanomaly/native/AGENTS.md`), and the docs serve it with every component's markup at [native.neonanomaly.io/llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
+
 ## Theming
 
 Build a theme at [native.neonanomaly.io/themes](https://native.neonanomaly.io/themes/). Pick your brand color and a few options, and you get a theme hash. The CLI turns that hash into a stylesheet, converting your hex colors to OKLCH. It runs in Node only and adds nothing to the browser.
@@ -41,12 +61,16 @@ Load `native-theme.css` after `native.css`.
 | Path | What |
 | --- | --- |
 | `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. |
+| `packages/elements` | `@neonanomaly/native-elements`: optional scripts (`<native-combobox>`, `<native-menu>`) that wrap markup which already works without them. |
 | `apps/docs` | The docs site (Next.js, static export). It is styled only by native. |
+| `examples` | Real-world pages (React, Next.js, Markdown, a CMS post, a server form) rendered with native.css alone. |
 
 ```sh
 pnpm install
 pnpm dev     # docs at http://localhost:3000
 pnpm build   # library + static docs in apps/docs/out
+pnpm check   # no classes, styles or stray data-*; W3C validator
+pnpm audit:a11y   # axe, tab order, ARIA tree and reduced motion for every component (after a build)
 ```
 
 ## Principles
