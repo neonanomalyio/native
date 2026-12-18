@@ -50,7 +50,8 @@ export default async function PatternPage({ params }: Props) {
         </>
       ) : (
         <>
-          <h2>Example</h2>
+          {/* Hidden from view, kept for screen readers and the heading outline (demos use h3). */}
+          <h2 id="example">Example</h2>
           <Example html={pattern.html ?? ""} label={pattern.title} live={pattern.live} />
         </>
       )}
