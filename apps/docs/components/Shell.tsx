@@ -8,7 +8,7 @@ const guides = [
   { href: "/customizing/", label: "Customizing" },
   { href: "/colors/", label: "Colors" },
   { href: "/tokens/", label: "Tokens" },
-  { href: "/not-native/", label: "Not native yet" },
+  { href: "/llms.txt", label: "llms.txt" },
 ];
 
 const sectionOf = (path: string): Section =>

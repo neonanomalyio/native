@@ -6,7 +6,7 @@ import { examples } from "@/content/examples";
 import { patterns } from "@/content/patterns";
 import { site } from "@/lib/site";
 
-const guides = ["/", "/getting-started/", "/customizing/", "/colors/", "/tokens/", "/not-native/"];
+const guides = ["/", "/getting-started/", "/customizing/", "/colors/", "/tokens/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

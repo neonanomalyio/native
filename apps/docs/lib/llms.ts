@@ -40,7 +40,6 @@ export function llms() {
     `- [Getting started](${site.url}/getting-started/)`,
     `- [Customizing](${site.url}/customizing/): tokens, layers and overrides`,
     `- [Themes](${site.url}/themes/): build a theme, then \`npx @neonanomaly/native init <hash>\``,
-    `- [Not native yet](${site.url}/not-native/): what still needs a script`,
     "",
     "## Components",
     "",
