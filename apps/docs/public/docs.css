@@ -690,3 +690,17 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     white-space: nowrap;
   }
 }
+
+/* Component pages: test results sit in a card that opens on click. */
+@layer docs {
+  details:has(> summary > #test-results) {
+    margin-block-start: var(--space-2xl);
+    padding-inline: var(--space-lg);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.25);
+  }
+  details:has(> summary > #test-results) > summary { padding-block: var(--space-lg); }
+  details:has(> summary > #test-results) > summary:hover { text-decoration-line: none; }
+  #test-results { margin: 0; font-size: 1.125rem; }
+  details:has(> summary > #test-results) > details:last-child { border-block-end: 0; }
+}
