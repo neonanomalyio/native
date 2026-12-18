@@ -9,15 +9,20 @@ export const metadata: Metadata = pageMeta({
   path: "/not-native/",
 });
 
-const gaps = [
+const wrapped = [
   {
     name: "Combobox with filtering",
-    why: "datalist suggests values and a customizable select styles its options, but filtering as you type, async results, or forcing a match needs script and the ARIA combobox pattern.",
+    href: "/components/datalist/#with-script",
+    why: "<native-combobox> turns an input list and its datalist into a styled ARIA listbox that matches any part of the text. Async results and forcing a match are still up to you.",
   },
   {
     name: "Menu with arrow keys",
-    why: "The popover menu here uses Tab, which is right for a list of links and buttons. A true role=\"menu\" with arrow keys and type-ahead needs script.",
+    href: "/components/popover-menu/#with-script",
+    why: "<native-menu> turns a popover of links and buttons into an ARIA menu with arrow keys, Home and End, and type-ahead.",
   },
+];
+
+const gaps = [
   {
     name: "Tree view",
     why: "Nested details can show a hierarchy, but tree keyboard behavior (arrows to expand and move) needs script.",
@@ -45,11 +50,28 @@ export default function NotNative() {
     <Shell current="/not-native/">
       <h1>Not native yet</h1>
       <p>
-        native only documents what the browser does on its own. These common components still need
-        script today, so they aren't part of the library. Use a headless library for
-        them, or write the script yourself following the{" "}
+        native.css only styles what the browser does on its own. These common components still need
+        script today, so the stylesheet can&apos;t do them alone. Two are covered by native&apos;s optional
+        script wrappers. For the rest, use a headless library, or write the script yourself following the{" "}
         <a href="https://www.w3.org/WAI/ARIA/apg/components/">ARIA Authoring Practices</a>.
       </p>
+      <h2>Wrapped by native-elements</h2>
+      <p>
+        <code>@neonanomaly/native-elements</code> is a separate, optional package of small scripts. Each one
+        wraps markup that already works without it, so the page stays usable before the script loads.
+      </p>
+      <dl>
+        {wrapped.map((g) => (
+          <Fragment key={g.name}>
+            <dt>
+              <a href={g.href}>{g.name}</a>
+            </dt>
+            <dd>{g.why}</dd>
+          </Fragment>
+        ))}
+      </dl>
+
+      <h2>Still needs your own script</h2>
       <dl>
         {gaps.map((g) => (
           <Fragment key={g.name}>

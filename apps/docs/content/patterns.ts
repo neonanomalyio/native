@@ -85,8 +85,13 @@ const basePatterns: Pattern[] = [
     title: "Popover menu",
     element: "[popover]",
     summary:
-      "A list of actions that opens next to its button and closes when you click away.",
-    html: `<button type="button" commandfor="account-menu" command="toggle-popover">
+      "A list of actions that opens next to its button and closes when you click away. Wrap it in <native-menu> for a true menu with arrow keys.",
+    sections: [
+      {
+        id: "no-script",
+        title: "No script",
+        intro: "<p>A popover of links and buttons. You move through it with Tab, which is right for a disclosure.</p>",
+        html: `<button type="button" commandfor="account-menu" command="toggle-popover">
   Account
 </button>
 
@@ -97,6 +102,27 @@ const basePatterns: Pattern[] = [
     <li><button type="button">Sign out</button></li>
   </ul>
 </div>`,
+      },
+      {
+        id: "with-script",
+        title: "With native-elements",
+        intro: "<p>The same markup inside <code>&lt;native-menu&gt;</code>, from <code>@neonanomaly/native-elements</code>. The script adds the menu and menuitem roles and the APG menu button keys: focus moves into the menu when it opens, Up and Down wrap, Home and End jump, and typing a letter jumps to the next item that starts with it. Opening, Escape and focus return stay the browser's.</p>",
+        html: `<native-menu>
+  <button type="button" commandfor="file-menu" command="toggle-popover">
+    File
+  </button>
+  <div id="file-menu" popover>
+    <ul>
+      <li><button type="button">New</button></li>
+      <li><button type="button">Open…</button></li>
+      <li><button type="button">Save</button></li>
+      <li><hr></li>
+      <li><button type="button">Export</button></li>
+    </ul>
+  </div>
+</native-menu>`,
+      },
+    ],
     free: [
       "Light dismiss: clicking outside or pressing Escape closes it.",
       "The button exposes its expanded or collapsed state to assistive tech. native gives it a caret that turns over while the popover is open.",
@@ -105,7 +131,8 @@ const basePatterns: Pattern[] = [
       "Only one auto popover is open at a time, so menus close each other.",
     ],
     add: [
-      "Don't add role=\"menu\". That role promises arrow-key navigation, which needs JavaScript. Without it, this is a disclosure of links and buttons, and Tab is the right way to move through it.",
+      "Without the script, don't add role=\"menu\". That role promises arrow-key navigation. Without it, this is a disclosure of links and buttons, and Tab is the right way to move through it.",
+      "For arrow keys, wrap the button and popover in <native-menu> and load @neonanomaly/native-elements. It adds the roles itself.",
       "A text label on the button, or aria-label if it's icon-only.",
     ],
     support: [
@@ -598,8 +625,13 @@ const basePatterns: Pattern[] = [
     group: "Forms",
     title: "Combobox",
     element: "<input list> + <datalist>",
-    summary: "The native combobox: a text field with suggestions that filter as you type. People can still type anything.",
-    html: `<p>
+    summary: "A text field with suggestions. Native, the browser filters them as you type. Wrapped in <native-combobox>, they become a styled ARIA listbox that matches any part of the text.",
+    sections: [
+      {
+        id: "no-script",
+        title: "No script",
+        intro: "<p>The browser's own combobox. Suggestions filter as you type, from the start of each word in most browsers, in a popup the browser draws.</p>",
+        html: `<p>
   <label for="dl-browser">Favorite browser</label>
   <input id="dl-browser" name="browser" list="dl-browsers">
   <datalist id="dl-browsers">
@@ -609,16 +641,40 @@ const basePatterns: Pattern[] = [
     <option value="Safari"></option>
   </datalist>
 </p>`,
+      },
+      {
+        id: "with-script",
+        title: "With native-elements",
+        intro: "<p>The same markup inside <code>&lt;native-combobox&gt;</code>, from <code>@neonanomaly/native-elements</code>. The script turns the datalist into an ARIA listbox (the APG list-autocomplete combobox) that native.css styles: it matches any part of the text, opens with a click or the arrow keys, and picks with Enter. Until the script loads, it's the native version above.</p>",
+        html: `<native-combobox>
+  <label for="nc-framework">Framework</label>
+  <input id="nc-framework" name="framework" list="nc-frameworks">
+  <datalist id="nc-frameworks">
+    <option value="Angular"></option>
+    <option value="Astro"></option>
+    <option value="Eleventy"></option>
+    <option value="Next.js"></option>
+    <option value="Nuxt"></option>
+    <option value="Remix"></option>
+    <option value="SvelteKit"></option>
+    <option value="Plain HTML"></option>
+  </datalist>
+</native-combobox>`,
+      },
+    ],
     free: [
       "Suggestions filter as you type and can be picked with the keyboard.",
       "It's still a free-text field, so any value can be entered.",
+      "With the script: role=\"combobox\", aria-expanded, aria-controls and aria-activedescendant on the field, and aria-selected on the active option, so screen readers follow along.",
     ],
     add: [
       "Use a select instead if only the listed values are allowed.",
+      "For the scripted version, wrap the field in <native-combobox> and load @neonanomaly/native-elements. Nothing else changes.",
     ],
     support: [
-      "Baseline. The suggestion popup is browser UI: it can't be styled, and its look differs by browser (Chrome on macOS shows a dark bubble).",
+      "Baseline. The native suggestion popup is browser UI: it can't be styled, and its look differs by browser (Chrome on macOS shows a dark bubble).",
       "native repaints Chromium's arrow to match the select's. Firefox and Safari show no arrow.",
+      "The scripted popup is anchored to the field with CSS anchor positioning. Without it, it still opens, in the middle of the screen.",
     ],
   },
   {

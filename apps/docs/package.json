@@ -2,9 +2,9 @@
   "name": "docs",
   "private": true,
   "scripts": {
-    "predev": "pnpm --filter @neonanomaly/native build && pnpm --filter examples build && node -e \"const fs=require('fs');fs.copyFileSync('node_modules/@neonanomaly/native/dist/native.css','public/native.css');fs.mkdirSync('public/fonts',{recursive:true});fs.copyFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','public/fonts/inter-latin-wght-normal.woff2')\"",
+    "predev": "pnpm --filter @neonanomaly/native build && pnpm --filter examples build && node -e \"const fs=require('fs');fs.copyFileSync('node_modules/@neonanomaly/native/dist/native.css','public/native.css');fs.mkdirSync('public/fonts',{recursive:true});fs.copyFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','public/fonts/inter-latin-wght-normal.woff2');fs.cpSync('node_modules/@neonanomaly/native-elements/src','public/elements',{recursive:true})\"",
     "dev": "next dev",
-    "prebuild": "pnpm --filter @neonanomaly/native build && pnpm --filter examples build && node -e \"const fs=require('fs');fs.copyFileSync('node_modules/@neonanomaly/native/dist/native.css','public/native.css');fs.mkdirSync('public/fonts',{recursive:true});fs.copyFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','public/fonts/inter-latin-wght-normal.woff2')\"",
+    "prebuild": "pnpm --filter @neonanomaly/native build && pnpm --filter examples build && node -e \"const fs=require('fs');fs.copyFileSync('node_modules/@neonanomaly/native/dist/native.css','public/native.css');fs.mkdirSync('public/fonts',{recursive:true});fs.copyFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','public/fonts/inter-latin-wght-normal.woff2');fs.cpSync('node_modules/@neonanomaly/native-elements/src','public/elements',{recursive:true})\"",
     "build": "next build",
     "typecheck": "tsc --noEmit"
   },
@@ -13,7 +13,8 @@
     "@neonanomaly/native": "workspace:*",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "@neonanomaly/native-elements": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22",

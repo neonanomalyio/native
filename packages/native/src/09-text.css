@@ -248,6 +248,11 @@
     button[role~="tab"] { border-block-end-color: Canvas; }
     [data-layout~="tabs"] > details[open] > summary,
     button[role~="tab"][aria-selected="true"] { border-block-end-color: Highlight; }
+    [role~="option"][aria-selected="true"] {
+      forced-color-adjust: none;
+      background: SelectedItem;
+      color: SelectedItemText;
+    }
     [aria-roledescription~="carousel"] > *::scroll-marker:target-current {
       forced-color-adjust: none;
       background: CanvasText;

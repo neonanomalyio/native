@@ -53,6 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: remember }} />
         {/* Docs only: runs the ARIA tabs demo. The library itself has no JavaScript. */}
         <script dangerouslySetInnerHTML={{ __html: tabsScript }} />
+        {/* The script wrappers (@neonanomaly/native-elements), for the combobox and menu demos. */}
+        <script type="module" src="/elements/index.js" />
         {/* Docs only: copy buttons on install snippets. */}
         <script dangerouslySetInnerHTML={{ __html: copyScript }} />
       </body>

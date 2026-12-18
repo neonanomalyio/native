@@ -61,12 +61,16 @@ Load `native-theme.css` after `native.css`.
 | Path | What |
 | --- | --- |
 | `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. |
+| `packages/elements` | `@neonanomaly/native-elements`: optional scripts (`<native-combobox>`, `<native-menu>`) that wrap markup which already works without them. |
 | `apps/docs` | The docs site (Next.js, static export). It is styled only by native. |
+| `examples` | Real-world pages (React, Next.js, Markdown, a CMS post, a server form) rendered with native.css alone. |
 
 ```sh
 pnpm install
 pnpm dev     # docs at http://localhost:3000
 pnpm build   # library + static docs in apps/docs/out
+pnpm check   # no classes, styles or stray data-*; W3C validator
+pnpm audit:a11y   # axe, tab order, ARIA tree and reduced motion for every component (after a build)
 ```
 
 ## Principles
