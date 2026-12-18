@@ -407,6 +407,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
 
 /* GitHub link in the header: the logo with the star count beside it. */
 @layer docs {
+  /* Sprite icons: <use> content does not inherit the sprite file's fill, so paint it with the text color. */
+  svg:has(> use) { fill: currentColor; }
   body > header nav a[href^="https://github.com/"] {
     display: inline-flex;
     align-items: center;
