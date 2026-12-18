@@ -375,6 +375,14 @@
       no-repeat right center / 1.125rem 100%,
       var(--accent);
   }
+  /* Addresses, emails and phone numbers read left to right, even on a right-to-left page. */
+  input:is([type="url"], [type="email"], [type="tel"]):dir(rtl):not([dir]) {
+    direction: ltr;
+    text-align: end;
+  }
+  /* Right to left: the knob starts at the right and slides left. */
+  input[type="checkbox"][role~="switch"]:dir(rtl) { background-position: right center, 0 0; }
+  input[type="checkbox"][role~="switch"]:dir(rtl):checked { background-position: left center, 0 0; }
   input[type="checkbox"][role~="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
   @media (forced-colors: active) {
     input[type="checkbox"][role~="switch"] { appearance: auto; }

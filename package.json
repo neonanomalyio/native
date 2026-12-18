@@ -5,10 +5,13 @@
   "scripts": {
     "build": "pnpm -r build",
     "dev": "pnpm --filter docs dev",
-    "check": "node scripts/check-html.mjs"
+    "check": "node scripts/check-html.mjs",
+    "audit:a11y": "node scripts/a11y-audit.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "parse5": "^8.1.1",
+    "playwright": "1.63.0",
     "vnu-jar": "^26.12.12"
   }
 }

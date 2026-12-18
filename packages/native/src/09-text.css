@@ -232,5 +232,33 @@
       forced-color-adjust: none;
       background-color: CanvasText;
     }
+
+    /*
+     * State shown with fills and colored lines disappears in forced colors,
+     * where every border turns CanvasText. Redraw it with system colors.
+     */
+    button[aria-pressed="true"],
+    button[aria-pressed="true"]:hover:not(:disabled) {
+      forced-color-adjust: none;
+      background: SelectedItem;
+      color: SelectedItemText;
+      border-color: SelectedItem;
+    }
+    [data-layout~="tabs"] > details > summary,
+    button[role~="tab"] { border-block-end-color: Canvas; }
+    [data-layout~="tabs"] > details[open] > summary,
+    button[role~="tab"][aria-selected="true"] { border-block-end-color: Highlight; }
+    [aria-roledescription~="carousel"] > *::scroll-marker:target-current {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    [aria-busy="true"]:not(progress) {
+      forced-color-adjust: none;
+      background-image: linear-gradient(CanvasText, CanvasText);
+      background-size: 100% 2px;
+      animation: none;
+    }
+    /* Invalid fields: a thicker border, since red text and outlines turn CanvasText. */
+    :is(input, select, textarea):is([aria-invalid="true"], :user-invalid) { border-width: 2px; }
   }
 }

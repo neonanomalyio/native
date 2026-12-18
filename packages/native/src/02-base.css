@@ -115,6 +115,14 @@
     tab-size: 2;
     line-height: 1.5;
   }
+  /*
+   * Code reads in its own direction: on a right-to-left page, each line of
+   * code or output keeps the direction of its first letter. A dir attribute wins.
+   */
+  :is(pre, code, kbd, samp):not([dir]) {
+    unicode-bidi: plaintext;
+    text-align: start;
+  }
 
   /*
    * Icons: a decorative inline SVG (aria-hidden) inside a control or a line of text is drawn

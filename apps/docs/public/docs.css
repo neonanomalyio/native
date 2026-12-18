@@ -577,3 +577,24 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   main > figure:has(> iframe) > figcaption { margin-block-start: var(--space); color: var(--muted); font-size: var(--small); }
   main > section[aria-labelledby^="src-"] > h3 { font-family: var(--mono); font-size: var(--small); }
 }
+
+/* Print: just the page content, at its full length. */
+@media print {
+  @layer docs {
+    body:has(> div > aside:first-child) {
+      display: block;
+      block-size: auto;
+      overflow: visible;
+    }
+    body > :has(> aside:first-child + :last-child),
+    body > :has(> aside:first-child + :last-child) > * {
+      display: block;
+      overflow: visible;
+    }
+    body > header,
+    body > footer,
+    body > :has(> aside:first-child + :last-child) > aside,
+    body > a[href^="#"]:first-of-type,
+    pre > button { display: none; }
+  }
+}

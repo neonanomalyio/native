@@ -1,0 +1,799 @@
+{
+  "date": "2026-12-18",
+  "browser": "Chromium 158",
+  "axe": "4.14.1",
+  "patterns": {
+    "accordion": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "summary \"What is native?\"",
+        "summary \"Do I need JavaScript?\"",
+        "summary \"Does it work with React?\""
+      ],
+      "tree": [
+        {
+          "label": "Accordion example",
+          "snapshot": "- group \"Accordion example\":\n  - group:\n    - text: What is native?\n    - paragraph: A design system where the HTML elements are the components.\n  - group: Do I need JavaScript?\n  - group: Does it work with React?"
+        }
+      ],
+      "motion": []
+    },
+    "audio": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "audio",
+        "audio",
+        "audio",
+        "audio",
+        "audio",
+        "audio",
+        "summary \"Transcript\""
+      ],
+      "tree": [
+        {
+          "label": "Audio example",
+          "snapshot": "- group \"Audio example\":\n  - figure \"Three rising tones (3 seconds)\":\n    - text: Three rising tones (3 seconds)\n    - group: Transcript"
+        }
+      ],
+      "motion": []
+    },
+    "buttons": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Save\"",
+        "button \"Preview\"",
+        "button \"Reset\"",
+        "button \"More options\"",
+        "button \"Bold\"",
+        "button \"Italic\""
+      ],
+      "tree": [
+        {
+          "label": "Buttons example",
+          "snapshot": "- group \"Buttons example\":\n  - button \"Save\"\n  - button \"Preview\"\n  - button \"Reset\"\n  - button \"Publish\" [disabled]\n  - button \"More options\"\n  - button \"Bold\" [pressed]\n  - button \"Italic\""
+        }
+      ],
+      "motion": []
+    },
+    "card": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Read more about dialog\"",
+        "link \"Read more about popover\"",
+        "link \"Read more about details\""
+      ],
+      "tree": [
+        {
+          "label": "Card example",
+          "snapshot": "- group \"Card example\":\n  - list:\n    - listitem:\n      - article:\n        - heading \"Dialog\" [level=3]\n        - paragraph: Modal dialogs with no JavaScript.\n        - link \"Read more about dialog\":\n          - /url: \"#dialog-card\"\n          - text: Read more\n    - listitem:\n      - article:\n        - heading \"Popover\" [level=3]\n        - paragraph: Menus that close when you click away.\n        - link \"Read more about popover\":\n          - /url: \"#popover-card\"\n          - text: Read more\n    - listitem:\n      - article:\n        - heading \"Details\" [level=3]\n        - paragraph: Accordions that open with find-in-page.\n        - link \"Read more about details\":\n          - /url: \"#details-card\"\n          - text: Read more"
+        }
+      ],
+      "motion": []
+    },
+    "carousel": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "list \"Highlights\"",
+        "list \"Highlights\"",
+        "list \"Highlights\"",
+        "list \"Highlights\"",
+        "list \"Highlights\"",
+        "list \"Highlights\""
+      ],
+      "tree": [
+        {
+          "label": "Carousel example",
+          "snapshot": "- group \"Carousel example\":\n  - list \"Highlights\":\n    - listitem \"1 of 4\":\n      - heading \"Platform first\" [level=3]\n      - paragraph: Use the element the browser already has.\n    - listitem \"2 of 4\":\n      - heading \"Honest accessibility\" [level=3]\n      - paragraph: Say what's handled and what isn't.\n    - listitem \"3 of 4\":\n      - heading \"Progressive\" [level=3]\n      - paragraph: New features layer on with @supports.\n    - listitem \"4 of 4\":\n      - heading \"Yours to override\" [level=3]\n      - paragraph: Layers and custom properties."
+        }
+      ],
+      "motion": []
+    },
+    "changes": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Changes example",
+          "snapshot": "- group \"Changes example\":\n  - paragraph:\n    - text: \"Price:\"\n    - deletion: \"[deleted: $40 ]\"\n    - insertion: \"[inserted: $32 ]\"\n    - text: per month.\n  - paragraph:\n    - text: The default spacing is\n    - deletion: \"[deleted: 4px ]\"\n    - insertion: \"[inserted: 8px ]\"\n    - text: ."
+        }
+      ],
+      "motion": []
+    },
+    "choices": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "checkbox \"Email\"",
+        "checkbox \"Text message\"",
+        "radio \"Solo\"",
+        "switch \"Dark mode\""
+      ],
+      "tree": [
+        {
+          "label": "Checkboxes and radios example",
+          "snapshot": "- group \"Checkboxes and radios example\":\n  - group \"Notifications\":\n    - text: Notifications\n    - checkbox \"Email\" [checked]\n    - text: Email\n    - checkbox \"Text message\"\n    - text: Text message\n  - group \"Plan\":\n    - text: Plan\n    - radio \"Solo\" [checked]\n    - text: Solo\n    - radio \"Team\"\n    - text: Team\n    - radio \"Org\"\n    - text: Org\n  - switch \"Dark mode\"\n  - text: Dark mode"
+        }
+      ],
+      "motion": []
+    },
+    "cluster": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"HTML\"",
+        "button \"CSS\"",
+        "button \"Accessibility\"",
+        "button \"Forms\"",
+        "button \"Dialogs\"",
+        "button \"Popovers\"",
+        "button \"Tables\""
+      ],
+      "tree": [
+        {
+          "label": "Cluster example",
+          "snapshot": "- group \"Cluster example\":\n  - button \"HTML\"\n  - button \"CSS\"\n  - button \"Accessibility\"\n  - button \"Forms\"\n  - button \"Dialogs\"\n  - button \"Popovers\"\n  - button \"Tables\""
+        }
+      ],
+      "motion": []
+    },
+    "code": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "generic \"pnpm dev --port 3000\"",
+        "generic \"ready - started server on http://localhost:3000\""
+      ],
+      "tree": [
+        {
+          "label": "Code example",
+          "snapshot": "- group \"Code example\":\n  - paragraph: Press Ctrl + C to stop the server. Set port to change it.\n  - code: pnpm dev --port 3000\n  - text: ready - started server on http://localhost:3000"
+        }
+      ],
+      "motion": []
+    },
+    "datalist": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "combobox \"Favorite browser\""
+      ],
+      "tree": [
+        {
+          "label": "Combobox example",
+          "snapshot": "- group \"Combobox example\":\n  - paragraph:\n    - text: Favorite browser\n    - combobox \"Favorite browser\""
+        }
+      ],
+      "motion": []
+    },
+    "date-and-time": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "input \"Date\"",
+        "input \"Date\"",
+        "input \"Date\"",
+        "input \"Date\"",
+        "input \"Time\"",
+        "input \"Time\"",
+        "input \"Time\"",
+        "input \"Time\"",
+        "input \"Date and time\"",
+        "input \"Date and time\"",
+        "input \"Date and time\"",
+        "input \"Date and time\"",
+        "input \"Date and time\"",
+        "input \"Date and time\"",
+        "input \"Date and time\""
+      ],
+      "tree": [
+        {
+          "label": "Date and time example",
+          "snapshot": "- group \"Date and time example\":\n  - paragraph:\n    - text: Date\n    - textbox \"Date\"\n  - paragraph:\n    - text: Time\n    - textbox \"Time\"\n  - paragraph:\n    - text: Date and time\n    - textbox \"Date and time\""
+        }
+      ],
+      "motion": []
+    },
+    "dates-and-data": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"hello@example.com\""
+      ],
+      "tree": [
+        {
+          "label": "Dates and data example",
+          "snapshot": "- group \"Dates and data example\":\n  - paragraph:\n    - text: Released\n    - time: December 15, 2026\n    - text: . The build is 17 KB.\n  - text: Neon Anomaly\n  - link \"hello@example.com\":\n    - /url: mailto:hello@example.com\n  - table \"December 2026\":\n    - caption: December 2026\n    - rowgroup:\n      - row \"S M T W T F S\":\n        - columnheader \"S\"\n        - columnheader \"M\"\n        - columnheader \"T\"\n        - columnheader \"W\"\n        - columnheader \"T\"\n        - columnheader \"F\"\n        - columnheader \"S\"\n    - rowgroup:\n      - row \"1 2 3 4 5\":\n        - cell\n        - cell\n        - cell \"1\"\n        - cell \"2\"\n        - cell \"3\"\n        - cell \"4\"\n        - cell \"5\"\n      - row \"6 7 8 9 10 11 12\":\n        - cell \"6\"\n        - cell \"7\"\n        - cell \"8\"\n        - cell \"9\"\n        - cell \"10\"\n        - cell \"11\"\n        - cell \"12\"\n      - row \"13 14 15 16 17 18 19\":\n        - cell \"13\"\n        - cell \"14\"\n        - cell \"15\"\n        - cell \"16\":\n          - time: \"16\"\n        - cell \"17\"\n        - cell \"18\"\n        - cell \"19\"\n      - row \"20 21 22 23 24 25 26\":\n        - cell \"20\"\n        - cell \"21\"\n        - cell \"22\"\n        - cell \"23\"\n        - cell \"24\"\n        - cell \"25\"\n        - cell \"26\"\n      - row \"27 28 29 30 31\":\n        - cell \"27\"\n        - cell \"28\"\n        - cell \"29\"\n        - cell \"30\"\n        - cell \"31\"\n        - cell\n        - cell"
+        }
+      ],
+      "motion": []
+    },
+    "description-list": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Description list example",
+          "snapshot": "- group \"Description list example\":\n  - term: Version\n  - definition: 0.1.0\n  - term: License\n  - definition: MIT\n  - term: Size\n  - definition: About 17 KB minified\n  - term: Dependencies\n  - definition: None"
+        }
+      ],
+      "motion": []
+    },
+    "dialog": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Delete project…\""
+      ],
+      "tree": [
+        {
+          "label": "Dialog example",
+          "snapshot": "- group \"Dialog example\":\n  - button \"Delete project…\""
+        }
+      ],
+      "motion": []
+    },
+    "drawer": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Menu\""
+      ],
+      "tree": [
+        {
+          "label": "Drawer example",
+          "snapshot": "- group \"Drawer example\":\n  - navigation \"Main\":\n    - button \"Menu\""
+        }
+      ],
+      "motion": []
+    },
+    "embeds": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "iframe \"Embedded greeting\""
+      ],
+      "tree": [
+        {
+          "label": "Embeds example",
+          "snapshot": "- group \"Embeds example\":\n  - iframe"
+        }
+      ],
+      "motion": []
+    },
+    "fieldset": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "textbox \"Street\"",
+        "textbox \"City\""
+      ],
+      "tree": [
+        {
+          "label": "Fieldset example",
+          "snapshot": "- group \"Fieldset example\":\n  - group \"Shipping address\":\n    - text: Shipping address\n    - paragraph:\n      - text: Street\n      - textbox \"Street\"\n    - paragraph:\n      - text: City\n      - textbox \"City\"\n  - group \"Billing address (same as shipping)\":\n    - text: Billing address (same as shipping)\n    - paragraph:\n      - text: Street\n      - textbox \"Street\" [disabled]\n  - region \"Team settings\":\n    - heading \"Team settings\" [level=3]\n    - paragraph: Inert until you choose the Team plan.\n    - button \"Invite people\""
+        }
+      ],
+      "motion": []
+    },
+    "footnotes": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Footnote 1\"",
+        "link \"Footnote 2\"",
+        "link \"Back to reference 1\"",
+        "link \"Back to reference 2\""
+      ],
+      "tree": [
+        {
+          "label": "Footnotes example",
+          "snapshot": "- group \"Footnotes example\":\n  - paragraph:\n    - text: native has no JavaScript\n    - superscript:\n      - link \"Footnote 1\":\n        - /url: \"#fn-1\"\n        - text: \"1\"\n    - text: and no dependencies\n    - superscript:\n      - link \"Footnote 2\":\n        - /url: \"#fn-2\"\n        - text: \"2\"\n    - text: .\n  - region \"Footnotes\":\n    - list:\n      - listitem:\n        - text: The docs use two inline scripts to remember your color scheme.\n        - link \"Back to reference 1\":\n          - /url: \"#ref-1\"\n      - listitem:\n        - text: Not even a build step for the CSS itself.\n        - link \"Back to reference 2\":\n          - /url: \"#ref-2\""
+        }
+      ],
+      "motion": []
+    },
+    "grid": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Grid example",
+          "snapshot": "- group \"Grid example\":\n  - list:\n    - listitem:\n      - article:\n        - heading \"Starter\" [level=3]\n        - paragraph: For one person trying things out.\n    - listitem:\n      - article:\n        - heading \"Team\" [level=3]\n        - paragraph: For small teams who share work.\n    - listitem:\n      - article:\n        - heading \"Business\" [level=3]\n        - paragraph: For companies with many teams.\n    - listitem:\n      - article:\n        - heading \"Enterprise\" [level=3]\n        - paragraph: For organizations with custom needs."
+        }
+      ],
+      "motion": []
+    },
+    "listbox": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "listbox \"Tags\""
+      ],
+      "tree": [
+        {
+          "label": "Listbox example",
+          "snapshot": "- group \"Listbox example\":\n  - paragraph:\n    - text: Tags\n    - listbox \"Tags\":\n      - group:\n        - option \"dialog\" [selected]\n        - option \"popover\"\n        - option \"details\"\n      - group:\n        - option \"validation\"\n        - option \"select\"\n    - text: Hold Ctrl or Cmd to pick more than one."
+        }
+      ],
+      "motion": []
+    },
+    "math": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Math example",
+          "snapshot": "- group \"Math example\":\n  - paragraph:\n    - text: The area of a circle is\n    - math: A = π r 2\n    - text: .\n  - math: x = − b ± b 2 − 4 a c 2 a"
+        }
+      ],
+      "motion": []
+    },
+    "media": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Images and media example",
+          "snapshot": "- group \"Images and media example\":\n  - figure \"An image with a caption.\":\n    - img \"A gray placeholder landscape with hills and a pale sun\"\n    - text: An image with a caption."
+        }
+      ],
+      "motion": []
+    },
+    "navigation": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Home\"",
+        "link \"Patterns\"",
+        "link \"Navigation\"",
+        "link \"Previous\"",
+        "link \"1\"",
+        "link \"2\"",
+        "link \"3\"",
+        "link \"Next\""
+      ],
+      "tree": [
+        {
+          "label": "Breadcrumbs and pagination example",
+          "snapshot": "- group \"Breadcrumbs and pagination example\":\n  - navigation \"Breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: \"#home\"\n      - listitem:\n        - link \"Patterns\":\n          - /url: \"#patterns\"\n      - listitem:\n        - link \"Navigation\":\n          - /url: \"#navigation\"\n  - navigation \"Pagination\":\n    - list:\n      - listitem:\n        - link \"Previous\":\n          - /url: \"#page-1\"\n      - listitem:\n        - link \"1\":\n          - /url: \"#page-1\"\n      - listitem:\n        - link \"2\":\n          - /url: \"#page-2\"\n      - listitem:\n        - link \"3\":\n          - /url: \"#page-3\"\n      - listitem:\n        - link \"Next\":\n          - /url: \"#page-3\""
+        }
+      ],
+      "motion": []
+    },
+    "page-header": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Page header example",
+          "snapshot": "- group \"Page header example\":\n  - heading \"Release notes\" [level=2]\n  - paragraph: Everything that changed in native 0.1."
+        }
+      ],
+      "motion": []
+    },
+    "popover-menu": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Account\""
+      ],
+      "tree": [
+        {
+          "label": "Popover menu example",
+          "snapshot": "- group \"Popover menu example\":\n  - button \"Account\""
+        }
+      ],
+      "motion": []
+    },
+    "progress-and-meter": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Progress and meter example",
+          "snapshot": "- group \"Progress and meter example\":\n  - paragraph:\n    - text: Uploading\n    - progressbar \"Uploading\": 70%\n  - paragraph:\n    - text: Loading\n    - progressbar \"Loading\": Loading…\n  - paragraph:\n    - text: Disk usage\n    - meter \"Disk usage\": 82%\n  - region \"Results\":\n    - heading \"Results\" [level=3]\n    - paragraph: While a region updates, aria-busy=\"true\" shows a busy cursor and a bar sweeping along its top edge."
+        }
+      ],
+      "motion": []
+    },
+    "quotes": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Quotes and citations example",
+          "snapshot": "- group \"Quotes and citations example\":\n  - figure \"— W3C, Introduction to Web Accessibility\":\n    - blockquote:\n      - paragraph: The Web is fundamentally designed to work for all people.\n    - text: — W3C, Introduction to Web Accessibility\n  - paragraph: As the spec puts it, authors should use elements for their semantics."
+        }
+      ],
+      "motion": []
+    },
+    "range-color-file": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "slider \"Volume\"",
+        "input \"Highlight color\"",
+        "button \"Attachment: No file chosen\""
+      ],
+      "tree": [
+        {
+          "label": "Range, color and file example",
+          "snapshot": "- group \"Range, color and file example\":\n  - paragraph:\n    - text: Volume\n    - slider \"Volume\": \"60\"\n  - paragraph:\n    - text: Highlight color\n    - textbox \"Highlight color\": \"#ffcc00\"\n  - paragraph:\n    - text: Attachment\n    - button \"Attachment\""
+        }
+      ],
+      "motion": []
+    },
+    "ruby": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Ruby example",
+          "snapshot": "- group \"Ruby example\":\n  - paragraph: 漢 かん 字 じ"
+        }
+      ],
+      "motion": []
+    },
+    "search": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "searchbox \"Search the docs\"",
+        "button \"Search\""
+      ],
+      "tree": [
+        {
+          "label": "Search example",
+          "snapshot": "- group \"Search example\":\n  - search:\n    - paragraph:\n      - text: Search the docs\n      - searchbox \"Search the docs\"\n    - button \"Search\""
+        }
+      ],
+      "motion": []
+    },
+    "select": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "combobox \"Theme\""
+      ],
+      "tree": [
+        {
+          "label": "Select example",
+          "snapshot": "- group \"Select example\":\n  - text: Theme\n  - combobox \"Theme\":\n    - option \"System\" [selected]\n    - option \"Light\"\n    - option \"Dark\"\n    - option \"Neon\""
+        }
+      ],
+      "motion": []
+    },
+    "sidebar": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Profile\"",
+        "link \"Billing\"",
+        "link \"Team\""
+      ],
+      "tree": [
+        {
+          "label": "Sidebar example",
+          "snapshot": "- group \"Sidebar example\":\n  - complementary \"Settings\":\n    - navigation:\n      - list:\n        - listitem:\n          - link \"Profile\":\n            - /url: \"#sidebar\"\n        - listitem:\n          - link \"Billing\":\n            - /url: \"#sidebar\"\n        - listitem:\n          - link \"Team\":\n            - /url: \"#sidebar\"\n  - heading \"Profile\" [level=3]\n  - paragraph: The main column takes the rest of the space. When it would get narrower than 60% of the row, the sidebar wraps above it."
+        }
+      ],
+      "motion": []
+    },
+    "spread": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Export\"",
+        "button \"New invoice\""
+      ],
+      "tree": [
+        {
+          "label": "Spread example",
+          "snapshot": "- group \"Spread example\":\n  - heading \"Invoices\" [level=3]\n  - list:\n    - listitem:\n      - button \"Export\"\n    - listitem:\n      - button \"New invoice\""
+        }
+      ],
+      "motion": []
+    },
+    "stack": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "textbox \"Email\"",
+        "button \"Save\"",
+        "button \"Cancel\""
+      ],
+      "tree": [
+        {
+          "label": "Stack example",
+          "snapshot": "- group \"Stack example\":\n  - heading \"Account\" [level=3]\n  - paragraph: A form stacks its fields, headings and button rows with one consistent gap.\n  - text: Email\n  - textbox \"Email\"\n  - button \"Save\"\n  - button \"Cancel\""
+        }
+      ],
+      "motion": []
+    },
+    "steps": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Steps example",
+          "snapshot": "- group \"Steps example\":\n  - navigation \"Checkout progress\":\n    - list:\n      - listitem: \"Completed: Cart\"\n      - listitem: \"Completed: Shipping\"\n      - listitem: Payment\n      - listitem: Review"
+        }
+      ],
+      "motion": []
+    },
+    "table": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "region \"Plans\""
+      ],
+      "tree": [
+        {
+          "label": "Table example",
+          "snapshot": "- group \"Table example\":\n  - region \"Plans\":\n    - table \"Plans\":\n      - caption: Plans\n      - rowgroup:\n        - row \"Plan Seats Price\":\n          - columnheader \"Plan\"\n          - columnheader \"Seats\"\n          - columnheader \"Price\"\n      - rowgroup:\n        - row \"Solo 1 $0\":\n          - rowheader \"Solo\"\n          - cell \"1\"\n          - cell \"$0\"\n        - row \"Team 10 $40\":\n          - rowheader \"Team\"\n          - cell \"10\"\n          - cell \"$40\"\n        - row \"Org Unlimited $200\":\n          - rowheader \"Org\"\n          - cell \"Unlimited\"\n          - cell \"$200\"\n      - rowgroup:\n        - row \"Total 11+ $240\":\n          - rowheader \"Total\"\n          - cell \"11+\"\n          - cell \"$240\""
+        }
+      ],
+      "motion": []
+    },
+    "tabs": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "summary \"Overview\"",
+        "summary \"Pricing\"",
+        "summary \"FAQ\"",
+        "tab \"Overview\"",
+        "tabpanel \"Overview\""
+      ],
+      "tree": [
+        {
+          "label": "No script example",
+          "snapshot": "- group \"No script example\":\n  - group:\n    - text: Overview\n    - paragraph: Everything in the plan at a glance.\n  - group: Pricing\n  - group: FAQ"
+        },
+        {
+          "label": "ARIA tabs example",
+          "snapshot": "- group \"ARIA tabs example\":\n  - tablist \"Plan details\":\n    - tab \"Overview\" [selected]\n    - tab \"Pricing\"\n    - tab \"FAQ\"\n  - tabpanel \"Overview\":\n    - paragraph: Everything in the plan at a glance."
+        }
+      ],
+      "motion": []
+    },
+    "text-fields": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "textbox \"Name\"",
+        "textbox \"Email\"",
+        "textbox \"Password\"",
+        "searchbox \"Search\"",
+        "textbox \"Phone\"",
+        "textbox \"Website\"",
+        "spinbutton \"Quantity\"",
+        "textbox \"ZIP code\""
+      ],
+      "tree": [
+        {
+          "label": "Text fields example",
+          "snapshot": "- group \"Text fields example\":\n  - paragraph:\n    - text: Name\n    - textbox \"Name\"\n  - paragraph:\n    - text: Email\n    - textbox \"Email\"\n  - paragraph:\n    - text: Password\n    - textbox \"Password\"\n  - paragraph:\n    - text: Search\n    - searchbox \"Search\"\n  - paragraph:\n    - text: Phone\n    - textbox \"Phone\"\n  - paragraph:\n    - text: Website\n    - textbox \"Website\":\n      - /placeholder: https://\n  - paragraph:\n    - text: Quantity\n    - spinbutton \"Quantity\": \"1\"\n  - paragraph:\n    - text: ZIP code\n    - textbox \"ZIP code\""
+        }
+      ],
+      "motion": []
+    },
+    "textarea": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "textbox \"Message\""
+      ],
+      "tree": [
+        {
+          "label": "Textarea example",
+          "snapshot": "- group \"Textarea example\":\n  - paragraph:\n    - text: Message\n    - textbox \"Message\"\n    - text: Up to 500 characters."
+        }
+      ],
+      "motion": []
+    },
+    "toast": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Save\""
+      ],
+      "tree": [
+        {
+          "label": "Toast example",
+          "snapshot": "- group \"Toast example\":\n  - button \"Save\""
+        }
+      ],
+      "motion": []
+    },
+    "toolbar": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Bold\"",
+        "button \"Italic\"",
+        "button \"Link\"",
+        "button \"Quote\""
+      ],
+      "tree": [
+        {
+          "label": "Toolbar example",
+          "snapshot": "- group \"Toolbar example\":\n  - list \"Formatting\":\n    - listitem:\n      - button \"Bold\" [pressed]\n    - listitem:\n      - button \"Italic\"\n    - listitem:\n      - separator\n    - listitem:\n      - button \"Link\"\n    - listitem:\n      - button \"Quote\""
+        }
+      ],
+      "motion": []
+    },
+    "tooltip": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Save\""
+      ],
+      "tree": [
+        {
+          "label": "Tooltip example",
+          "snapshot": "- group \"Tooltip example\":\n  - button \"Save\""
+        }
+      ],
+      "motion": []
+    },
+    "typography": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"A link\""
+      ],
+      "tree": [
+        {
+          "label": "Typefaces example",
+          "snapshot": "- group \"Typefaces example\":\n  - term:\n    - code: \"--font\"\n    - text: Inter, then system-ui\n  - definition:\n    - paragraph: Headings, body text and controls.\n    - paragraph: ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 & ? ! @ ( ) “ ”\n  - term:\n    - code: \"--mono\"\n    - text: ui-monospace\n  - definition:\n    - paragraph: Code, keyboard keys and sample output.\n    - paragraph: \"ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 {} [] => !== &&\""
+        },
+        {
+          "label": "Headings example",
+          "snapshot": "- group \"Headings example\":\n  - term:\n    - code: <h1>\n    - text: 36px · 1.2 · Semibold\n  - definition:\n    - heading \"Write HTML. Get a design system.\" [level=1]\n    - paragraph: Style the element, don't rebuild it. Every page starts from plain HTML that already works, then adds just enough CSS to look considered.\n  - term:\n    - code: <h2>\n    - text: 25.6px · 1.2 · Semibold\n  - definition:\n    - heading \"Write HTML. Get a design system.\" [level=2]\n    - paragraph: Style the element, don't rebuild it. Every page starts from plain HTML that already works, then adds just enough CSS to look considered.\n  - term:\n    - code: <h3>\n    - text: 20px · 1.2 · Semibold\n  - definition:\n    - heading \"Write HTML. Get a design system.\" [level=3]\n    - paragraph: Style the element, don't rebuild it. Every page starts from plain HTML that already works, then adds just enough CSS to look considered.\n  - term:\n    - code: <h4>\n    - text: 18px · 1.2 · Semibold\n  - definition:\n    - heading \"Write HTML. Get a design system.\" [level=4]\n    - paragraph: Style the element, don't rebuild it. Every page starts from plain HTML that already works, then adds just enough CSS to look considered.\n  - term:\n    - code: <h5>\n    - text: 16px · 1.2 · Semibold\n  - definition:\n    - heading \"Write HTML. Get a design system.\" [level=5]\n    - paragraph: Style the element, don't rebuild it. Every page starts from plain HTML that already works, then adds just enough CSS to look considered.\n  - term:\n    - code: <h6>\n    - text: 14px · 1.2 · Semibold\n  - definition:\n    - heading \"Write HTML. Get a design system.\" [level=6]\n    - paragraph: Style the element, don't rebuild it. Every page starts from plain HTML that already works, then adds just enough CSS to look considered."
+        },
+        {
+          "label": "Body text example",
+          "snapshot": "- group \"Body text example\":\n  - term:\n    - code: <p>\n    - text: 16px · 1.6 · Regular\n  - definition:\n    - paragraph: Style the element, don't rebuild it. Every page starts from plain HTML that already works, then adds just enough CSS to look considered.\n  - term:\n    - code: <small>\n    - text: 14px · 1.6 · Regular\n  - definition:\n    - paragraph: Small print for captions, hints and fine details.\n  - term:\n    - code: <figcaption>\n    - text: 14px · 1.6 · Muted\n  - definition:\n    - figure \"A caption describes the figure it belongs to.\""
+        },
+        {
+          "label": "Inline text example",
+          "snapshot": "- group \"Inline text example\":\n  - paragraph:\n    - link \"A link\":\n      - /url: \"#inline\"\n    - text: \",\"\n    - strong: strong importance\n    - text: \",\"\n    - emphasis: stress emphasis\n    - text: \", bring attention, alternate voice,\"\n    - mark: a highlight\n    - text: \", no longer accurate, an unarticulated annotation, small print, HTML,\"\n    - term: a defined term\n    - text: \", an inline quote, H\"\n    - subscript: \"2\"\n    - text: O and E = mc\n    - superscript: \"2\"\n    - text: ."
+        },
+        {
+          "label": "Lists example",
+          "snapshot": "- group \"Lists example\":\n  - list:\n    - listitem: An unordered list\n    - listitem:\n      - text: With a nested list\n      - list:\n        - listitem: One level down\n  - list:\n    - listitem: An ordered list\n    - listitem: Counts its items\n  - list:\n    - listitem: Counting down with reversed\n    - listitem: Second\n    - listitem: Third"
+        },
+        {
+          "label": "Block quotes example",
+          "snapshot": "- group \"Block quotes example\":\n  - blockquote:\n    - paragraph: A quotation, set off from the text around it."
+        },
+        {
+          "label": "Section breaks example",
+          "snapshot": "- group \"Section breaks example\":\n  - paragraph: The end of one scene.\n  - separator\n  - paragraph: The start of the next."
+        }
+      ],
+      "motion": []
+    },
+    "validation": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "textbox \"Email\"",
+        "textbox \"Invite code\"",
+        "checkbox \"I agree to the terms\"",
+        "button \"Request access\""
+      ],
+      "tree": [
+        {
+          "label": "Form validation example",
+          "snapshot": "- group \"Form validation example\":\n  - paragraph:\n    - text: Email\n    - textbox \"Email\"\n    - text: We only use it to reply.\n  - paragraph:\n    - text: Invite code\n    - textbox \"Invite code\":\n      - /placeholder: ABC-123\n    - text: Three capital letters, a dash, then three digits.\n  - paragraph:\n    - checkbox \"I agree to the terms\"\n    - text: I agree to the terms\n  - button \"Request access\""
+        }
+      ],
+      "motion": []
+    }
+  }
+}
