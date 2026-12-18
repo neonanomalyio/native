@@ -12,6 +12,6 @@ Each folder holds a real source and the pipeline that turns it into HTML:
 | `server-form` | `server.mjs` | A plain Node `http` server that renders a form and validates it on the server |
 
 The docs build renders them into `apps/docs/public/demos/` (see
-`examples/build.mjs`) and shows each one under Get started → Examples.
+`examples/build.mjs`) and shows each one under Docs → Examples.
 The demo pages load native.css and nothing else, except a few lines that apply a
 `?theme=` hash from the theme builder when the URL has one.

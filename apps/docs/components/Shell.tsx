@@ -61,7 +61,7 @@ export function Shell({ current, children }: { current: string; children: React.
             </>
           ) : (
             <>
-            <h2>Get started</h2>
+            <h2>Documentation</h2>
             <ul>
               {guides.map((g) => (
                 <li key={g.href}>
