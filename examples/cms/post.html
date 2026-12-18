@@ -1,0 +1,77 @@
+<article class="post type-post status-publish format-standard hentry category-field-notes">
+  <header class="entry-header">
+    <p class="cat-links"><a href="#category" rel="category tag">Field notes</a></p>
+    <h1 class="entry-title">What we learned shipping a design system with no classes</h1>
+    <p class="entry-meta">
+      By <a class="url fn n" href="#author" rel="author">Alex Rivera</a> ·
+      <time class="entry-date published" datetime="2026-12-14T09:00:00-05:00">December 14, 2026</time> ·
+      6 min read
+    </p>
+  </header>
+
+  <div class="entry-content">
+    <figure class="wp-block-image size-large">
+      <img src="cover.svg" alt="Soft gradient cover art with a circle and two bars" width="1200" height="600" loading="lazy" decoding="async" class="wp-image-412">
+      <figcaption class="wp-element-caption">The cover from our launch post. Yes, it&rsquo;s just shapes.</figcaption>
+    </figure>
+
+    <p class="has-drop-cap">For two years our marketing site, our docs and our app each had their own button. Three buttons, three focus rings, three opinions about padding. This post is about how we got down to one, by styling HTML instead of components.</p>
+
+    <h2 class="wp-block-heading" id="the-problem">The problem</h2>
+
+    <p>Every component library we tried asked us to rewrite our markup into its components. That&rsquo;s fine for an app, but our blog is written in a CMS, our docs are Markdown, and our emails are&hellip; emails. None of them can import a <code>&lt;Button&gt;</code>.</p>
+
+    <blockquote class="wp-block-quote is-layout-flow">
+      <p>The fastest component is the one the browser already ships.</p>
+      <cite>Someone on our team, probably</cite>
+    </blockquote>
+
+    <h2 class="wp-block-heading" id="what-we-did">What we did</h2>
+
+    <ol class="wp-block-list">
+      <li>Audited every page for the elements it actually used.</li>
+      <li>Styled those elements, and the ARIA states that go with them.</li>
+      <li>Deleted the component wrappers one by one.</li>
+    </ol>
+
+    <figure class="wp-block-table is-style-stripes">
+      <table class="has-fixed-layout">
+        <thead><tr><th>Surface</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Marketing</td><td>212 KB CSS</td><td>51 KB</td></tr>
+          <tr><td>Docs</td><td>148 KB CSS</td><td>51 KB</td></tr>
+          <tr><td>App</td><td>390 KB CSS</td><td>51 KB + 9 KB</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="wp-element-caption">Uncompressed CSS per surface.</figcaption>
+    </figure>
+
+    <figure class="wp-block-pullquote">
+      <blockquote><p>We stopped arguing about class names, because there weren&rsquo;t any.</p></blockquote>
+    </figure>
+
+    <h3 class="wp-block-heading">The numbers that mattered</h3>
+
+    <figure class="wp-block-image size-medium aligncenter">
+      <img src="chart.svg" alt="Bar chart: accessibility issues found per release, falling from 9 to 1" width="600" height="300" loading="lazy" decoding="async">
+      <figcaption class="wp-element-caption">Accessibility issues found per release.</figcaption>
+    </figure>
+
+    <p>The chart flattered us, so here&rsquo;s the caveat: we also <em>stopped shipping</em> custom dropdowns, which were most of the issues. Using <code>&lt;select&gt;</code> fixed them for free.</p>
+
+    <hr class="wp-block-separator has-alpha-channel-opacity">
+
+    <details class="wp-block-details">
+      <summary>What about dark mode?</summary>
+      <p>It follows the system setting by default, using <code>light-dark()</code>. A page can force either with <code>&lt;meta name="color-scheme"&gt;</code>.</p>
+    </details>
+
+    <div class="wp-block-buttons is-content-justification-left is-layout-flex">
+      <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#subscribe">Subscribe to field notes</a></div>
+    </div>
+  </div>
+
+  <footer class="entry-footer">
+    <p class="tags-links">Tagged <a href="#css" rel="tag">CSS</a>, <a href="#accessibility" rel="tag">accessibility</a></p>
+  </footer>
+</article>

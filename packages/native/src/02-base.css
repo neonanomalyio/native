@@ -46,6 +46,14 @@
   p, ul, ol, dl, blockquote, pre, table, figure {
     margin-block: 0 var(--space-xl);
   }
+  /*
+   * The rest of the flow gets the same gap: a run of details (an accordion) and a
+   * div of buttons. Stacks and clusters reset it in the layout layer.
+   */
+  details:not(:has(+ details)),
+  div:has(> button):not(:has(> :not(button, input:is([type="submit"], [type="reset"], [type="button"])))) {
+    margin-block-end: var(--space-xl);
+  }
   p { text-wrap: pretty; }
 
   a { color: var(--link); }
@@ -143,6 +151,9 @@
     padding: var(--space);
     border-block-end: 1px solid var(--border);
   }
+  /* Markdown renderers and CMSs still write align on cells: honor it. */
+  :is(th, td)[align="right" i] { text-align: end; }
+  :is(th, td)[align="center" i] { text-align: center; }
   th { font-weight: 500; }
   thead th { block-size: 2.5rem; white-space: nowrap; }
   tbody tr:last-child > * { border-block-end: 0; }

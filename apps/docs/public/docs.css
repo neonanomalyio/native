@@ -563,3 +563,17 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     body > div > main > footer:has(> nav[aria-label="Footer"]) { grid-template-columns: 1fr; }
   }
 }
+
+/* Examples: the demo page in a frame, as tall as the example asks for. */
+@layer docs {
+  main > figure:has(> iframe) { margin-block: var(--space-xl) var(--space-2xl); }
+  main > figure > iframe {
+    display: block;
+    inline-size: 100%;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--bg);
+  }
+  main > figure:has(> iframe) > figcaption { margin-block-start: var(--space); color: var(--muted); font-size: var(--small); }
+  main > section[aria-labelledby^="src-"] > h3 { font-family: var(--mono); font-size: var(--small); }
+}

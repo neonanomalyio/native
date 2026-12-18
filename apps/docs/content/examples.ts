@@ -1,0 +1,77 @@
+/**
+ * Real-world HTML that nobody wrote for native. Each example lives in /examples at the
+ * repo root, is rendered to /demos/<slug>/ by examples/build.mjs, and shown on
+ * /examples/<slug>/ in an iframe.
+ */
+export type ExampleSource = { file: string; lang: string };
+
+export type Example = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** How the HTML was made, one sentence per item. */
+  how: string[];
+  /** Files shown on the page, relative to /examples/<slug>/. The first is the main one. */
+  sources: ExampleSource[];
+  /** Frame height in CSS pixels. */
+  height: number;
+};
+
+export const examples: Example[] = [
+  {
+    slug: "markdown",
+    title: "Markdown",
+    summary: "Release notes written in GitHub-flavored Markdown and rendered by marked with its defaults.",
+    how: [
+      "post.md is plain Markdown: headings, nested lists, fenced code, a table, a task list, a blockquote.",
+      "render.mjs runs it through marked with no options and wraps the output in an article.",
+      "marked adds a language class to code blocks; native ignores it.",
+    ],
+    sources: [
+      { file: "post.md", lang: "markdown" },
+      { file: "render.mjs", lang: "js" },
+    ],
+    height: 840,
+  },
+  {
+    slug: "cms",
+    title: "CMS blog post",
+    summary: "A post exported the way a block-editor CMS writes it, wp-block classes and all.",
+    how: [
+      "post.html follows WordPress's block markup: figures with captions, a quote with a cite, a pullquote, a striped table, a separator, a buttons block.",
+      "The classes are left in. native doesn't use them, so the post looks right without a theme written for it.",
+      "The only change for the demo is wrapping it in main.",
+    ],
+    sources: [{ file: "post.html", lang: "html" }],
+    height: 900,
+  },
+  {
+    slug: "server-form",
+    title: "Server-rendered form",
+    summary: "A sign-up form from a plain Node server, shown right after a submit with two mistakes.",
+    how: [
+      "server.mjs is a whole app in one file: Node's http module, no framework, no client script.",
+      "It validates the POST on the server and renders the form again with aria-invalid on each bad field and a role=\"alert\" message after it.",
+      "native draws the error state from those two attributes. Run it yourself with node examples/server-form/server.mjs.",
+    ],
+    sources: [{ file: "server.mjs", lang: "js" }],
+    height: 820,
+  },
+  {
+    slug: "react",
+    title: "React",
+    summary: "A team settings screen as a React component, server-rendered with react-dom/server.",
+    how: [
+      "App.tsx uses plain elements only: a dialog, details, a table, progress, a form with real labels. No component library, no className.",
+      "The Invite button opens the dialog with invoker commands, so even the modal needs no state.",
+      "render.tsx turns it into HTML with renderToStaticMarkup, the way an SSR framework renders the first load.",
+    ],
+    sources: [
+      { file: "App.tsx", lang: "tsx" },
+      { file: "render.tsx", lang: "tsx" },
+    ],
+    height: 720,
+  },
+];
+
+export const getExample = (slug: string) => examples.find((e) => e.slug === slug);

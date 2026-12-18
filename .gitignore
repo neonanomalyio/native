@@ -7,3 +7,5 @@ next-env.d.ts
 .DS_Store
 apps/docs/public/native.css
 apps/docs/public/fonts
+apps/docs/public/demos
+examples/react/.build

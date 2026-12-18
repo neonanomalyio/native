@@ -6,6 +6,9 @@
  *   2. No data-* attributes, except the few data-layout values HTML has no word for.
  *   3. Valid HTML, checked by the W3C Nu validator (needs Java).
  *
+ * Pages under demos/ are real-world HTML (a CMS post, Markdown output) that keeps its
+ * own classes on purpose, so they skip 1 and 2 but are still validated.
+ *
  * Usage: node scripts/check-html.mjs [dir]   (default: apps/docs/out)
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -43,6 +46,7 @@ let pages = 0;
 for (const file of htmlFiles(root)) {
   pages++;
   const page = relative(root, file);
+  if (page.startsWith("demos/")) continue;
   const doc = parse(readFileSync(file, "utf8"), { sourceCodeLocationInfo: true });
   for (const el of elements(doc)) {
     for (const { name, value } of el.attrs ?? []) {

@@ -184,6 +184,21 @@
   :has(> :is(:user-invalid, [aria-invalid="true"])) > label {
     color: var(--danger);
   }
+  /* A checkbox or radio sits inside its label, so its message follows the label. */
+  label:has(> input) ~ [role~="alert"] {
+    display: none;
+    color: var(--danger);
+    font-size: var(--small);
+    margin-block-start: var(--space-xs);
+  }
+  label:has(> :is(:user-invalid, [aria-invalid="true"])) ~ [role~="alert"] { display: block; }
+  label:has(> :is(:user-invalid, [aria-invalid="true"])) { color: var(--danger); }
+  input:is([type="checkbox"], [type="radio"]):is(:user-invalid, [aria-invalid="true"]) {
+    outline: 2px solid var(--danger);
+    outline-offset: 1px;
+  }
+  /* A form-level message ("There are 2 problems with the form") reads as an error too. */
+  p[role~="alert"] { color: var(--danger); font-weight: 500; }
 
   /* Buttons */
   button,
