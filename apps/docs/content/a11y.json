@@ -465,7 +465,7 @@
       "tree": [
         {
           "label": "Progress and meter example",
-          "snapshot": "- group \"Progress and meter example\":\n  - paragraph:\n    - text: Uploading\n    - progressbar \"Uploading\": 70%\n  - paragraph:\n    - text: Loading\n    - progressbar \"Loading\": Loading…\n  - paragraph:\n    - text: Disk usage\n    - meter \"Disk usage\": 82%\n  - region \"Results\":\n    - heading \"Results\" [level=3]\n    - paragraph: While a region updates, aria-busy=\"true\" shows a busy cursor and a bar sweeping along its top edge."
+          "snapshot": "- group \"Progress and meter example\":\n  - paragraph:\n    - text: Uploading\n    - progressbar \"Uploading\": 70%\n  - paragraph:\n    - text: Loading\n    - progressbar \"Loading\": Loading…\n  - paragraph:\n    - text: Disk usage\n    - meter \"Disk usage\": 82%\n  - paragraph:\n    - text: Battery\n    - meter \"Battery\": 90%"
         }
       ],
       "motion": []

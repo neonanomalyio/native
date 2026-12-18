@@ -308,6 +308,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     border-radius: calc(var(--radius) * 2);
     background: var(--bg);
   }
+  /* The copy button needs the overlapping layout below; on small screens the source is selectable as is. */
+  body > main > section > figure > button { display: none; border: 1px solid var(--border); }
   body > main > section > figure > pre {
     margin: 0;
     padding: var(--space-2xl);
@@ -321,6 +323,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     }
     body > main > section > figure > * { grid-area: 1 / 1; }
     body > main > section > figure > pre { padding-block: 3rem; }
+    body > main > section > figure > button:not([hidden]) { display: inline-flex; }
+    body > main > section > figure > button { justify-self: end; align-self: start; margin: var(--space-sm); z-index: 2; }
     body > main > section > figure > [role="group"] {
       z-index: 1;
       justify-self: end;
@@ -641,7 +645,7 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
  * below it, and a copy button in the corner of the source.
  */
 @layer docs {
-  figure:has(> pre + button) {
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) {
     display: grid;
     grid-template: "demo" auto "code" auto / minmax(0, 1fr);
     gap: 0;
@@ -649,13 +653,13 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     border-radius: calc(var(--radius) * 1.25);
     overflow: hidden;
   }
-  figure:has(> pre + button) > [role="group"] {
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > [role="group"] {
     grid-area: demo;
     padding: var(--space-2xl);
     background: var(--bg);
     border-block-end: 1px solid var(--border);
   }
-  figure:has(> pre + button) > pre {
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > pre {
     grid-area: code;
     margin: 0;
     border: 0;
@@ -664,15 +668,15 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     max-block-size: 28rem;
     overflow: auto;
   }
-  figure:has(> pre + button) > button {
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button {
     grid-area: code;
     justify-self: end;
     align-self: start;
     margin: var(--space-sm);
     background: var(--surface);
   }
-  figure:has(> pre + button) > button { border: 1px solid var(--border); }
-  figure:has(> pre + button) > button:hover { background: var(--bg); }
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button { border: 1px solid var(--border); }
+  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button:hover { background: var(--bg); }
 }
 
 /* Component pages: the "Example" heading is for screen readers and the outline only. */

@@ -771,22 +771,16 @@ const basePatterns: Pattern[] = [
 <p>
   <label for="pm-battery">Battery</label>
   <meter id="pm-battery" min="0" max="100" low="20" high="80" optimum="100" value="90">90%</meter>
-</p>
-<section aria-labelledby="pm-results" aria-busy="true">
-  <h3 id="pm-results">Results</h3>
-  <p>While a region updates, aria-busy="true" shows a busy cursor and a bar sweeping along its top edge.</p>
-</section>`,
+</p>`,
     free: [
       "progress has the progressbar role and announces its value.",
       "A progress with no value is indeterminate, and the browser animates it.",
       "meter judges its value using low, high and optimum: native colors the good range success, the next warning, and the worst danger. A meter without them uses the accent.",
-      "aria-busy=\"true\" tells screen readers to wait for an update to finish before reading it. native shows a busy cursor and a sweeping bar along its top edge, on any element.",
     ],
     add: [
       "A label for each.",
       "Don't use meter for task progress; that's what progress is for.",
       "Updating the value is a script's job.",
-      "Set aria-busy back to false when the update lands.",
     ],
     support: ["Both are Baseline. Their look differs a little by browser."],
   },
