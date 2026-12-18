@@ -79,7 +79,11 @@ export function SiteFooter() {
         <a href="/">native</a>
         <p>HTML, finished.</p>
         <p>
-          MIT licensed. Made by <a href="https://neonanomaly.io">Neon Anomaly</a>.
+          MIT. Made by{" "}
+          <a href="https://neonanomaly.io" aria-label="N/A, Neon Anomaly">
+            <abbr title="Neon Anomaly">N/A</abbr>
+          </a>
+          .
         </p>
         <p>
           Icons by <a href="https://phosphoricons.com">Phosphor</a>.
