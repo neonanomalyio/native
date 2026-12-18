@@ -768,6 +768,10 @@ const basePatterns: Pattern[] = [
   <label for="pm-disk">Disk usage</label>
   <meter id="pm-disk" min="0" max="100" low="70" high="90" optimum="10" value="82">82%</meter>
 </p>
+<p>
+  <label for="pm-battery">Battery</label>
+  <meter id="pm-battery" min="0" max="100" low="20" high="80" optimum="100" value="90">90%</meter>
+</p>
 <section aria-labelledby="pm-results" aria-busy="true">
   <h3 id="pm-results">Results</h3>
   <p>While a region updates, aria-busy="true" shows a busy cursor and a bar sweeping along its top edge.</p>
@@ -775,7 +779,7 @@ const basePatterns: Pattern[] = [
     free: [
       "progress has the progressbar role and announces its value.",
       "A progress with no value is indeterminate, and the browser animates it.",
-      "meter colors itself using low, high and optimum.",
+      "meter judges its value using low, high and optimum: native colors the good range success, the next warning, and the worst danger. A meter without them uses the accent.",
       "aria-busy=\"true\" tells screen readers to wait for an update to finish before reading it. native shows a busy cursor and a sweeping bar along its top edge, on any element.",
     ],
     add: [

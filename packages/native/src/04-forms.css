@@ -99,9 +99,12 @@
   meter::-webkit-meter-even-less-good-value { block-size: calc(0.5rem - 2px); border-radius: 999px; }
   meter::-moz-meter-bar { border-radius: 999px; }
   meter::-webkit-meter-optimum-value { background: var(--accent); }
+  /* A meter that names its ranges (low, high or optimum) is judging the value, so its good range is success. */
+  meter:is([low], [high], [optimum])::-webkit-meter-optimum-value { background: var(--success); }
   meter::-webkit-meter-suboptimum-value { background: var(--warning); }
   meter::-webkit-meter-even-less-good-value { background: var(--danger); }
   meter:-moz-meter-optimum::-moz-meter-bar { background: var(--accent); }
+  meter:is([low], [high], [optimum]):-moz-meter-optimum::-moz-meter-bar { background: var(--success); }
   meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--warning); }
   meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--danger); }
 
