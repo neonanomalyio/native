@@ -628,3 +628,10 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   ::highlight(code-number) { color: var(--code-number); }
   ::highlight(code-comment), ::highlight(code-punct) { color: var(--muted); }
 }
+
+/* Components index: names and elements stay on one line; only the summary wraps. */
+@layer docs {
+  table[aria-labelledby^="group-"] tr > :not(:last-child) { white-space: nowrap; }
+  /* Room for the summary too: below this width the page scrolls sideways instead of squeezing it. */
+  table[aria-labelledby^="group-"] { min-inline-size: 48rem; }
+}
