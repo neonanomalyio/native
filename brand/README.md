@@ -7,6 +7,7 @@ The brand borrows the browser's own focus indicator.
 - **Mark:** a filled square with a focus ring around it, for places too small for the word
   (favicon, app icon).
 
+- `logo.svg`: the logo with the text outlined (no font needed), in #171717. `logo-white.svg` (#fafafa) for dark backgrounds.
 - `mark.svg`: the mark in near-black (#171717). `mark-white.svg` for dark backgrounds.
 - `app-icon.svg`: the mark reversed out of a rounded square, for app and social icons.
 - The docs' favicon is `apps/docs/public/favicon.svg` (switches with the color scheme).
