@@ -1,5 +1,4 @@
 import { Mark } from "@/components/Mark";
-import { comparisons } from "@/content/compare";
 import { formatStars, getStars } from "@/lib/github";
 import { site } from "@/lib/site";
 
@@ -52,64 +51,43 @@ export async function SiteHeader({ section, current }: { section: Section; curre
   );
 }
 
-const footerGroups = [
-  {
-    title: "native",
-    links: [
-      ...links.map((l) => ({ href: l.href, label: l.label })),
-      { href: "https://github.com/neonanomalyio/native", label: "GitHub" },
-    ],
-  },
-  {
-    title: "Guides",
-    links: [
-      { href: "/customizing/", label: "Customizing" },
-      { href: "/colors/", label: "Colors" },
-      { href: "/tokens/", label: "Tokens" },
-      { href: "/llms.txt", label: "llms.txt" },
-    ],
-  },
-  {
-    title: "Compare",
-    links: comparisons.map((c) => ({ href: `/compare/${c.slug}/`, label: `native vs ${c.name}` })),
-  },
+const footerLinks = [
+  { href: "/getting-started/", label: "Docs" },
+  { href: "/components/", label: "Components" },
+  { href: "/themes/", label: "Themes" },
+  { href: "/llms.txt", label: "llms.txt" },
+  { href: site.github, label: "GitHub" },
 ];
 
-/** The site footer: logo and attribution, then the secondary nav. */
+/**
+ * The site footer, always in dark mode: a sign-off with the call to action, the links and
+ * attribution, then the wordmark over the ▒ checkerboard (drawn in docs.css) and a closing tag.
+ */
 export function SiteFooter() {
   return (
     <footer>
       <div>
-        <a href="/">
-          <Mark />
-          native
-        </a>
-        <p>HTML, finished.</p>
-        <p>
-          MIT. Made by{" "}
-          <a href="https://neonanomaly.io" aria-label="N/A, Neon Anomaly">
-            <abbr title="Neon Anomaly">N/A</abbr>
-          </a>
-          .
-        </p>
-        <p>
-          Icons by <a href="https://phosphoricons.com">Phosphor</a>.
-        </p>
+        <h2>View source. That’s the design system.</h2>
+        <a href="/getting-started/">Get started</a>
       </div>
       <nav aria-label="Footer">
-        {footerGroups.map((g) => (
-          <section key={g.title} aria-labelledby={`footer-${g.title.toLowerCase()}`}>
-            <h2 id={`footer-${g.title.toLowerCase()}`}>{g.title}</h2>
-            <ul>
-              {g.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <ul>
+          {footerLinks.map((l) => (
+            <li key={l.href}>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
       </nav>
+      <p>
+        MIT · made by{" "}
+        <a href="https://neonanomaly.io" aria-label="N/A, Neon Anomaly">
+          <abbr title="Neon Anomaly">N/A</abbr>
+        </a>{" "}
+        · icons by <a href="https://phosphoricons.com">Phosphor</a>
+      </p>
+      <a href="/">native</a>
+      <p aria-hidden="true">&lt;/html&gt;</p>
     </footer>
   );
 }
