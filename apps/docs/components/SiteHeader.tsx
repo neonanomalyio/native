@@ -1,3 +1,4 @@
+import { Mark } from "@/components/Mark";
 import { comparisons } from "@/content/compare";
 import { formatStars, getStars } from "@/lib/github";
 import { site } from "@/lib/site";
@@ -19,7 +20,10 @@ export async function SiteHeader({ section, current }: { section: Section; curre
   const stars = await getStars();
   return (
     <header>
-      <a href="/">native</a>
+      <a href="/">
+        <Mark />
+        native
+      </a>
       <nav aria-label="Site">
         <ul>
           {links.map((l) => (
@@ -76,7 +80,10 @@ export function SiteFooter() {
   return (
     <footer>
       <div>
-        <a href="/">native</a>
+        <a href="/">
+          <Mark />
+          native
+        </a>
         <p>HTML, finished.</p>
         <p>
           MIT. Made by{" "}

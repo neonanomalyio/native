@@ -1,15 +1,17 @@
 # native brand
 
-The brand borrows the browser's own focus indicator.
+The mark is the CSS box model drawn as a diamond: a dashed margin, a solid border and the
+content in the middle. It's what you see when you inspect any element, and native styles
+nothing but elements.
 
-- **Logo:** a lowercase "native" in Inter Semibold, tight tracking (about -0.05em), inside a
-  rounded outline, like keyboard focus landing on the word. The docs header draws it in CSS.
-- **Mark:** a filled square with a focus ring around it, for places too small for the word
-  (favicon, app icon).
-
-- `logo.svg`: the logo with the text outlined (no font needed), in #171717. `logo-white.svg` (#fafafa) for dark backgrounds.
-- `mark.svg`: the mark in near-black (#171717). `mark-white.svg` for dark backgrounds.
-- `app-icon.svg`: the mark reversed out of a rounded square, for app and social icons.
+- **Mark:** `mark.svg` for 48px and up (four dashes per side). `mark-small.svg` for 32px and
+  below: heavier strokes, three dashes per side, so it holds up as a favicon. `-white`
+  versions are for dark backgrounds.
+- **Logo:** `logo.svg` is the small mark next to a lowercase "native" in Inter Semibold
+  (tracking -0.04em), with the text outlined so no font is needed. `logo-white.svg` for dark
+  backgrounds. The docs header draws the same lockup with an inline SVG and live text.
+- **App icon:** `app-icon.svg`, the small mark reversed out of a rounded square
+  (`apps/docs/public/icon-512.png` and `apple-touch-icon.png` are rendered from it).
 - The docs' favicon is `apps/docs/public/favicon.svg` (switches with the color scheme).
 
-Colors are the library's neutrals only. No other brand colors.
+Colors are the library's neutrals only (#171717 and #fafafa). No other brand colors.

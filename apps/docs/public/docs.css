@@ -84,21 +84,25 @@
 }
 
 
-/* Brand: the outline logo in the header, the wordmark inside a focus-style ring. */
+/* Brand: the box-model diamond (margin, border, content) next to the word. */
 body > header > a:first-of-type,
 footer:has(> nav[aria-label="Footer"]) > div > a:first-child {
-  display: inline-block;
-  padding: 0 0.5rem 0.125rem;
-  border: 2px solid currentColor;
-  border-radius: calc(var(--radius) * 1.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   text-decoration: none;
   color: var(--fg);
 }
-body > header > a:first-of-type:focus-visible { outline-offset: 3px; border-radius: calc(var(--radius) * 1.5); }
+:is(body > header > a:first-of-type, footer:has(> nav[aria-label="Footer"]) > div > a:first-child) > svg {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  flex: none;
+}
+body > header > a:first-of-type:focus-visible { outline-offset: 4px; border-radius: var(--radius); }
 
 /* Keyboard focus echoes the logo: a ring in the text color, offset from the element. */
 :focus-visible { outline-color: var(--fg); }
