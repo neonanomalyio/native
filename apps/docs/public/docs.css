@@ -84,7 +84,7 @@
 }
 
 
-/* Brand: the box-model diamond (margin, border, content) next to the word. */
+/* Brand: the ▒ shade block next to the word. 24px keeps each cell on whole pixels. */
 body > header > a:first-of-type,
 footer:has(> nav[aria-label="Footer"]) > div > a:first-child {
   display: inline-flex;
@@ -98,8 +98,8 @@ footer:has(> nav[aria-label="Footer"]) > div > a:first-child {
   color: var(--fg);
 }
 :is(body > header > a:first-of-type, footer:has(> nav[aria-label="Footer"]) > div > a:first-child) > svg {
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   flex: none;
 }
 body > header > a:first-of-type:focus-visible { outline-offset: 4px; border-radius: var(--radius); }

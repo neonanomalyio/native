@@ -1,13 +1,11 @@
 /**
- * The native mark: the CSS box model drawn as a diamond. Margin (dashed), border, content.
+ * The native mark: a ▒ medium-shade block, the ASCII character drawn as a 12×12 checkerboard.
  * Decorative next to the word "native", so it's hidden from assistive tech.
  */
 export function Mark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 96 96">
-      <path d="M48 3 93 48 48 93 3 48Z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" strokeDasharray="7 5"/>
-      <path d="M48 21 75 48 48 75 21 48Z" fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/>
-      <path d="M48 37 59 48 48 59 37 48Z" fill="currentColor"/>
+    <svg aria-hidden="true" viewBox="0 0 12 12" shapeRendering="crispEdges">
+      <path fill="currentColor" d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1z" />
     </svg>
   );
 }
