@@ -5,9 +5,9 @@
 export function Mark() {
   return (
     <svg aria-hidden="true" viewBox="0 0 96 96">
-      <path d="M48 5 91 48 48 91 5 48Z" fill="none" stroke="currentColor" strokeWidth="8" strokeLinejoin="round" strokeDasharray="12.16 8.11" strokeDashoffset="6.08"/>
-      <path d="M48 22 74 48 48 74 22 48Z" fill="none" stroke="currentColor" strokeWidth="9" strokeLinejoin="round"/>
-      <path d="M48 38 58 48 48 58 38 48Z" fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/>
+      <path d="M48 3 93 48 48 93 3 48Z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" strokeDasharray="7 5"/>
+      <path d="M48 21 75 48 48 75 21 48Z" fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/>
+      <path d="M48 37 59 48 48 59 37 48Z" fill="currentColor"/>
     </svg>
   );
 }
