@@ -10,79 +10,223 @@
 }
 
 /*
- * The docs' own app shell. native leaves page shells to each app; this is
- * the docs site's, and the only CSS here besides the library.
+ * The docs' own page shells. native leaves those to each app; this file is the docs
+ * site's, and the only CSS here besides the library.
  *
- * Two shells. Marketing pages (a <main> right in the body) scroll as a normal page
- * under a sticky header. Docs pages (header, then a sidebar layout) fill the
- * viewport: the header stays put, and on wide screens the sidebar and main
- * scroll on their own; on narrow ones the sidebar wraps above <main>.
+ * Every page scrolls as a normal page in one 70rem column, under the same sticky header.
+ * Marketing pages (a <main> right in the body) fill the column; docs pages put a sidebar in it.
  */
 @layer docs {
-  body:has(> div > aside:first-child) {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    block-size: 100dvh;
-    overflow: hidden;
+  body {
+    --column: 70rem;
+    --gutter: max(var(--space-xl), (100% - var(--column)) / 2);
   }
-  /* Skip links and other out-of-flow children don't take a grid row. */
-  body > a[href^="#"]:first-of-type { position: fixed; }
+  /* Links into a page stop below the sticky header. */
+  html { scroll-padding-block-start: 6rem; }
 
-  body > :has(> aside:first-child + :last-child) {
-    min-block-size: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  body > header,
-  body > footer {
+  /* A main that the skip link focuses gets no focus ring. */
+  body main:focus { outline: none; }
+
+  body > header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
     display: flex;
     align-items: center;
+    gap: var(--space-3xl);
+    padding: var(--space-lg) var(--gutter);
+    border: 0;
+    background: color-mix(in oklch, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+
+    > a { margin-inline-end: 0; }
+    > nav { margin-inline-end: auto; }
+    nav ul { align-items: center; gap: var(--space-2xl); }
+    nav a { color: var(--muted); font-size: var(--small); font-weight: 500; text-decoration: none; }
+    nav a:is(:hover, [aria-current]) { color: var(--fg); font-weight: 500; }
+    > div { display: flex; align-items: center; gap: var(--space-xl); color: var(--muted); }
+    > div > a { display: inline-flex; align-items: center; gap: var(--space); color: inherit; font-size: var(--small); font-weight: 500; text-decoration: none; }
+    > div > a:hover { color: var(--fg); }
+    > div > a > svg { inline-size: 1.25rem; block-size: 1.25rem; }
+    > div > small { font-family: var(--mono); font-size: 0.75rem; }
+    > div > select { inline-size: auto; }
+    > div > label[hidden] { display: none; }
+    > div > label:not([hidden]) { display: inline-flex; align-items: center; gap: var(--space); margin: 0; color: var(--fg); }
+
+    /* Narrow: the logo and the controls share the top row; the nav scrolls sideways below. */
+    @media (max-width: 48rem) {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      row-gap: var(--space-xs);
+
+      > nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; }
+      nav ul { flex-wrap: nowrap; white-space: nowrap; }
+      > div > small { display: none; }
+    }
   }
 
-  @media (min-width: 48rem) {
-    body > :is(:has(> aside:first-child + :last-child)) {
-      overflow: hidden;
-      flex-wrap: nowrap;
-      align-items: stretch;
-    }
-    body > :is(:has(> aside:first-child + :last-child)) > * {
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      max-block-size: none;
-      position: static;
-    }
-    body > :is(:has(> aside:first-child + :last-child)) > :first-child {
-      flex: 0 0 16rem;
-      border-inline-end: 1px solid var(--border);
-    }
-  }
-
-  /*
-   * Docs pages use the whole width beside the sidebar. Only running text keeps
-   * the library's measure, so lines stay readable on wide screens.
-   */
-  body > :has(> aside:first-child + :last-child) > main > * { max-inline-size: none; }
-  body > :has(> aside:first-child + :last-child) > main :is(p, li, dd, blockquote) { max-inline-size: var(--measure); }
-
-  /* A scrolling main that the skip link focuses gets no focus ring. */
-  body main:focus { outline: none; }
+  /* Sprite icons: <use> content does not inherit the sprite file's fill, so paint it with the text color. */
+  svg:has(> use) { fill: currentColor; }
 }
 
-/*
- * Each docs page is a full page load, so the sidebar would open scrolled to the
- * top. scroll-initial-target opens it scrolled to the current page's link
- * instead, with no script. Wide screens only: on narrow ones the sidebar sits
- * above main and they scroll together.
- */
+/* Docs pages: the sidebar and the page, side by side in the column. */
 @layer docs {
-  @media (min-width: 48rem) {
-    body > div > aside li:has(> a[aria-current="page"]) {
-      scroll-initial-target: nearest;
-      scroll-snap-align: center;
+  body > div:has(> aside:first-child + main) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gutter);
+
+    > :is(aside, main) { inline-size: auto; min-inline-size: 0; padding: 0; }
+    > main { padding-block: var(--space-2xl) 3rem; }
+
+    /* Narrow: the sidebar is a closed <details> above the page. */
+    > aside { border-block: 1px solid var(--border); }
+    > aside details { border: 0; }
+    > aside summary { font-size: var(--small); }
+    > aside details > :last-child { margin-block-end: var(--space-xl); }
+
+    > aside h2 { margin-block: var(--space-2xl) var(--space); font: 0.75rem / 1.4 var(--mono); letter-spacing: 0; }
+    > aside a { color: var(--muted); }
+    > aside a:hover { color: var(--fg); text-decoration: none; }
+    > aside a[aria-current] { color: var(--fg); font-weight: 500; }
+
+    @media (min-width: 60rem) {
+      grid-template-columns: 11.5rem minmax(0, 1fr);
+      column-gap: 5rem;
+
+      > main { padding-block: 4rem 5rem; }
+      > aside {
+        position: sticky;
+        inset-block-start: 4rem;
+        align-self: start;
+        max-block-size: calc(100dvh - 4rem);
+        padding-block: 4rem var(--space-3xl);
+        border: 0;
+        overflow-y: auto;
+        scrollbar-width: none;
+        overscroll-behavior: contain;
+        /* The list fades out at both ends instead of being cut off. */
+        mask: linear-gradient(transparent, black 3rem, black calc(100% - 3rem), transparent);
+      }
+      /* Wide: the details is held open and its summary goes away. */
+      @supports selector(::details-content) {
+        > aside summary { display: none; }
+        > aside details::details-content { block-size: auto; content-visibility: visible; overflow: visible; }
+        > aside details > summary + h2 { margin-block-start: 0; }
+      }
+      /*
+       * Each docs page is a full page load. scroll-initial-target opens the sidebar
+       * scrolled to the current page's link, with no script.
+       */
+      > aside li:has(> a[aria-current="page"]) { scroll-initial-target: nearest; scroll-snap-align: center; }
+    }
+  }
+
+  /* Type and rhythm, on the home page's scale. Direct children only, so examples keep native's own. */
+  body > div > main {
+    > * { max-inline-size: none; }
+    > :is(p, ul, ol, dl) , > section > p, > hgroup > p { max-inline-size: 40rem; }
+
+    > hgroup { margin-block-end: 3rem; }
+    h1 { margin-block: 0 var(--space-xl); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; }
+    > hgroup > p { margin: 0; color: var(--muted); font-size: 1.125rem; line-height: 1.556; text-wrap: pretty; }
+    > h2, > section > h2 { margin-block: 4rem var(--space-xl); font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.03em; }
+    > h3, > section > h3 { margin-block: 2.5rem var(--space-lg); font-size: 1.125rem; letter-spacing: -0.015em; }
+    > pre, > section > pre { margin-block: var(--space-xl); padding: var(--space-xl) 1.25rem; border-radius: 0.875rem; font-size: 0.8125rem; }
+    > pre > code, > section > pre > code { font-size: inherit; }
+
+    /* The elements a component is made of, as the home page's inspector labels them. */
+    > hgroup > p:first-child {
+      color-scheme: dark;
+      inline-size: fit-content;
+      margin-block-end: var(--space-xl);
+      padding: 0.3125rem var(--space);
+      border-radius: 0.375rem;
+      background: var(--bg);
+      box-shadow: 0 0 0 1px var(--border);
+      font: 0.75rem / 1.5 var(--mono);
+      > code { padding: 0; background: none; color: var(--fg); font-size: inherit; }
+    }
+
+    /* Swatches: four to a row. */
+    > section > ul:has(> li > figure) { max-inline-size: none; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); }
+    > section > ul:has(> li > figure > iframe) { grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+
+    > nav[aria-label="On this page"] { margin-block-end: 3rem; font-size: var(--small); }
+    > nav[aria-label="On this page"] a { color: var(--muted); font-weight: 500; }
+    > nav[aria-label="On this page"] a:hover { color: var(--fg); }
+
+    > nav[aria-label="Next"] { margin-block-start: 5rem; padding-block-start: var(--space-2xl); border-block-start: 1px solid var(--border); }
+    > nav[aria-label="Next"] > a { display: inline-flex; align-items: center; gap: var(--space-sm); font-size: var(--small); font-weight: 500; }
+    > nav[aria-label="Next"] svg { inline-size: 1rem; block-size: 1rem; }
+
+    /* Reference tables: the name column keeps one width down the page, so sections line up. */
+    > section > table[aria-labelledby] {
+      inline-size: 100%;
+      td, th { vertical-align: baseline; }
+      thead th:first-child { inline-size: 11rem; }
+      small { color: var(--muted); }
+      td > svg { display: inline-block; vertical-align: -0.3em; margin-inline-end: var(--space-xs); }
+      th > code { white-space: nowrap; }
+      @media (max-width: 40rem) {
+        font-size: var(--small);
+        thead th:first-child { inline-size: auto; }
+        td, th { padding-inline: 0 var(--space); }
+        code { padding-inline: 0.1875rem; font-size: 0.6875rem; }
+      }
+      td > small + svg { margin-inline-start: var(--space); vertical-align: -0.1em; }
+    }
+
+    /* A command to copy, as in the home page's hero. */
+    > pre:has(> button) {
+      display: flex;
+      align-items: center;
+      gap: var(--space);
+      inline-size: fit-content;
+      min-inline-size: min(22.5rem, 100%);
+      max-inline-size: 100%;
+      min-block-size: 2.75rem;
+      padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xl);
+      border-radius: 0.5rem;
+      &::before { content: "$" / ""; color: var(--muted); }
+      > code { min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; }
+      > button { flex: none; margin-inline-start: auto; }
+    }
+
+    /* Two panels side by side: what the browser does and what you add, or their code and ours. */
+    > div:has(> section + section) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+      margin-block: 4rem var(--space-xl);
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+      overflow: clip;
+
+      &:has(pre) { grid-template-columns: minmax(0, 1fr); margin-block-start: var(--space-xl); }
+      > section { min-inline-size: 0; box-shadow: 0 0 0 1px var(--border); }
+      > section:first-child { background: var(--surface); }
+      > section > :is(h2, h3) {
+        display: flex;
+        gap: 0.625rem;
+        margin: 0;
+        padding: 0.875rem var(--space-2xl);
+        border-block-end: 1px solid var(--border);
+        font-size: var(--small);
+        font-weight: 500;
+        line-height: 1.43;
+        letter-spacing: 0;
+      }
+      > section > :is(h2, h3)::before { font-family: var(--mono); font-weight: 400; }
+      #their-dialog::before { content: "−" / ""; color: var(--danger); }
+      :is(#native-dialog, #you-add)::before { content: "+" / ""; color: var(--success); }
+      > section > ul { margin: 0; padding: 1.25rem var(--space-2xl) var(--space-2xl); list-style: none; font-size: var(--small); line-height: 1.55; }
+      > section > ul > li + li { margin-block-start: var(--space-lg); }
+      > section > pre { margin: 0; padding: 1.25rem var(--space-2xl) var(--space-2xl); border: 0; border-radius: 0; background: none; font-size: 0.8125rem; }
+      > section > pre > code { font-size: inherit; }
     }
   }
 }
-
 
 /* Brand: the ▒ shade block next to the word. 24px keeps each cell on whole pixels. */
 body > header > a:first-of-type {
@@ -107,26 +251,17 @@ body > header > a:first-of-type:focus-visible { outline-offset: 4px; border-radi
 :focus-visible { outline-color: var(--fg); }
 a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
 
-/* The site nav marks the current section (aria-current="true") like the current page. */
-body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
-
-/* Marketing shell: a sticky, translucent header over a normally scrolling page. */
+/* Marketing pages: sections in the same column. */
 @layer docs {
-  body > header:has(~ main) {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 1;
-    background: color-mix(in oklch, var(--bg) 85%, transparent);
-    backdrop-filter: blur(12px);
-  }
   body > main {
     padding: 0 var(--space-xl);
   }
   body > main > section {
-    max-inline-size: 72rem;
+    max-inline-size: var(--column);
     margin-inline: auto;
     padding-block: 5rem;
   }
+  body > main > section > h1 { margin-block: 0 var(--space-xl); font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.045em; }
   body > main > section > h2 {
     margin-block: 0 var(--space-2xl);
     font-size: clamp(1.75rem, 4vw, 2.5rem);
@@ -161,24 +296,6 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     color: var(--accent-fg);
   }
   body > main > section div > a:first-child:hover { background: color-mix(in oklch, var(--accent) 88%, var(--bg)); }
-}
-
-@layer docs {
-}
-
-/* Narrow screens: logo and scheme select share the top row; the nav scrolls sideways below. */
-@layer docs {
-  @media (max-width: 40rem) {
-    body > header {
-      display: grid;
-      grid-template-columns: auto auto;
-      justify-content: space-between;
-      row-gap: var(--space-xs);
-    }
-    body > header > select { inline-size: auto; justify-self: end; }
-    body > header > nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; }
-    body > header > nav ul { flex-wrap: nowrap; white-space: nowrap; }
-  }
 }
 
 /* Site footer ("Lights out"): a dark card whatever the page's scheme. color-scheme: dark
@@ -279,43 +396,6 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     footer:has(> nav[aria-label="Footer"]) > a:last-of-type { grid-area: auto; }
     footer:has(> nav[aria-label="Footer"]) > p:last-child { grid-area: auto; }
   }
-}
-
-/* GitHub link in the header: the logo with the star count beside it. */
-@layer docs {
-  /* Sprite icons: <use> content does not inherit the sprite file's fill, so paint it with the text color. */
-  svg:has(> use) { fill: currentColor; }
-  body > header nav a[href^="https://github.com/"] {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-variant-numeric: tabular-nums;
-  }
-  body > header nav a[href^="https://github.com/"] > svg { inline-size: 1.25rem; block-size: 1.25rem; }
-  /* Short dividers either side set it apart from the page links and the scheme select. */
-  body > header nav li:has(> a[href^="https://github.com/"]) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-  }
-  /* A ghost button: no underline, a light fill on hover. */
-  body > header nav a[href^="https://github.com/"] {
-    block-size: var(--control);
-    padding-inline: var(--space);
-    border-radius: var(--radius);
-    text-decoration: none;
-  }
-  body > header nav a[href^="https://github.com/"]:hover { background: var(--surface); text-decoration: none; }
-  body > header nav li:has(> a[href^="https://github.com/"])::before,
-  body > header nav li:has(> a[href^="https://github.com/"])::after {
-    content: "";
-    inline-size: 1px;
-    block-size: 1rem;
-    background: var(--border);
-  }
-}
-@layer docs {
-  body > header nav ul { align-items: center; }
 }
 
 /* Theme builder: the controls beside a live preview, the CSS under them. */
@@ -432,38 +512,12 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
  */
 @layer docs {
   body:has(> main > section[aria-labelledby="hero"]) {
-    --column: 70rem;
-    --gutter: max(var(--space-xl), (100% - var(--column)) / 2);
     /* Source on this page is one color; the design reads as a diff, not an editor. */
     --code-tag: currentColor;
     --code-attr: currentColor;
     --code-string: currentColor;
     --code-keyword: currentColor;
     --code-number: currentColor;
-
-    /* Header: the page's own column, no rule under it. */
-    > header {
-      z-index: 2;
-      gap: var(--space-3xl);
-      padding: var(--space-lg) var(--gutter);
-      border: 0;
-
-      > a { margin-inline-end: 0; }
-      > nav { margin-inline-end: auto; }
-      nav ul { gap: var(--space-2xl); }
-      nav a { color: var(--muted); font-size: var(--small); font-weight: 500; text-decoration: none; }
-      nav a:hover { color: var(--fg); }
-      > div { display: flex; align-items: center; gap: var(--space-xl); color: var(--muted); }
-      > div > a { display: inline-flex; align-items: center; gap: var(--space); color: inherit; font-size: var(--small); font-weight: 500; text-decoration: none; }
-      > div > a:hover { color: var(--fg); }
-      > div > small { font-family: var(--mono); font-size: 0.75rem; }
-      > div > label[hidden] { display: none; }
-      > div > label:not([hidden]) { display: inline-flex; align-items: center; gap: var(--space); margin: 0; color: var(--fg); }
-    }
-    @media (max-width: 40rem) {
-      > header { row-gap: var(--space-xs); }
-      > header > div > small { display: none; }
-    }
 
     > main > section {
       max-inline-size: var(--column);
@@ -752,15 +806,6 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   }
 }
 
-/* The same footer at the end of a docs page: the width of the content column. */
-@layer docs {
-  body > div > main > footer:has(> nav[aria-label="Footer"]) {
-    inline-size: auto;
-    max-inline-size: 64rem;
-    margin-inline: 0;
-  }
-}
-
 /* Examples: the demo page in a frame, as tall as the example asks for. */
 @layer docs {
   main > figure:has(> iframe) { margin-block: var(--space-xl) var(--space-2xl); }
@@ -768,7 +813,7 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     display: block;
     inline-size: 100%;
     border: 1px solid var(--border);
-    border-radius: calc(var(--radius) * 2);
+    border-radius: 0.875rem;
     background: var(--bg);
   }
   main > figure:has(> iframe) > figcaption { margin-block-start: var(--space); color: var(--muted); font-size: var(--small); }
@@ -778,19 +823,10 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
 /* Print: just the page content, at its full length. */
 @media print {
   @layer docs {
-    body:has(> div > aside:first-child) {
-      display: block;
-      block-size: auto;
-      overflow: visible;
-    }
-    body > :has(> aside:first-child + :last-child),
-    body > :has(> aside:first-child + :last-child) > * {
-      display: block;
-      overflow: visible;
-    }
+    body > div:has(> aside) { display: block; }
     body > header,
     body > footer,
-    body > :has(> aside:first-child + :last-child) > aside,
+    body > div > aside,
     body > a[href^="#"]:first-of-type,
     pre > button { display: none; }
   }
@@ -820,8 +856,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
 /* Components index: names and elements stay on one line; only the summary wraps. */
 @layer docs {
   table[aria-labelledby^="group-"] tr > :not(:last-child) { white-space: nowrap; }
-  /* Room for the summary too: below this width the page scrolls sideways instead of squeezing it. */
-  table[aria-labelledby^="group-"] { min-inline-size: 48rem; }
+  /* Narrow: the name and the summary; each page names its elements at the top. */
+  @media (max-width: 48rem) { table[aria-labelledby^="group-"] tr > :nth-child(2) { display: none; } }
 }
 
 /*
@@ -829,21 +865,21 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
  * below it, and a copy button in the corner of the source.
  */
 @layer docs {
-  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) {
+  body > div > main figure:has(> pre + button) {
     display: grid;
     grid-template: "demo" auto "code" auto / minmax(0, 1fr);
     gap: 0;
     border: 1px solid var(--border);
-    border-radius: calc(var(--radius) * 1.25);
+    border-radius: 0.875rem;
     overflow: hidden;
   }
-  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > [role="group"] {
+  body > div > main figure:has(> pre + button) > [role="group"] {
     grid-area: demo;
-    padding: var(--space-2xl);
+    padding: 2.5rem var(--space-2xl);
     background: var(--bg);
     border-block-end: 1px solid var(--border);
   }
-  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > pre {
+  body > div > main figure:has(> pre + button) > pre {
     grid-area: code;
     margin: 0;
     border: 0;
@@ -852,15 +888,15 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     max-block-size: 28rem;
     overflow: auto;
   }
-  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button {
+  body > div > main figure:has(> pre + button) > button {
     grid-area: code;
     justify-self: end;
     align-self: start;
     margin: var(--space-sm);
     background: var(--surface);
   }
-  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button { border: 1px solid var(--border); }
-  body > :has(> aside:first-child + :last-child) figure:has(> pre + button) > button:hover { background: var(--bg); }
+  body > div > main figure:has(> pre + button) > button { border: 1px solid var(--border); }
+  body > div > main figure:has(> pre + button) > button:hover { background: var(--bg); }
 }
 
 /* Component pages: the "Example" heading is for screen readers and the outline only. */
@@ -881,7 +917,7 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     margin-block-start: var(--space-2xl);
     padding-inline: var(--space-lg);
     border: 1px solid var(--border);
-    border-radius: calc(var(--radius) * 1.25);
+    border-radius: 0.875rem;
   }
   details:has(> summary > :is(#test-results, #browser-support)) > summary { padding-block: var(--space-lg); }
   details:has(> summary > :is(#test-results, #browser-support)) > summary:hover { text-decoration-line: none; }

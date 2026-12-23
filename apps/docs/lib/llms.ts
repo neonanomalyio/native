@@ -38,6 +38,7 @@ export function llms() {
     `- [AGENTS.md: the HTML contract](${site.github}/blob/main/packages/native/AGENTS.md): what to write so native can style it`,
     `- [Full reference](${site.url}/llms-full.txt): the contract plus every component's markup in one file`,
     `- [Getting started](${site.url}/getting-started/)`,
+    `- [Markup](${site.url}/markup/): what to write for each look, state and layout`,
     `- [Customizing](${site.url}/customizing/): tokens, layers and overrides`,
     `- [Themes](${site.url}/themes/): build a theme, then \`npx @neonanomaly/native init <hash>\``,
     "",

@@ -25,10 +25,13 @@ export default async function PatternPage({ params }: Props) {
 
   return (
     <Shell current={`/components/${pattern.slug}/`}>
-      <h1>{pattern.title}</h1>
-      <p>
-        <code>{pattern.element}</code> {pattern.summary}
-      </p>
+      <hgroup>
+        <p>
+          <code>{pattern.element}</code>
+        </p>
+        <h1>{pattern.title}</h1>
+        <p>{pattern.summary}</p>
+      </hgroup>
 
       {pattern.sections ? (
         <>
@@ -57,19 +60,24 @@ export default async function PatternPage({ params }: Props) {
         </>
       )}
 
-      <h2>What the browser gives you</h2>
-      <ul>
-        {pattern.free.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-
-      <h2>What you add</h2>
-      <ul>
-        {pattern.add.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <div>
+        <section aria-labelledby="browser-gives">
+          <h2 id="browser-gives">What the browser gives you</h2>
+          <ul>
+            {pattern.free.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="you-add">
+          <h2 id="you-add">What you add</h2>
+          <ul>
+            {pattern.add.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       {(() => {
         const rows = supportFor(pattern.slug);

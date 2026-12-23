@@ -83,28 +83,39 @@ export default async function ComparePage({ params }: Props) {
 
       <h2>The same dialog</h2>
       <p>A confirmation dialog in each, trimmed to the essentials.</p>
-      <h3>native</h3>
-      <pre tabIndex={0}>
-        <code>{nativeDialog}</code>
-      </pre>
-      <h3>{c.name}</h3>
-      <pre tabIndex={0}>
-        <code>{c.theirDialog.code}</code>
-      </pre>
+      <div>
+        <section aria-labelledby="their-dialog">
+          <h3 id="their-dialog">{c.name}</h3>
+          <pre tabIndex={0}>
+            <code>{c.theirDialog.code}</code>
+          </pre>
+        </section>
+        <section aria-labelledby="native-dialog">
+          <h3 id="native-dialog">native</h3>
+          <pre tabIndex={0}>
+            <code>{nativeDialog}</code>
+          </pre>
+        </section>
+      </div>
 
-      <h2>Choose {c.name} when</h2>
-      <ul>
-        {c.theirs.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
-
-      <h2>Choose native when</h2>
-      <ul>
-        {c.ours.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
+      <div>
+        <section aria-labelledby="choose-them">
+          <h2 id="choose-them">Choose {c.name} when</h2>
+          <ul>
+            {c.theirs.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="choose-native">
+          <h2 id="choose-native">Choose native when</h2>
+          <ul>
+            {c.ours.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <h2>Using both</h2>
       <p>{c.together}</p>
