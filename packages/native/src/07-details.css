@@ -30,7 +30,7 @@
     block-size: 1rem;
     background: var(--muted);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
-    transition: rotate var(--duration) ease-out;
+    transition: rotate var(--duration) var(--ease-out);
   }
   details[open] > summary::after { rotate: 180deg; }
   summary:hover { text-decoration-line: underline; }
@@ -43,12 +43,14 @@
 
   details::details-content {
     block-size: 0;
+    opacity: 0;
     overflow: clip;
     transition:
-      block-size var(--duration) ease-out,
+      block-size var(--duration) var(--ease-out),
+      opacity var(--duration) var(--ease-out),
       content-visibility var(--duration) allow-discrete;
   }
-  details[open]::details-content { block-size: auto; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
 }
 
 /*
