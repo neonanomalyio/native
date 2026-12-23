@@ -1,6 +1,13 @@
 # native
 
-**HTML, finished.**
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme/hero-still-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/hero-still-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.webp">
+  <img src=".github/readme/hero-light.webp" alt="HTML, finished. A round x-ray window moves over the page and shows the plain, unstyled HTML underneath the headline and a delete confirmation dialog." width="100%">
+</picture>
+
+**HTML, finished.** See it live at [native.neonanomaly.io](https://native.neonanomaly.io).
 
 No classes, no JavaScript, no components to install. Just the elements you already know, styled and accessible.
 
@@ -9,6 +16,20 @@ No classes, no JavaScript, no components to install. Just the elements you alrea
 native is a small, utilitarian stylesheet for the elements browsers already ship: `<dialog>`, `popover`, `<details>`, `<select>`, and forms with built-in validation.
 
 Every pattern comes with an accessibility contract: what the browser gives you for free, what you still have to add, and what happens in browsers that don't support it yet.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/components-dark.png">
+  <img src=".github/readme/components-light.png" alt="Six cards of real controls: a project form, a usage meter and table, notification settings, an invite form with an error, a checkout stepper and an accordion." width="100%">
+</picture>
+
+## The same dialog, minus the library
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/diff-dark.png">
+  <img src=".github/readme/diff-light.png" alt="The same confirmation dialog twice. In a component library it takes two imports and seven components. In native it is a button and a dialog element." width="100%">
+</picture>
+
+This is all of it:
 
 ```html
 <button type="button" commandfor="confirm" command="show-modal">Delete…</button>
@@ -46,6 +67,11 @@ Or link it with no install:
 
 ## Theming
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/themes-dark.png">
+  <img src=".github/readme/themes-light.png" alt="Four themes on the same button and switch: Cobalt, Rose, Fern and Amber, each made by one init command." width="100%">
+</picture>
+
 Build a theme at [native.neonanomaly.io/themes](https://native.neonanomaly.io/themes/). Pick your brand color and a few options, and you get a theme hash. The CLI turns that hash into a stylesheet, converting your hex colors to OKLCH. It runs in Node only and adds nothing to the browser.
 
 ```sh
@@ -71,6 +97,7 @@ pnpm dev     # docs at http://localhost:3000
 pnpm build   # library + static docs in apps/docs/out
 pnpm check   # no classes, styles or stray data-*; W3C validator
 pnpm audit:a11y   # axe, tab order, ARIA tree and reduced motion for every component (after a build)
+pnpm graphics     # the pictures in this README (after a build; needs ffmpeg)
 ```
 
 ## Principles
