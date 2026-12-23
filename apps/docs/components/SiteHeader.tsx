@@ -86,6 +86,7 @@ const footerLinks = [
   { href: "/themes/", label: "Themes" },
   { href: "/llms.txt", label: "llms.txt" },
   { href: site.github, label: "GitHub" },
+  { href: site.npm, label: "npm" },
 ];
 
 /**
