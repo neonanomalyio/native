@@ -95,6 +95,7 @@
   :is(header, nav) > dialog[open] { translate: 0 0; }
   @starting-style {
     :is(header, nav) > dialog[open] { opacity: 1; scale: 1; translate: 100% 0; }
+    :is(header, nav) > dialog[open]:dir(rtl) { translate: -100% 0; }
   }
   /* Links in a drawer list down, not across. */
   nav > dialog ul { flex-direction: column; gap: var(--space-xs); }
