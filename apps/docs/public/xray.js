@@ -6,7 +6,7 @@
  * a few drops on springs, joined by strings that stretch and snap.
  * Nothing is added to the page's own markup, and without this script the page is just the page.
  *
- * It follows the pointer, and the keyboard: Tab sends it to whatever has focus.
+ * It follows the pointer, which turns into a pixel cursor inside it, and the keyboard: Tab sends it to whatever has focus.
  */
 {
   const root = document.documentElement;
@@ -35,6 +35,57 @@
   stage.ariaHidden = "true";
   stage.inert = true;
   document.body.append(stage);
+
+  /*
+   * Inside the blob the pointer is unstyled too: a pixel arrow, or a pixel hand over anything
+   * clickable. Real cursors, not an element chasing the mouse. # is black, . is white.
+   */
+  const arrow = `
+#
+##
+#.#
+#..#
+#...#
+#....#
+#.....#
+#......#
+#.......#
+#........#
+#.....####
+#..#..#
+#.# #..#
+##  #..#
+#    #..#
+      ##`;
+  const hand = `
+    ##
+   #..#
+   #..#
+   #..#
+   #..###
+   #..#..###
+   #..#..#..##
+## #..#..#..#.#
+#.##..#..#..#.#
+#..#..........#
+ #.#..........#
+  #...........#
+  #..........#
+   #.........#
+    #.......#
+    #########`;
+  const cursor = (art, x, y, fallback) => {
+    const pixels = art.slice(1).split("\n").flatMap((row, j) => [...row].map((dot, i) =>
+      dot === " " ? "" : `<path fill="${dot === "#" ? "black" : "white"}" d="M${i} ${j}h1v1h-1z"/>`)).join("");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">${pixels}</svg>`;
+    return `cursor: url("data:image/svg+xml,${encodeURIComponent(svg)}") ${x} ${y}, ${fallback} !important`;
+  };
+  const cursors = new CSSStyleSheet();
+  cursors.replaceSync(`
+    * { ${cursor(arrow, 0, 0, "default")} }
+    :is(a, button, label, summary, input, p:has(> kbd)), :is(a, button, label, summary, p:has(> kbd)) * { ${cursor(hand, 9, 0, "pointer")} }`);
+  cursors.disabled = true;
+  document.adoptedStyleSheets.push(cursors);
 
   /* 1. The copies */
   let stale = true;
@@ -228,7 +279,10 @@
   };
   const tick = (now) => {
     if (stale) build();
-    const target = aim() ?? { x: drops[0].x, y: drops[0].y };
+    const aimed = aim();
+    const plain = !swell.goal || !!focused || !!document.querySelector("dialog:modal");
+    if (cursors.disabled !== plain) cursors.disabled = plain;
+    const target = aimed ?? { x: drops[0].x, y: drops[0].y };
     const R = radius();
     if (calm.matches || (swell.now < 0.02 && swell.goal)) {
       /* Reduced motion, or just appearing: start in place rather than flying in. */
