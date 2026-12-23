@@ -77,7 +77,7 @@
     { size: 0.24, rest: [0.5, 0.26], pull: 34 },
   ].map((drop) => ({ ...drop, x: 0, y: 0, vx: 0, vy: 0 }));
   const swell = { now: 0, v: 0, goal: 0 };
-  const radius = () => Math.min(190, innerWidth * 0.3);
+  const radius = () => Math.min(140, innerWidth * 0.24);
 
   const step = (dt, target) => {
     const R = radius();
