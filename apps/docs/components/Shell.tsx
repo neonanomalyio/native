@@ -1,43 +1,42 @@
 import { patternsByGroup } from "@/content/patterns";
 import { comparisons } from "@/content/compare";
 import { examples } from "@/content/examples";
+import { guides } from "@/lib/guides";
 import { SiteFooter, SiteHeader, type Section } from "@/components/SiteHeader";
 
-const guides = [
-  { href: "/getting-started/", label: "Getting started" },
-  { href: "/customizing/", label: "Customizing" },
-  { href: "/colors/", label: "Colors" },
-  { href: "/tokens/", label: "Tokens" },
-  { href: "/llms.txt", label: "llms.txt" },
-];
 
 const sectionOf = (path: string): Section =>
   path.startsWith("/components/") ? "components"
-  : path.startsWith("/themes/") ? "themes"
-  : "start";
+  : path.startsWith("/examples/") ? "examples"
+  : "docs";
 
 /**
- * The docs' shell: site header, then the sidebar and main column, which scroll on
- * their own. Rendered on the server for each page, so the current link is marked
+ * The docs' shell: the site header, then a sidebar that stays put beside the page. On narrow
+ * screens the sidebar is a closed <details>; on wide ones docs.css holds it open, with no script. Rendered on the server for each page, so the current link is marked
  * with aria-current without any client JavaScript.
  */
 export function Shell({ current, children }: { current: string; children: React.ReactNode }) {
   const mark = (href: string) => (href === current ? "page" : undefined);
   // Components pages list the components; everything else lists the guides and comparisons.
   const section = sectionOf(current);
+  const at = guides.findIndex((g) => g.href === current);
+  // The last guide leads on to the components.
+  const next = at < 0 ? undefined : (guides[at + 1] ?? { href: "/components/", label: "Components" });
 
   return (
     <>
-    <SiteHeader section={section} current={current} />
-    <div>
-      <aside>
-        <nav aria-label="Docs">
+      <SiteHeader section={section} current={current} />
+      <div>
+        <aside>
+          <nav aria-label="Docs">
+            <details>
+              <summary>{section === "components" ? "All components" : "All docs"}</summary>
           {section === "components" ? (
             <>
               <ul>
                 <li>
                   <a href="/components/" aria-current={mark("/components/")}>
-                    All components
+                    Overview
                   </a>
                 </li>
               </ul>
@@ -70,6 +69,9 @@ export function Shell({ current, children }: { current: string; children: React.
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="/llms.txt">llms.txt</a>
+              </li>
             </ul>
             <h2>Examples</h2>
             <ul>
@@ -99,13 +101,24 @@ export function Shell({ current, children }: { current: string; children: React.
             </ul>
             </>
           )}
-        </nav>
-      </aside>
-      <main id="content" tabIndex={0}>
-        {children}
-        <SiteFooter />
-      </main>
-    </div>
+            </details>
+          </nav>
+        </aside>
+        <main id="content" tabIndex={-1}>
+          {children}
+          {next && (
+            <nav aria-label="Next">
+              <a href={next.href}>
+                Next: {next.label}
+                <svg aria-hidden="true">
+                  <use href="/icons.svg#arrow-right" />
+                </svg>
+              </a>
+            </nav>
+          )}
+        </main>
+      </div>
+      <SiteFooter />
     </>
   );
 }

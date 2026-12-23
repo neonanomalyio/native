@@ -1,10 +1,11 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { Code, Command, Contents } from "@/components/Guide";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Customizing",
-  description: "Every way to change native in your own app, from one token to opting an element out.",
+  description: "Change native in your own app: a theme, a token, one area, your own rules, or opting an element out.",
   path: "/customizing/",
 });
 
@@ -100,71 +101,61 @@ const script = `<!-- A script adds behavior by setting the same attributes nativ
 button.setAttribute("aria-expanded", "true");
 panel.hidden = false;`;
 
-const tokenGroups: [string, string[], string][] = [
-  ["Color", ["--bg", "--fg", "--surface", "--muted", "--border", "--border-strong", "--link", "--accent", "--accent-fg", "--success", "--warning", "--danger", "--info"], "Use light-dark() to give each scheme its own value."],
-  ["Type", ["--font", "--mono", "--small"], "Body text follows the reader's font size; --small is for labels, controls and captions."],
-  ["Space", ["--space-2xs", "--space-xs", "--space-sm", "--space-md", "--space-lg", "--space-xl", "--space-2xl", "--space-3xl", "--space"], "A 2px-based scale in rem. --space (8px) is the default gap."],
-  ["Size and shape", ["--control", "--radius", "--measure"], "Control height, corner radius (cards and dialogs scale from it) and line length."],
-  ["Motion", ["--duration"], "Every transition uses it; 0ms under reduced motion."],
-];
-
-function Code({ children }: { children: string }) {
-  return (
-    <pre tabIndex={0}>
-      <code>{children}</code>
-    </pre>
-  );
-}
-
 export default function Customizing() {
   return (
     <Shell current="/customizing/">
-      <h1>Customizing</h1>
+      <hgroup>
+        <h1>Customizing</h1>
+        <p>It&apos;s one stylesheet, so customizing it is just CSS. Start at the top: most apps never need more than the first two.</p>
+      </hgroup>
+      <Contents
+        items={[
+          ["theme", "Theme"],
+          ["tokens", "Tokens"],
+          ["scoped", "One area"],
+          ["fonts", "Fonts"],
+          ["scheme", "Light and dark"],
+          ["selectors", "Your own rules"],
+          ["layers", "Layers"],
+          ["behavior", "Behavior"],
+          ["preferences", "Reader preferences"],
+          ["parts", "Only some parts"],
+          ["opt-out", "Opting out"],
+        ]}
+      />
+
+      <h2 id="theme">Start with a theme</h2>
       <p>
-        native is one stylesheet, so customizing it is just CSS. These are all the ways to change it
-        in your app, from the lightest touch to opting out. None of them needs a class.
+        Pick your brand color, corners, density and font in the <a href="/themes/">theme builder</a>.
+        It gives you a short code, and one command turns that into a stylesheet:
+      </p>
+      <Command label="theme">npx @neonanomaly/native init 7373732563eb2di</Command>
+      <p>
+        That writes <code>native-theme.css</code>. Load it right after <code>native.css</code>.
       </p>
 
-      <nav aria-label="On this page">
-        <ul>
-          <li><a href="#tokens">Tokens</a></li>
-          <li><a href="#scoped">One area</a></li>
-          <li><a href="#scheme">Color scheme</a></li>
-          <li><a href="#fonts">Fonts</a></li>
-          <li><a href="#selectors">Your own rules</a></li>
-          <li><a href="#layers">Layers</a></li>
-          <li><a href="#layouts">Layouts</a></li>
-          <li><a href="#opt-out">Opting out</a></li>
-          <li><a href="#parts">Only some parts</a></li>
-          <li><a href="#preferences">Preferences</a></li>
-          <li><a href="#behavior">Adding behavior</a></li>
-        </ul>
-      </nav>
-
-      <h2 id="tokens">1. Tokens</h2>
+      <h2 id="tokens">Set tokens</h2>
       <p>
-        Every value is a custom property on <code>:root</code>. Set any of them in your own CSS and
-        every pattern follows. See <a href="/tokens/">Tokens</a> for the current values.
+        Every value is a custom property on <code>:root</code>. Change one in your own CSS and
+        everything that uses it follows. <a href="/tokens/">Tokens</a> lists them all.
       </p>
       <Code>{tokens}</Code>
-      <dl>
-        {tokenGroups.flatMap(([group, names, note]) => [
-          <dt key={`${group}-t`}>{group}</dt>,
-          <dd key={`${group}-d`}>
-            <p>{names.map((n, i) => <span key={n}>{i > 0 && " "}<code>{n}</code></span>)}</p>
-            <p>{note}</p>
-          </dd>,
-        ])}
-      </dl>
 
-      <h2 id="scoped">2. One area of the page</h2>
+      <h2 id="scoped">Change one area</h2>
       <p>
         Custom properties inherit, so setting a token on any element changes it for everything
         inside. Pick the element by what it is, not by a class.
       </p>
       <Code>{scoped}</Code>
 
-      <h2 id="scheme">3. Color scheme</h2>
+      <h2 id="fonts">Use your fonts</h2>
+      <p>
+        native names Inter first and falls back to the operating system&apos;s font. It ships no font
+        files: load the fonts you want and point <code>--font</code> and <code>--mono</code> at them.
+      </p>
+      <Code>{font}</Code>
+
+      <h2 id="scheme">Choose light or dark</h2>
       <p>
         native follows the operating system&apos;s light or dark setting by default. To choose one,
         use a meta tag, offer a switch, or set <code>color-scheme</code> in CSS. The tokens flip
@@ -178,21 +169,14 @@ export default function Customizing() {
         page paints.
       </p>
 
-      <h2 id="fonts">4. Fonts</h2>
-      <p>
-        native names Inter first and falls back to the operating system&apos;s font. It ships no font
-        files: load the fonts you want and point <code>--font</code> and <code>--mono</code> at them.
-      </p>
-      <Code>{font}</Code>
-
-      <h2 id="selectors">5. Your own rules, without classes</h2>
+      <h2 id="selectors">Write your own rules</h2>
       <p>
         Write normal CSS against elements, attributes and ARIA states, the same hooks native uses.
         If the markup is accessible, there is always something meaningful to select.
       </p>
       <Code>{selectors}</Code>
 
-      <h2 id="layers">6. Cascade layers</h2>
+      <h2 id="layers">Work with layers</h2>
       <p>
         Every native rule lives in a <code>native.*</code> layer. Unlayered CSS always beats layered
         CSS, so your styles win without fighting specificity. If you use layers yourself, declare
@@ -200,22 +184,24 @@ export default function Customizing() {
       </p>
       <Code>{layers}</Code>
 
-      <h2 id="layouts">7. Layouts</h2>
+      <h2 id="behavior">Add behavior</h2>
       <p>
-        Layouts come from structure: a form stacks, a row of buttons wraps, an aside beside content
-        is a sidebar. When the structure doesn&apos;t imply the layout you want, opt in with{" "}
-        <code>data-layout=&quot;stack | cluster | spread | sidebar | grid&quot;</code>, and change
-        gaps or column widths with your own CSS. See the Layout patterns.
+        native has no JavaScript. When a component needs script (a filtering combobox, a tree
+        view), the script sets the same attributes native already styles, such as{" "}
+        <code>aria-expanded</code>, <code>aria-selected</code>, <code>aria-current</code> and{" "}
+        <code>hidden</code>. The look comes for free, and the page still works before the script
+        loads.
       </p>
+      <Code>{script}</Code>
 
-      <h2 id="opt-out">8. Opting out</h2>
+      <h2 id="preferences">Respect reader preferences</h2>
       <p>
-        To hand an element back to the browser&apos;s defaults, for example a third-party widget,
-        use <code>all: revert</code>. To undo one property, set it again in your CSS.
+        native already responds to reduced motion, higher contrast and forced colors (Windows High
+        Contrast). You can tune what happens in each, but keep the response.
       </p>
-      <Code>{optOut}</Code>
+      <Code>{prefs}</Code>
 
-      <h2 id="parts">9. Only some parts</h2>
+      <h2 id="parts">Load only some parts</h2>
       <p>
         If you only want some areas, import the source files you need instead of the whole
         stylesheet.
@@ -240,6 +226,7 @@ export default function Customizing() {
             ["07-details.css", "Accordion and no-script tabs"],
             ["08-select.css", "Customizable select"],
             ["09-text.css", "Quotes, changes, steps, toolbar, ARIA tabs and other text patterns"],
+            ["10-print.css", "How pages print"],
           ].map(([file, covers]) => (
             <tr key={file}>
               <th scope="row"><code>{file}</code></th>
@@ -249,22 +236,12 @@ export default function Customizing() {
         </tbody>
       </table>
 
-      <h2 id="preferences">10. Reader preferences</h2>
+      <h2 id="opt-out">Opt out</h2>
       <p>
-        native already responds to reduced motion, higher contrast and forced colors (Windows High
-        Contrast). You can tune what happens in each, but keep the response.
+        To hand an element back to the browser&apos;s defaults, for example a third-party widget,
+        use <code>all: revert</code>. To undo one property, set it again in your CSS.
       </p>
-      <Code>{prefs}</Code>
-
-      <h2 id="behavior">11. Adding behavior</h2>
-      <p>
-        native has no JavaScript. When a component needs script (a filtering combobox, a tree
-        view), the script sets the same attributes native already styles, such as{" "}
-        <code>aria-expanded</code>, <code>aria-selected</code>, <code>aria-current</code> and{" "}
-        <code>hidden</code>. The look comes for free, and the page still works before the script
-        loads.
-      </p>
-      <Code>{script}</Code>
+      <Code>{optOut}</Code>
     </Shell>
   );
 }

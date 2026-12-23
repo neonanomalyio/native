@@ -1,26 +1,27 @@
 import { Mark } from "@/components/Mark";
-import { formatStars, getStars } from "@/lib/github";
 import { site } from "@/lib/site";
 import { version } from "../../../packages/native/package.json";
 
 const links = [
-  { href: "/", label: "Home", section: "home" },
-  { href: "/getting-started/", label: "Docs", section: "start" },
+  { href: "/getting-started/", label: "Docs", section: "docs" },
   { href: "/components/", label: "Components", section: "components" },
+  { href: "/examples/react/", label: "Examples", section: "examples" },
   { href: "/themes/", label: "Themes", section: "themes" },
 ] as const;
 
-export type Section = (typeof links)[number]["section"] | "compare";
+export type Section = (typeof links)[number]["section"];
 
 /**
- * The site header. Each page renders it with its section, so the current link is
- * marked on the server: aria-current="page" on the page itself, "true" inside its section.
+ * The site header, the same on every page. The current link is marked on the server:
+ * aria-current="page" on the page itself, "true" anywhere inside its section.
+ *
+ * The home page has the x-ray switch where other pages have the color scheme. The switch
+ * ships hidden and /xray.js shows it, so it never appears without its script.
  */
-export async function SiteHeader({ section, current }: { section: Section; current: string }) {
-  const stars = await getStars();
+export function SiteHeader({ section, current, xray = false }: { section?: Section; current?: string; xray?: boolean }) {
   return (
     <header>
-      <a href="/">
+      <a href="/" aria-current={current === "/" ? "page" : undefined}>
         <Mark />
         native
       </a>
@@ -33,56 +34,20 @@ export async function SiteHeader({ section, current }: { section: Section; curre
               </a>
             </li>
           ))}
-          <li>
-            <a href={site.github} aria-label={stars === null ? "GitHub" : `GitHub, ${stars} stars`}>
-              <svg aria-hidden="true">
-                <use href="/icons.svg#github-logo" />
-              </svg>
-              {stars !== null && <span aria-hidden="true">{formatStars(stars)}</span>}
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <select name="color-scheme" aria-label="Color scheme" defaultValue="system" suppressHydrationWarning>
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </header>
-  );
-}
-
-const homeLinks = [
-  { href: "/getting-started/", label: "Docs" },
-  { href: "/components/", label: "Components" },
-  { href: "/examples/react/", label: "Examples" },
-  { href: "/themes/", label: "Themes" },
-];
-
-/**
- * The home page's header: quieter than the docs' one, with the switch for the x-ray.
- * The switch ships hidden and /xray.js shows it, so it never appears without its script.
- */
-export function HomeHeader() {
-  return (
-    <header>
-      <a href="/" aria-current="page">
-        <Mark />
-        native
-      </a>
-      <nav aria-label="Site">
-        <ul>
-          {homeLinks.map((l) => (
-            <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))}
         </ul>
       </nav>
       <div>
-        <label hidden>
-          <input id="xray" type="checkbox" role="switch" defaultChecked /> X-ray
-        </label>
+        {xray ? (
+          <label hidden>
+            <input id="xray" type="checkbox" role="switch" defaultChecked /> X-ray
+          </label>
+        ) : (
+          <select name="color-scheme" aria-label="Color scheme" defaultValue="system" suppressHydrationWarning>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        )}
         <a href={site.github}>
           <svg aria-hidden="true">
             <use href="/icons.svg#github-logo" />

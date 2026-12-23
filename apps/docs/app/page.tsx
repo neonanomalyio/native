@@ -1,4 +1,4 @@
-import { HomeHeader, SiteFooter } from "@/components/SiteHeader";
+import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { patterns } from "@/content/patterns";
 
 const library = `import { Dialog, DialogTrigger, DialogContent,
@@ -71,7 +71,7 @@ const close = { commandfor: "delete-project", command: "close" };
 export default function Home() {
   return (
     <>
-      <HomeHeader />
+      <SiteHeader current="/" xray />
       <main id="content" tabIndex={-1}>
         <section aria-labelledby="hero">
           <div>
