@@ -246,7 +246,7 @@
     color: var(--fg);
     cursor: pointer;
   }
-  [aria-roledescription~="carousel"]::scroll-button(*):disabled { opacity: 0.4; cursor: default; }
+  [aria-roledescription~="carousel"]::scroll-button(*):disabled { opacity: var(--disabled-opacity); cursor: default; }
   [aria-roledescription~="carousel"]::scroll-button(inline-start) {
     content: "\2190" / "Previous";
     position-area: center inline-start;
