@@ -23,7 +23,8 @@ export default function Design() {
       </p>
       <p>
         It follows <a href="https://github.com/google-labs-code/design.md">Google’s DESIGN.md format</a>,
-        which is still in alpha. The colors, type and spacing at the top come from the stylesheet.
+        which is still in alpha. The colors, type and spacing are left out to keep it short, with
+        a link to the <a href="/tokens/">tokens</a> for an agent that needs them.
       </p>
 
       <h2 id="add">Add it to your project</h2>
@@ -34,10 +35,6 @@ export default function Design() {
         <code>CLAUDE.md</code>:
       </p>
       <Code>Read DESIGN.md before you write any HTML.</Code>
-      <p>
-        If you use a <a href="/themes/">theme</a>, change the colors at the top of your copy to match.
-        The agent needs them only to match other tools. Your pages get theirs from the CSS.
-      </p>
 
       <h2 id="file">The file</h2>
       <p>

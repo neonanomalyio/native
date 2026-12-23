@@ -1,6 +1,5 @@
-// Concatenate src/*.css (in filename order) into dist/native.css, and write its tokens into DESIGN.md.
+// Concatenate src/*.css (in filename order) into dist/native.css.
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
-import { designMd } from "./design.mjs";
 
 const src = new URL("./src/", import.meta.url);
 const dist = new URL("./dist/", import.meta.url);
@@ -13,5 +12,4 @@ await writeFile(
   new URL("native.css", dist),
   `/*! @neonanomaly/native v${version} | MIT | https://github.com/neonanomalyio/native */\n` + parts.join("\n"),
 );
-await writeFile(new URL("./DESIGN.md", import.meta.url), designMd());
 console.log(`dist/native.css <- ${files.join(", ")}`);

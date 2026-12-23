@@ -2,71 +2,6 @@
 version: alpha
 name: native
 description: Semantic HTML, styled by one stylesheet. No classes, no components, no JavaScript.
-colors:
-  light:
-    primary: "oklch(0.205 0 0)"
-    on-primary: "oklch(0.985 0 0)"
-    background: "oklch(1 0 0)"
-    on-background: "oklch(0.145 0 0)"
-    surface: "oklch(0.97 0 0)"
-    muted: "oklch(0.53 0 0)"
-    border: "oklch(0.922 0 0)"
-    border-strong: "oklch(0.66 0 0)"
-    danger: "oklch(0.577 0.245 27.325)"
-    warning: "#88703e"
-    success: "#15803d"
-  dark:
-    primary: "oklch(0.922 0 0)"
-    on-primary: "oklch(0.205 0 0)"
-    background: "oklch(0.145 0 0)"
-    on-background: "oklch(0.985 0 0)"
-    surface: "oklch(0.269 0 0)"
-    muted: "oklch(0.708 0 0)"
-    border: "oklch(1 0 0 / 10%)"
-    border-strong: "oklch(0.5 0 0)"
-    danger: "oklch(0.704 0.191 22.216)"
-    warning: "#ffc857"
-    success: "#4ade80"
-typography:
-  h1:
-    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
-    fontSize: 2.25rem
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: -0.02em
-  h2:
-    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
-    fontSize: 1.6rem
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: -0.02em
-  body:
-    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
-    fontSize: 1rem
-    fontWeight: 400
-    lineHeight: 1.6
-  small:
-    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
-    fontSize: 0.875rem
-    fontWeight: 400
-    lineHeight: 1.6
-spacing:
-  2xs: 0.125rem
-  xs: 0.25rem
-  sm: 0.375rem
-  md: 0.5rem
-  lg: 0.75rem
-  xl: 1rem
-  2xl: 1.5rem
-  3xl: 2rem
-  control: 2rem
-rounded:
-  md: 0.375rem
-motion:
-  state-change:
-    duration: 160ms
-    delay: 0ms
-    timingFunction: ease-out
 ---
 
 # native
@@ -79,11 +14,9 @@ So don't recreate a look. Choose the element that says what a thing is, and the 
 
 Setup: load `native.css` once, then `native-theme.css` if the project has one, then the project's own CSS.
 
-## Colors
+## Tokens
 
-The values above come from the stylesheet. In your own CSS, use the custom properties, which switch between light and dark by themselves. `primary` is `--accent`, `on-primary` is `--accent-fg`, `background` is `--bg` and `on-background` is `--fg`. The rest keep their names, like `--muted` and `--border`.
-
-Corners use `--radius`, gaps use `--space-xs` to `--space-3xl`, and motion uses `--duration`, which is 0 when someone prefers reduced motion. To rebrand, set these on `:root`. Never put a color in the HTML.
+Colors, type, spacing, corners and motion are CSS custom properties, and the stylesheet already applies them. You need them only when you write your own CSS. See https://native.neonanomaly.io/tokens/ or `node_modules/@neonanomaly/native/src/01-tokens.css`, then `native-theme.css` if the project has one. Never put a color or a size in the HTML.
 
 ## Typography
 

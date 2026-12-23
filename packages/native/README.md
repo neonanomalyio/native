@@ -51,7 +51,7 @@ Load `native-theme.css` after `native.css`. The CLI runs in Node only and adds n
 
 ## For coding agents
 
-`DESIGN.md` in this package tells a coding agent what HTML to write: which element to use for what, how to lay out a page, three example pages and a checklist. Copy it to the root of your project, with your theme's colors filled in:
+`DESIGN.md` in this package tells a coding agent what HTML to write: which element to use for what, how to lay out a page, three example pages and a checklist. Copy it to the root of your project:
 
 ```sh
 npx @neonanomaly/native init <hash> --design

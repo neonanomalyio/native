@@ -79,6 +79,7 @@ export function llmsFull() {
       "",
     ]),
   ]);
-  return [`# ${site.name}: full reference`, "", `> ${site.tagline} ${site.description}`, "", install, "", // Without its token block, and one level down, so the headings nest under this file's own.
-    designMd().replace(/^---\n[\s\S]*?\n---\n+/, "").replace(/^# .*$/m, "# DESIGN.md"), "# Components", "", ...sections].join("\n");
+  // Without its front matter, and titled by its file name.
+  const design = designMd().replace(/^---\n[\s\S]*?\n---\n+/, "").replace(/^# .*$/m, "# DESIGN.md");
+  return [`# ${site.name}: full reference`, "", `> ${site.tagline} ${site.description}`, "", install, "", design, "# Components", "", ...sections].join("\n");
 }

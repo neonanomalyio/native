@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 // native's CLI: writes a theme from a hash made at https://native.neonanomaly.io/themes/.
 // Dev tooling only. Nothing here ships to the browser.
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
-import { designMd } from "../design.mjs";
 import { themeEngine } from "../theme.mjs";
 
-const URL = "https://native.neonanomaly.io/themes/";
+const THEMES = "https://native.neonanomaly.io/themes/";
 const E = themeEngine();
 
 const help = `native: HTML, finished.
@@ -26,7 +25,7 @@ A hash is 15 characters, in this order:
   density  ${list(E.densities)}
   font     ${list(E.fonts)}
 
-The default is ${E.encode(E.fallback)}. Build one by eye at ${URL}
+The default is ${E.encode(E.fallback)}. Build one by eye at ${THEMES}
 `;
 
 function list(choices) {
@@ -63,10 +62,11 @@ async function wantsDesign() {
   return !/^n/i.test(answer.trim());
 }
 
-async function writeDesign(theme) {
+async function writeDesign() {
+  const design = await readFile(new URL("../DESIGN.md", import.meta.url));
   try {
     // wx fails if the file exists, so a DESIGN.md someone wrote is never replaced.
-    await writeFile(resolve("DESIGN.md"), designMd(E.tokens(theme)), { flag: "wx" });
+    await writeFile(resolve("DESIGN.md"), design, { flag: "wx" });
     process.stdout.write("\nWrote DESIGN.md. Tell your agent to read it before it writes HTML.\n");
   } catch (error) {
     if (error.code !== "EEXIST") throw error;
@@ -95,7 +95,7 @@ if (!command || ["help", "--help", "-h"].includes(command)) {
       `  <link rel="stylesheet" href="native.css">\n` +
       `  <link rel="stylesheet" href="${out}">\n`,
   );
-  if (await wantsDesign()) await writeDesign(theme);
+  if (await wantsDesign()) await writeDesign();
 } else {
   fail(`unknown command "${command}". Run "native help".`);
 }

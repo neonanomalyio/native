@@ -5,7 +5,7 @@ stylesheet, with no classes and no components. If the markup is right, the page
 looks right.
 
 Before you write any HTML, read `DESIGN.md`. Use the one in the project's root
-if there is one, because it has the project's own theme. Otherwise use the one
+if there is one, because the project may have changed it. Otherwise use the one
 beside this file. It says which element to use for what, how pages are put
 together, and what to check before you finish.
 
