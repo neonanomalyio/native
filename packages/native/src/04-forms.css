@@ -137,9 +137,11 @@
 
   :disabled,
   [aria-disabled="true"] {
-    opacity: 0.55;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
+  /* A disabled fieldset already fades what's inside it, so its fields don't fade twice. */
+  :disabled :is(:disabled, [aria-disabled="true"]) { opacity: 1; }
 
   fieldset {
     border: 1px solid var(--border);
@@ -249,8 +251,8 @@
       scale: 0.97;
     }
   }
-  button:hover:not(:disabled),
-  input:is([type="submit"], [type="reset"], [type="button"]):hover:not(:disabled) {
+  button:hover:not(:disabled, [aria-disabled="true"]),
+  input:is([type="submit"], [type="reset"], [type="button"]):hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--surface);
   }
 
@@ -273,13 +275,13 @@
     border-color: var(--danger);
     color: light-dark(oklch(1 0 0), oklch(0.145 0 0)); /* --danger is a light red in dark mode */
   }
-  [role~="alertdialog"] :is(button, input[type="submit"]):default:hover:not(:disabled) {
+  [role~="alertdialog"] :is(button, input[type="submit"]):default:hover:not(:disabled, [aria-disabled="true"]) {
     background: color-mix(in oklch, var(--danger) 85%, black);
   }
 
   /* Toggle buttons: aria-pressed shows the pressed state as a muted fill. */
   button[aria-pressed="true"],
-  button[aria-pressed="true"]:hover:not(:disabled) {
+  button[aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--surface);
     border-color: var(--border-strong);
   }
@@ -293,7 +295,7 @@
     border-color: transparent;
     color: var(--fg);
   }
-  button[aria-label]:has(> [aria-hidden="true"]:only-child):hover:not(:disabled) {
+  button[aria-label]:has(> [aria-hidden="true"]:only-child):hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--surface);
   }
 }
@@ -412,7 +414,7 @@
   /* Right to left: the knob starts at the right and slides left. */
   input[type="checkbox"][role~="switch"]:dir(rtl) { background-position: right center, 0 0; }
   input[type="checkbox"][role~="switch"]:dir(rtl):checked { background-position: left center, 0 0; }
-  input[type="checkbox"][role~="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
+  input[type="checkbox"][role~="switch"]:disabled { cursor: not-allowed; }
   @media (forced-colors: active) {
     input[type="checkbox"][role~="switch"] { appearance: auto; }
   }

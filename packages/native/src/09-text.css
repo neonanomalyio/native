@@ -199,7 +199,7 @@
   }
   /* The tabs sit on a line; the selected one is underlined in the text color. */
   button[role~="tab"],
-  button[role~="tab"]:hover:not(:disabled) {
+  button[role~="tab"]:hover:not(:disabled, [aria-disabled="true"]) {
     background: transparent;
     border: 0;
     border-block-end: 2px solid transparent;
@@ -210,7 +210,9 @@
     color: var(--muted);
     box-shadow: none;
   }
-  button[role~="tab"]:hover:not(:disabled) { color: var(--fg); }
+  button[role~="tab"]:hover:not(:disabled, [aria-disabled="true"]) { color: var(--fg); }
+  /* The row scrolls, so it would cut off a ring drawn outside the tab. */
+  button[role~="tab"]:focus-visible { outline-offset: -2px; }
   button[role~="tab"][aria-selected="true"] {
     color: var(--fg);
     border-block-end-color: var(--fg);
@@ -238,7 +240,7 @@
      * where every border turns CanvasText. Redraw it with system colors.
      */
     button[aria-pressed="true"],
-    button[aria-pressed="true"]:hover:not(:disabled) {
+    button[aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"]) {
       forced-color-adjust: none;
       background: SelectedItem;
       color: SelectedItemText;

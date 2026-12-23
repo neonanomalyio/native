@@ -31,6 +31,7 @@ const groups: { id: string; title: string; intro: string; rows: [name: string, u
     rows: [
       ["--control", "Height of buttons, inputs and selects"],
       ["--radius", "Corners. Cards and dialogs scale up from it"],
+      ["--disabled-opacity", "Disabled controls"],
       ["--measure", "Longest line of running text"],
     ],
   },

@@ -48,6 +48,7 @@
 
     /* Shape */
     --radius: 0.375rem;
+    --disabled-opacity: 0.55;
     --measure: 70ch;
 
     /* Motion: larger surfaces take a multiple of --duration, so 0ms turns everything off. */
