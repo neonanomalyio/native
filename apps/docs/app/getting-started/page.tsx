@@ -26,11 +26,11 @@ const page = `<!doctype html>
 </html>`;
 
 const form = `<form action="#write-html">
-  <p>
+  <div>
     <label for="email">Email</label>
     <input id="email" name="email" type="email" required aria-describedby="email-hint">
     <small id="email-hint">We only use it to reply.</small>
-  </p>
+  </div>
   <label><input type="checkbox" role="switch" name="updates"> Product updates</label>
   <footer>
     <button type="button">Cancel</button>

@@ -188,10 +188,10 @@ export const morePatterns: Pattern[] = [
     summary: "A search form wrapped in the search landmark.",
     html: `<search>
   <form action="#search">
-    <p>
+    <div>
       <label for="site-q">Search the docs</label>
       <input id="site-q" name="q" type="search" enterkeyhint="search">
-    </p>
+    </div>
     <button type="submit">Search</button>
   </form>
 </search>`,
