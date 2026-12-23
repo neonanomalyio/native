@@ -186,7 +186,7 @@
     gap: var(--space);
     align-items: flex-end;
   }
-  search > form > :is(input, p, label + input) { flex: 1 1 12rem; margin: 0; }
+  search > form > :is(input, p, div, label + input) { flex: 1 1 12rem; margin: 0; }
   search > form > :is(button, input) { align-self: auto; }
 
   /* Articles in a grid become cards. */
