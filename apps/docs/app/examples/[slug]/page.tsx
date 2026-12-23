@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { examples, getExample } from "@/content/examples";
+import { exampleSeo } from "@/content/seo";
 import { pageMeta, site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -14,13 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const example = getExample(slug);
-  if (!example) return {};
-  return pageMeta({
-    title: `${example.title} example`,
-    description: example.summary,
-    path: `/examples/${slug}/`,
-  });
+  return pageMeta(`/examples/${slug}/`, exampleSeo[slug]);
 }
 
 /** The examples live at the repo root; the docs build runs from apps/docs. */

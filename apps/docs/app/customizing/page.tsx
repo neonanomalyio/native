@@ -1,13 +1,10 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
 import { Code, Command, Contents } from "@/components/Guide";
+import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({
-  title: "Customizing",
-  description: "Change native in your own app: a theme, a token, one area, your own rules, or opting an element out.",
-  path: "/customizing/",
-});
+export const metadata: Metadata = pageMeta("/customizing/", pageSeo.customizing);
 
 const tokens = `/* Your CSS is unlayered, so it beats every native layer. */
 :root {

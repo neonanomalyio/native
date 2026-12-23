@@ -5,12 +5,12 @@ import { highlightScript } from "@/lib/highlight-script";
 import { telemetryEnabled, telemetryScript } from "@/lib/telemetry-script";
 import { SearchDialog } from "@/components/SearchDialog";
 import type { Metadata, Viewport } from "next";
-import { pageMeta, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  ...pageMeta({ path: "/" }),
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: ${site.tagline}`, template: `%s · ${site.name}` },
+  // Only for pages with no metadata of their own (the 404 page). The rest use pageMeta().
+  title: { default: site.name, template: `%s / ${site.name}` },
   applicationName: site.name,
   keywords: [
     "design system", "HTML", "CSS", "semantic HTML", "accessibility", "a11y",

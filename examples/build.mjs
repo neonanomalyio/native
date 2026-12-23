@@ -43,7 +43,10 @@ ${themeScript}
 function write(slug, html, assets = []) {
   const dir = join(out, slug);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), html);
+  // The docs show each demo in a frame. Search engines should list the docs page, not the frame.
+  const head = html.indexOf("</head>");
+  if (head < 0) throw new Error(`examples: ${slug} has no </head>`);
+  writeFileSync(join(dir, "index.html"), `${html.slice(0, head)}<meta name="robots" content="noindex">\n${html.slice(head)}`);
   for (const asset of assets) copyFileSync(join(here, slug, asset), join(dir, asset));
 }
 

@@ -1,6 +1,10 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { componentSeo } from "@/content/seo";
+import { comparisons } from "@/content/compare";
+import { examples } from "@/content/examples";
 import { pageMeta } from "@/lib/site";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { Example } from "@/components/Example";
 import { getPattern, patterns } from "@/content/patterns";
@@ -14,9 +18,29 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const pattern = getPattern((await params).slug);
-  const slug = (await params).slug;
-  return pageMeta({ title: pattern?.title, description: pattern?.summary, path: `/components/${slug}/` });
+  const { slug } = await params;
+  return pageMeta(`/components/${slug}/`, componentSeo[slug]);
+}
+
+/** Where else on the site to see this component: the examples that use it, and the comparisons' dialog. */
+function Related({ slug }: { slug: string }) {
+  const used = examples.filter((e) => e.uses.includes(slug));
+  const links = [
+    used.length > 0 && { lead: "See it in a real page:", items: used.map((e) => [`/examples/${e.slug}/`, e.title]) },
+    slug === "dialog" && { lead: "The same dialog in", items: comparisons.map((c) => [`/compare/${c.slug}/`, c.name]) },
+  ].filter((l) => l !== false);
+  return links.map(({ lead, items }) => (
+    <p key={lead}>
+      {lead}{" "}
+      {items.map(([href, label], i) => (
+        <Fragment key={href}>
+          {i > 0 && (i === items.length - 1 ? " and " : ", ")}
+          <a href={href}>{label}</a>
+        </Fragment>
+      ))}
+      .
+    </p>
+  ));
 }
 
 export default async function PatternPage({ params }: Props) {
@@ -59,6 +83,8 @@ export default async function PatternPage({ params }: Props) {
           <Example html={pattern.html ?? ""} label={pattern.title} live={pattern.live} />
         </>
       )}
+
+      <Related slug={pattern.slug} />
 
       <div>
         <section aria-labelledby="browser-gives">

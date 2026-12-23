@@ -6,7 +6,7 @@
     "dev": "next dev",
     "prebuild": "pnpm --filter @neonanomaly/native build && pnpm --filter examples build && node -e \"const fs=require('fs');fs.copyFileSync('node_modules/@neonanomaly/native/dist/native.css','public/native.css');fs.mkdirSync('public/fonts',{recursive:true});fs.copyFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','public/fonts/inter-latin-wght-normal.woff2');fs.cpSync('node_modules/@neonanomaly/native-elements/src','public/elements',{recursive:true})\"",
     "build": "next build",
-    "postbuild": "pagefind --site out --glob \"*/**/*.html\" --root-selector \"#content\" --exclude-selectors \"nav, figure > div, details, [aria-labelledby='not-found']\"",
+    "postbuild": "node scripts/strip-runtime.mjs && pagefind --site out --glob \"*/**/*.html\" --root-selector \"#content\" --exclude-selectors \"nav, figure > div, details, [aria-labelledby='not-found']\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

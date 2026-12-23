@@ -1,13 +1,10 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 import { patternsByGroup, patterns } from "@/content/patterns";
 
-export const metadata: Metadata = pageMeta({
-  title: "Components",
-  description: `${patterns.length} components built from plain HTML elements: forms, dialogs, menus, tables, layout and more. No classes, no JavaScript.`,
-  path: "/components/",
-});
+export const metadata: Metadata = pageMeta("/components/", pageSeo.components);
 
 export default function Components() {
   return (

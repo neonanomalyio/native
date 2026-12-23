@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
+
+/* Next.js adds noindex itself. */
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "That page doesn't exist.",
+};
 
 export default function NotFound() {
   return (
