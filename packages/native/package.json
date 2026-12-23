@@ -28,7 +28,6 @@
     "bin",
     "theme.mjs",
     "theme.d.ts",
-    "design.mjs",
     "AGENTS.md",
     "DESIGN.md"
   ],
