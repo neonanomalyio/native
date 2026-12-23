@@ -27,10 +27,12 @@ const groups: { id: string; title: string; intro: string; rows: [name: string, u
   {
     id: "size",
     title: "Size and shape",
-    intro: "Two numbers change the feel of a whole app: how tall controls are and how round corners are.",
+    intro: "Two numbers change the feel of a whole app: how tall controls are and how round corners are. The two icons native draws in more than one place are tokens too: --icon-caret and --icon-check.",
     rows: [
       ["--control", "Height of buttons, inputs and selects"],
       ["--radius", "Corners. Cards and dialogs scale up from it"],
+      ["--shadow-popup", "Menus, tooltips and the select picker"],
+      ["--shadow-dialog", "Dialogs and toasts"],
       ["--disabled-opacity", "Disabled controls"],
       ["--measure", "Longest line of running text"],
     ],
@@ -38,7 +40,7 @@ const groups: { id: string; title: string; intro: string; rows: [name: string, u
   {
     id: "type",
     title: "Type",
-    intro: "Body text follows the reader's own font size, so there is no token for it.",
+    intro: "Body text follows the reader's own font size, so there is no token for it. On touch screens, --field-text keeps the text in fields at 16px or more, because iOS zooms in on anything smaller.",
     rows: [
       ["--font", "Everything but code. The OS font steps in when Inter isn't loaded"],
       ["--mono", "Code, keys and output"],
@@ -71,6 +73,8 @@ const groups: { id: string; title: string; intro: string; rows: [name: string, u
       ["--accent", "Primary buttons"],
       ["--accent-fg", "Text on the accent"],
       ["--accent-hover", "What a primary button mixes toward on hover"],
+      ["--control-bg", "Fields and buttons in dark mode"],
+      ["--danger-fg", "Text on the danger color"],
       ["--danger", "Errors and destructive buttons"],
       ["--warning", "Meters past their limit"],
       ["--success", "Meters in their good range"],

@@ -27,19 +27,21 @@
       block-size: 1rem;
       flex: none;
       background: var(--muted);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: var(--icon-caret) center / contain no-repeat;
       transition: rotate var(--duration) var(--ease-out);
     }
     select:open::picker-icon { rotate: 180deg; }
 
+    /* The picker looks like any other popup (see 06-popover.css). */
     ::picker(select) {
       color: var(--fg);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--bg) 85%, transparent);
+      backdrop-filter: blur(16px) saturate(1.5);
+      border: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
+      border-radius: calc(var(--radius) * 1.25);
       padding: var(--space-xs);
       margin-block: var(--space-xs);
-      box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2);
+      box-shadow: var(--shadow-popup);
 
       opacity: 0;
       scale: 0.97;
@@ -60,7 +62,7 @@
       align-items: center;
       gap: var(--space);
       padding: var(--space-xs) var(--space);
-      border-radius: var(--radius);
+      border-radius: calc(var(--radius) * 0.75);
     }
     option:is(:hover, :focus-visible) {
       background: var(--surface);
@@ -73,7 +75,7 @@
       inline-size: 1rem;
       block-size: 1rem;
       background: var(--accent);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: var(--icon-check) center / contain no-repeat;
     }
   }
 }
@@ -86,7 +88,7 @@
   }
   select:is([multiple], [size]) option {
     padding: var(--space-xs) var(--space);
-    border-radius: var(--radius);
+    border-radius: calc(var(--radius) * 0.75);
   }
   optgroup {
     font-weight: 600;

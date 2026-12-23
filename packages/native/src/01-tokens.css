@@ -20,10 +20,13 @@
     --accent-fg: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
     /* What a primary button mixes toward on hover. It should move away from --accent-fg. */
     --accent-hover: var(--bg);
+    /* The faint fill of fields and buttons in dark mode. */
+    --control-bg: light-dark(transparent, oklch(1 0 0 / 4.5%));
 
     /* Status colors, adjusted per scheme to keep 4.5:1. */
     --warning: light-dark(#88703e, #ffc857);
     --danger: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
+    --danger-fg: light-dark(oklch(1 0 0), oklch(0.145 0 0)); /* --danger is a light red in dark mode */
     --info: light-dark(#084c61, #759ba7);
     --success: light-dark(#15803d, #4ade80);
 
@@ -46,8 +49,13 @@
     /* Height of buttons, inputs and other controls (32px, above the 24px WCAG minimum). */
     --control: 2rem;
 
-    /* Shape */
+    /*
+     * Shape. Corners scale from --radius: 0.75 for small things inside
+     * a control, 1.25 for cards and popups, 1.75 for dialogs.
+     */
     --radius: 0.375rem;
+    --shadow-popup: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-dialog: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     --disabled-opacity: 0.55;
     --measure: 70ch;
 
@@ -69,6 +77,21 @@
       --muted: var(--fg);
       --border: var(--fg);
     }
+  }
+}
+
+/* iOS zooms into fields with text under 16px, so touch screens keep 16px. Elsewhere fields use --small. */
+@layer native.tokens {
+  @media (pointer: coarse) {
+    :root { --field-text: max(1rem, var(--small)); }
+  }
+}
+
+/* Icons drawn in more than one place, as masks: Phosphor caret-down and check. */
+@layer native.tokens {
+  :root {
+    --icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");
+    --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");
   }
 }
 
