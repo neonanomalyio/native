@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { comparisons, getComparison, nativeDialog } from "@/content/compare";
-import { icon } from "@/lib/icons";
+import { icon } from "@/lib/asset";
 
 type Props = { params: Promise<{ slug: string }> };
 

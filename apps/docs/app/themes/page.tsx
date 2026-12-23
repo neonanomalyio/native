@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { pageMeta } from "@/lib/site";
 import { themeEngine, themeScript } from "@/lib/theme";
-import { icon } from "@/lib/icons";
+import { icon } from "@/lib/asset";
 
 export const metadata: Metadata = pageMeta({
   title: "Themes",

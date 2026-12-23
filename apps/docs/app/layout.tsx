@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { tabsScript } from "@/lib/tabs-script";
 import { copyScript } from "@/lib/copy-script";
 import { highlightScript } from "@/lib/highlight-script";
@@ -59,9 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* The library, loaded as one plain stylesheet: no bundler, no transforms. */}
-        <link rel="stylesheet" href="/native.css" />
+        <link rel="stylesheet" href={asset("/native.css")} />
         {/* The docs' own page shells: a scrolling marketing page, and the docs' sidebar layout. */}
-        <link rel="stylesheet" href="/docs.css" />
+        <link rel="stylesheet" href={asset("/docs.css")} />
         <script dangerouslySetInnerHTML={{ __html: restore }} />
       </head>
       <body>
@@ -74,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* The script wrappers (@neonanomaly/native-elements), for the combobox and menu demos. */}
         <script type="module" src="/elements/index.js" />
         {/* Docs only: search. The index is loaded when the dialog first opens. */}
-        <script type="module" src="/search.js" />
+        <script type="module" src={asset("/search.js")} />
         {/* Docs only: copy buttons on install snippets. */}
         <script dangerouslySetInnerHTML={{ __html: copyScript }} />
         {/* Docs only: syntax colors via the CSS Custom Highlight API (no spans added). */}

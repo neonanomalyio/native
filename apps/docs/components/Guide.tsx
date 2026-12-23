@@ -1,4 +1,4 @@
-import { icon } from "@/lib/icons";
+import { icon } from "@/lib/asset";
 
 /** The parts the guides share: a page's contents list, a code block and a command to copy. */
 

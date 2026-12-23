@@ -1,4 +1,4 @@
-import { icon } from "@/lib/icons";
+import { icon } from "@/lib/asset";
 
 /**
  * Renders a live example and its source from the same string,

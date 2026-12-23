@@ -3,7 +3,7 @@ import { comparisons } from "@/content/compare";
 import { examples } from "@/content/examples";
 import { guides } from "@/lib/guides";
 import { SiteFooter, SiteHeader, type Section } from "@/components/SiteHeader";
-import { icon } from "@/lib/icons";
+import { icon } from "@/lib/asset";
 
 
 const sectionOf = (path: string): Section =>
