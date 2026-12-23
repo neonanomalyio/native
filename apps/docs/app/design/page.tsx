@@ -29,7 +29,9 @@ export default function Design() {
       </p>
 
       <h2 id="add">Add it to your project</h2>
-      <p>Save it in the root of your project:</p>
+      <p>Run this in the root of your project. It writes a theme too, and leaves any DESIGN.md you already have alone:</p>
+      <Command label="init">npx @neonanomaly/native init --design</Command>
+      <p>Or save only the file:</p>
       <Command label="download">{`curl -o DESIGN.md ${site.url}/design.md`}</Command>
       <p>
         Then mention it in the file your agent reads first, such as <code>AGENTS.md</code> or{" "}
