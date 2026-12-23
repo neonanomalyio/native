@@ -1,6 +1,7 @@
 import { Mark } from "@/components/Mark";
 import { formatStars, getStars } from "@/lib/github";
 import { site } from "@/lib/site";
+import { version } from "../../../packages/native/package.json";
 
 const links = [
   { href: "/", label: "Home", section: "home" },
@@ -47,6 +48,49 @@ export async function SiteHeader({ section, current }: { section: Section; curre
         <option value="light">Light</option>
         <option value="dark">Dark</option>
       </select>
+    </header>
+  );
+}
+
+const homeLinks = [
+  { href: "/getting-started/", label: "Docs" },
+  { href: "/components/", label: "Components" },
+  { href: "/examples/react/", label: "Examples" },
+  { href: "/themes/", label: "Themes" },
+];
+
+/**
+ * The home page's header: quieter than the docs' one, with the switch for the x-ray.
+ * The switch ships hidden and /xray.js shows it, so it never appears without its script.
+ */
+export function HomeHeader() {
+  return (
+    <header>
+      <a href="/" aria-current="page">
+        <Mark />
+        native
+      </a>
+      <nav aria-label="Site">
+        <ul>
+          {homeLinks.map((l) => (
+            <li key={l.href}>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div>
+        <label hidden>
+          <input id="xray" type="checkbox" role="switch" defaultChecked /> X-ray
+        </label>
+        <a href={site.github}>
+          <svg aria-hidden="true">
+            <use href="/icons.svg#github-logo" />
+          </svg>
+          GitHub
+        </a>
+        <small>v{version}</small>
+      </div>
     </header>
   );
 }
