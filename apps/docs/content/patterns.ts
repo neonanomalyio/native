@@ -211,23 +211,23 @@ const basePatterns: Pattern[] = [
     summary:
       "Built-in constraint validation, styled only after someone has actually touched the field.",
     html: `<form action="#validation">
-  <p>
+  <div>
     <label for="email">Email</label>
     <input id="email" name="email" type="email" required
       autocomplete="email" aria-describedby="email-hint">
     <small id="email-hint">We only use it to reply.</small>
     <small role="alert">Enter an email address like name@example.com.</small>
-  </p>
-  <p>
+  </div>
+  <div>
     <label for="invite">Invite code</label>
     <input id="invite" name="invite" required pattern="[A-Z]{3}-[0-9]{3}"
       placeholder="ABC-123" aria-describedby="invite-hint">
     <small id="invite-hint">Three capital letters, a dash, then three digits.</small>
     <small role="alert">That code doesn't match the format.</small>
-  </p>
-  <p>
+  </div>
+  <div>
     <label><input type="checkbox" name="terms" required> I agree to the terms</label>
-  </p>
+  </div>
   <button type="submit">Request access</button>
 </form>`,
     free: [
@@ -484,38 +484,38 @@ const basePatterns: Pattern[] = [
     title: "Text fields",
     element: "<input type=\"text | email | …\">",
     summary: "Single-line inputs. The type picks the right keyboard, autofill and validation.",
-    html: `<p>
+    html: `<div>
   <label for="tf-name">Name</label>
   <input id="tf-name" name="name" autocomplete="name">
-</p>
-<p>
+</div>
+<div>
   <label for="tf-email">Email</label>
   <input id="tf-email" name="email" type="email" autocomplete="email">
-</p>
-<p>
+</div>
+<div>
   <label for="tf-password">Password</label>
   <input id="tf-password" name="password" type="password" autocomplete="current-password">
-</p>
-<p>
+</div>
+<div>
   <label for="tf-search">Search</label>
   <input id="tf-search" name="q" type="search" enterkeyhint="search">
-</p>
-<p>
+</div>
+<div>
   <label for="tf-tel">Phone</label>
   <input id="tf-tel" name="tel" type="tel" autocomplete="tel">
-</p>
-<p>
+</div>
+<div>
   <label for="tf-url">Website</label>
   <input id="tf-url" name="url" type="url" placeholder="https://">
-</p>
-<p>
+</div>
+<div>
   <label for="tf-qty">Quantity</label>
   <input id="tf-qty" name="qty" type="number" min="1" max="99" value="1">
-</p>
-<p>
+</div>
+<div>
   <label for="tf-zip">ZIP code</label>
   <input id="tf-zip" name="zip" inputmode="numeric" autocomplete="postal-code">
-</p>`,
+</div>`,
     free: [
       "type and inputmode choose the on-screen keyboard on phones.",
       "autocomplete lets the browser and password managers fill the field.",
@@ -535,18 +535,18 @@ const basePatterns: Pattern[] = [
     title: "Date and time",
     element: "<input type=\"date | time | …\">",
     summary: "Native pickers in the user's own language and date format.",
-    html: `<p>
+    html: `<div>
   <label for="dt-date">Date</label>
   <input id="dt-date" name="date" type="date" min="2026-01-01">
-</p>
-<p>
+</div>
+<div>
   <label for="dt-time">Time</label>
   <input id="dt-time" name="time" type="time" step="900">
-</p>
-<p>
+</div>
+<div>
   <label for="dt-local">Date and time</label>
   <input id="dt-local" name="when" type="datetime-local">
-</p>`,
+</div>`,
     free: [
       "A picker and a typed format that follow the user's locale.",
       "Each part (day, month, year) can be typed or changed with the arrow keys.",
@@ -602,12 +602,12 @@ const basePatterns: Pattern[] = [
     title: "Textarea",
     element: "<textarea>",
     summary: "Multi-line text that grows with its content.",
-    html: `<p>
+    html: `<div>
   <label for="ta-message">Message</label>
   <textarea id="ta-message" name="message" maxlength="500"
     aria-describedby="ta-hint"></textarea>
   <small id="ta-hint">Up to 500 characters.</small>
-</p>`,
+</div>`,
     free: [
       "Spellcheck, undo, and the OS's text editing shortcuts.",
       "maxlength stops input at the limit.",
@@ -631,7 +631,7 @@ const basePatterns: Pattern[] = [
         id: "no-script",
         title: "No script",
         intro: "<p>The browser's own combobox. Suggestions filter as you type, from the start of each word in most browsers, in a popup the browser draws.</p>",
-        html: `<p>
+        html: `<div>
   <label for="dl-browser">Favorite browser</label>
   <input id="dl-browser" name="browser" list="dl-browsers">
   <datalist id="dl-browsers">
@@ -640,7 +640,7 @@ const basePatterns: Pattern[] = [
     <option value="Firefox"></option>
     <option value="Safari"></option>
   </datalist>
-</p>`,
+</div>`,
       },
       {
         id: "with-script",
@@ -684,21 +684,21 @@ const basePatterns: Pattern[] = [
     element: "<input type=\"range | color | file\">",
     summary: "Sliders, color pickers and file uploads, using the OS's own pickers.",
     html: `<form action="#range-color-file">
-  <p>
+  <div>
     <label for="rcf-volume">Volume</label>
     <input id="rcf-volume" name="volume" type="range" min="0" max="100" value="60" list="rcf-ticks">
     <datalist id="rcf-ticks">
       <option value="0"></option><option value="25"></option><option value="50"></option><option value="75"></option><option value="100"></option>
     </datalist>
-  </p>
-  <p>
+  </div>
+  <div>
     <label for="rcf-color">Highlight color</label>
     <input id="rcf-color" name="color" type="color" value="#ffcc00">
-  </p>
-  <p>
+  </div>
+  <div>
     <label for="rcf-file">Attachment</label>
     <input id="rcf-file" name="file" type="file" accept="image/*,.pdf" multiple>
-  </p>
+  </div>
 </form>`,
     free: [
       "range: arrow keys, Page Up and Down, Home and End, with the value announced.",
@@ -719,22 +719,22 @@ const basePatterns: Pattern[] = [
     summary: "Group related fields under a name, and disable them all at once.",
     html: `<fieldset>
   <legend>Shipping address</legend>
-  <p>
+  <div>
     <label for="fs-street">Street</label>
     <input id="fs-street" name="street" autocomplete="address-line1">
-  </p>
-  <p>
+  </div>
+  <div>
     <label for="fs-city">City</label>
     <input id="fs-city" name="city" autocomplete="address-level2">
-  </p>
+  </div>
 </fieldset>
 
 <fieldset disabled>
   <legend>Billing address (same as shipping)</legend>
-  <p>
+  <div>
     <label for="fs-bstreet">Street</label>
     <input id="fs-bstreet" name="billing-street">
-  </p>
+  </div>
 </fieldset>
 
 <section inert aria-labelledby="fs-team">

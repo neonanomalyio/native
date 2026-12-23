@@ -24,12 +24,12 @@ function field({ id, label, control, hint, error }) {
   const described = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   const attrs = `id="${id}" name="${id}"${described ? ` aria-describedby="${described}"` : ""}${error ? ' aria-invalid="true"' : ""}`;
   return `
-      <p>
+      <div>
         <label for="${id}">${label}</label>
         ${control(attrs)}
         ${hint ? `<small id="${id}-hint">${hint}</small>` : ""}
         ${error ? `<small id="${id}-error" role="alert">${escape(error)}</small>` : ""}
-      </p>`;
+      </div>`;
 }
 
 export function renderPage({ values = {}, errors = {}, done = false } = {}) {
@@ -56,10 +56,10 @@ export function renderPage({ values = {}, errors = {}, done = false } = {}) {
       </fieldset>
       ${field({ id: "about", label: "What will you build? (optional)",
         control: (a) => `<textarea ${a} rows="3">${escape(values.about)}</textarea>` })}
-      <p>
+      <div>
         <label><input type="checkbox" name="terms"${values.terms === "on" ? " checked" : ""}${errors.terms ? ' aria-invalid="true" aria-describedby="terms-error"' : ""}> I accept the <a href="#terms">terms</a></label>
         ${errors.terms ? `<small id="terms-error" role="alert">${escape(errors.terms)}</small>` : ""}
-      </p>
+      </div>
       <button>Create account</button>
     </form>`;
 

@@ -92,7 +92,7 @@ export const textPatterns: Pattern[] = [
     title: "Listbox",
     element: "<select multiple>",
     summary: "An always-open list, with multiple selection and option groups.",
-    html: `<p>
+    html: `<div>
   <label for="lb-tags">Tags</label>
   <select id="lb-tags" name="tags" multiple size="7" aria-describedby="lb-hint">
     <optgroup label="Elements">
@@ -106,7 +106,7 @@ export const textPatterns: Pattern[] = [
     </optgroup>
   </select>
   <small id="lb-hint">Hold Ctrl or Cmd to pick more than one.</small>
-</p>`,
+</div>`,
     free: [
       "The listbox role, with selected state on each option.",
       "Arrow keys move, Shift extends the selection, Ctrl or Cmd toggles, and type-ahead jumps.",
