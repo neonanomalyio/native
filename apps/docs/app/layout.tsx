@@ -2,6 +2,7 @@ import { tabsScript } from "@/lib/tabs-script";
 import { copyScript } from "@/lib/copy-script";
 import { highlightScript } from "@/lib/highlight-script";
 import { telemetryEnabled, telemetryScript } from "@/lib/telemetry-script";
+import { SearchDialog } from "@/components/SearchDialog";
 import type { Metadata, Viewport } from "next";
 import { pageMeta, site } from "@/lib/site";
 
@@ -52,11 +53,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#content">Skip to content</a>
         {children}
+        <SearchDialog />
         <script dangerouslySetInnerHTML={{ __html: remember }} />
         {/* Docs only: runs the ARIA tabs demo. The library itself has no JavaScript. */}
         <script dangerouslySetInnerHTML={{ __html: tabsScript }} />
         {/* The script wrappers (@neonanomaly/native-elements), for the combobox and menu demos. */}
         <script type="module" src="/elements/index.js" />
+        {/* Docs only: search. The index is loaded when the dialog first opens. */}
+        <script type="module" src="/search.js" />
         {/* Docs only: copy buttons on install snippets. */}
         <script dangerouslySetInnerHTML={{ __html: copyScript }} />
         {/* Docs only: syntax colors via the CSS Custom Highlight API (no spans added). */}

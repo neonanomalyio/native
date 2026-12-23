@@ -50,20 +50,58 @@
     > div > a > svg { inline-size: 1.25rem; block-size: 1.25rem; }
     > div > small { font-family: var(--mono); font-size: 0.75rem; }
     > div > select { inline-size: auto; }
+    > div > button { gap: var(--space); color: var(--muted); font-weight: 400; }
+    > div > button:hover { color: var(--fg); }
+    > div > button > svg { inline-size: 1rem; block-size: 1rem; }
+    > div > button > kbd { padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font-size: 0.75rem; }
     > div > label[hidden] { display: none; }
     > div > label:not([hidden]) { display: inline-flex; align-items: center; gap: var(--space); margin: 0; color: var(--fg); }
+
+    /* Medium and down: icons only. The words stay for screen readers. */
+    @media (max-width: 64rem) {
+      gap: var(--space-2xl);
+      > div { gap: var(--space-lg); white-space: nowrap; }
+      > div > :is(button, a) { gap: 0; font-size: 0; }
+      > div > button > kbd { display: none; }
+    }
 
     /* Narrow: the logo and the controls share the top row; the nav scrolls sideways below. */
     @media (max-width: 48rem) {
       display: grid;
-      grid-template-columns: auto auto;
-      justify-content: space-between;
+      grid-template-columns: auto minmax(0, 1fr);
       row-gap: var(--space-xs);
 
-      > nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; }
+      > nav { grid-column: 1 / -1; grid-row: 2; min-inline-size: 0; margin-inline-end: 0; overflow-x: auto; scrollbar-width: none; }
       nav ul { flex-wrap: nowrap; white-space: nowrap; }
       > div > small { display: none; }
+      > div { justify-content: flex-end; gap: var(--space); }
     }
+  }
+
+  /* Search: a dialog near the top of the page, the field first and the results scrolling under it. */
+  #site-search {
+    inline-size: min(36rem, calc(100vw - 2 * var(--space-xl)));
+    max-block-size: min(36rem, 100dvh - 2 * var(--space-xl));
+    padding: 0;
+    overscroll-behavior: contain;
+    &:modal { margin-block-start: max(var(--space-xl), 12dvh); }
+
+    > search { position: sticky; inset-block-start: 0; z-index: 1; padding: var(--space-lg); background: var(--bg); }
+    form { flex-wrap: nowrap; align-items: center; }
+    > p { margin: 0; padding: 0 var(--space-xl) var(--space-lg); font-size: var(--small); }
+    > p:empty { display: none; }
+    > ol { margin: 0; padding: 0 var(--space) var(--space); list-style: none; }
+    > ol:empty { display: none; }
+    li { position: relative; margin: 0; padding: var(--space) var(--space); border-radius: var(--radius); }
+    li:is(:hover, :focus-within) { background: var(--surface); }
+    /* The whole row is the link. */
+    li > a { color: var(--fg); font-size: var(--small); font-weight: 500; text-decoration: none; }
+    li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+    li > a:focus-visible { outline: none; }
+    li > a:focus-visible::after { outline: 2px solid var(--fg); outline-offset: -2px; }
+    li > small { margin-inline-start: var(--space); color: var(--muted); }
+    li > p { margin: 0; font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: clip; }
+    mark { background: none; color: var(--fg); font-weight: 600; }
   }
 
   /* Sprite icons: <use> content does not inherit the sprite file's fill, so paint it with the text color. */
