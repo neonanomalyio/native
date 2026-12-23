@@ -1,6 +1,6 @@
 import { Mark } from "@/components/Mark";
 import { formatStars, getStars } from "@/lib/github";
-import { icon } from "@/lib/icons";
+import { icon } from "@/lib/asset";
 import { site } from "@/lib/site";
 
 const links = [
@@ -42,31 +42,26 @@ export async function SiteHeader({ section, current, xray = false }: { section?:
         </ul>
       </nav>
       <div>
-        {/* Opens the search dialog in the layout. Ships hidden; /search.js shows it. */}
-        <button type="button" {...openSearch} aria-keyshortcuts="Meta+K Control+K" hidden>
-          <svg aria-hidden="true">
-            <use href={icon("magnifying-glass")} />
-          </svg>
-          Search <kbd aria-hidden="true" suppressHydrationWarning>⌘K</kbd>
-        </button>
         {xray && (
           <label hidden>
             <input id="xray" type="checkbox" role="switch" defaultChecked /> X-ray
           </label>
         )}
-        <a href={site.github} aria-label={stars === null ? undefined : `GitHub ${stars} ${stars === 1 ? "star" : "stars"}`}>
+        {/* Opens the search dialog in the layout. Ships hidden; /search.js shows it. docs.css shows
+            the shortcut as a key, or the icon where there is likely no keyboard. */}
+        <button type="button" {...openSearch} aria-label="Search ⌘K" title="Search" hidden suppressHydrationWarning>
+          <kbd aria-hidden="true" suppressHydrationWarning>
+            ⌘K
+          </kbd>
+          <svg aria-hidden="true">
+            <use href={icon("magnifying-glass")} />
+          </svg>
+        </button>
+        <a href={site.github} aria-label={stars === null ? "GitHub" : `GitHub, ${stars} ${stars === 1 ? "star" : "stars"}`}>
           <svg aria-hidden="true">
             <use href={icon("github-logo")} />
           </svg>
-          GitHub{" "}
-          {stars !== null && (
-            <small>
-              <svg aria-hidden="true">
-                <use href={icon("star")} />
-              </svg>
-              {formatStars(stars)}
-            </small>
-          )}
+          {stars !== null && formatStars(stars)}
         </a>
         {/* Named and shown by the script in the layout. docs.css paints the moon in light mode and the sun in dark. */}
         <button id="color-scheme" type="button" aria-label="Color scheme" hidden suppressHydrationWarning>

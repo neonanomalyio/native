@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { patterns } from "@/content/patterns";
-import { icon } from "@/lib/icons";
+import { asset, icon } from "@/lib/asset";
 
 const library = `import { Dialog, DialogTrigger, DialogContent,
   DialogHeader, DialogTitle, DialogFooter } from "@/ui/dialog"
@@ -213,7 +213,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       {/* Home page only: the liquid x-ray. The library itself has no JavaScript. */}
-      <script type="module" src="/xray.js" />
+      <script type="module" src={asset("/xray.js")} />
     </>
   );
 }

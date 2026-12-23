@@ -100,6 +100,13 @@ form.addEventListener("submit", async (event) => {
   list.querySelector("a")?.click();
 });
 
+/* In a search field, Escape clears the text first. Here it closes the dialog right away. */
+input.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.isComposing) return;
+  event.preventDefault();
+  dialog.close();
+});
+
 dialog.addEventListener("keydown", (event) => {
   if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
   const stops = [input, ...list.querySelectorAll("a")];
@@ -141,5 +148,8 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   dialog.addEventListener("pointerup", (event) => pressed && outside(event) && dialog.close());
 }
 
-if (!mac) opener.querySelector("kbd").textContent = "Ctrl K";
+if (!mac) {
+  opener.querySelector("kbd").textContent = "Ctrl K";
+  opener.setAttribute("aria-label", "Search Ctrl K");
+}
 opener.hidden = false;
