@@ -14,8 +14,8 @@
   :is([data-layout~="stack"], form, figure) > :is(input, select, textarea) + small:not([popover]) {
     margin-block-start: calc(var(--space-xs) - var(--space));
   }
-  /* A field wrapped in its own paragraph: 8px to the next field, like the stack. */
-  p:has(> label + :is(input, select, textarea)):not(:is([data-layout~="stack"], form, figure) > *) { margin-block: var(--space); }
+  /* A field wrapped in its own <div> or <p>: 8px to the next field, like the stack. */
+  :is(p, div):has(> label + :is(input, select, textarea)):not(:is([data-layout~="stack"], form, figure) > *) { margin-block: var(--space); }
   /* Checkbox and radio labels sit inline with their control. */
   label:has(> input:is([type="checkbox"], [type="radio"])) {
     display: flex;

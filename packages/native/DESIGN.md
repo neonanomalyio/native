@@ -95,7 +95,7 @@ Heading level sets the size. Choose it by the outline, never by how big it looks
 
 ## Layout
 
-Structure makes the layout. Add a wrapper only where this table asks for one.
+Structure makes the layout. Add a wrapper only where this file asks for one.
 
 | Layout | Write |
 | --- | --- |
@@ -144,16 +144,16 @@ Structure makes the layout. Add a wrapper only where this table asks for one.
 
 ### Field
 
-A `<p>` holds the label, the control, then its hint and error.
+Group each label with its control, hint and error in a `<div>`. The attributes connect them: `for` ties the label to the control, and `aria-describedby` ties the hint and error to it.
 
 ```html
-<p>
+<div>
   <label for="email">Email</label>
   <input id="email" name="email" type="email" autocomplete="email" required
     aria-invalid="true" aria-describedby="email-hint email-error">
   <small id="email-hint">We only use it to reply.</small>
   <small id="email-error" role="alert">Enter a full email address.</small>
-</p>
+</div>
 ```
 
 Leave out `aria-invalid` until there is an error, and the message stays hidden. `required`, `type` and `pattern` mark a field by themselves once someone has used it.
@@ -212,10 +212,10 @@ Start from the closest one. The first is a whole document, the others only `<mai
   <main id="content">
     <h1>Settings</h1>
     <form method="post">
-      <p>
+      <div>
         <label for="name">Project name</label>
         <input id="name" name="name" value="Website" required>
-      </p>
+      </div>
       <fieldset>
         <legend>Who can see it</legend>
         <label><input type="radio" name="access" value="team" checked> Team</label>
@@ -252,14 +252,14 @@ Start from the closest one. The first is a whole document, the others only `<mai
 <main>
   <h1>Sign in</h1>
   <form method="post">
-    <p>
+    <div>
       <label for="email">Email</label>
       <input id="email" name="email" type="email" autocomplete="username" required>
-    </p>
-    <p>
+    </div>
+    <div>
       <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
-    </p>
+    </div>
     <button>Sign in</button>
     <p><a href="/reset">Forgot your password?</a></p>
   </form>
@@ -273,10 +273,10 @@ Start from the closest one. The first is a whole document, the others only `<mai
   <h1>Invoices</h1>
   <search>
     <form>
-      <p>
+      <div>
         <label for="q">Search invoices</label>
         <input id="q" name="q" type="search">
-      </p>
+      </div>
       <button>Search</button>
     </form>
   </search>
@@ -304,7 +304,7 @@ Start from the closest one. The first is a whole document, the others only `<mai
 
 Before you finish, read your HTML and confirm:
 
-1. No `class`, `style` or `<div>` is there only for looks, apart from the wrappers in the Layout table.
+1. No `class`, `style` or `<div>` is there only for looks, apart from the wrappers this file asks for.
 2. There is one `h1`, and no heading level is skipped.
 3. Every input has a `<label>`, and every icon button has an `aria-label`.
 4. Every button that shouldn't submit has `type="button"`.
