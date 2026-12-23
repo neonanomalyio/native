@@ -14,7 +14,7 @@ export const layoutPatterns: Pattern[] = [
   <label>Email <input type="email" autocomplete="email"></label>
   <div>
     <button>Save</button>
-    <button type="reset">Cancel</button>
+    <button type="reset">Undo changes</button>
   </div>
 </form>`,
     free: [

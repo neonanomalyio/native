@@ -101,7 +101,7 @@ export default function Themes() {
                     <input type="checkbox" name="previews" defaultChecked /> Deploy previews
                   </label>
                   <div>
-                    <button type="reset">Cancel</button>
+                    <button type="reset">Undo changes</button>
                     <button>Create project</button>
                   </div>
                 </form>

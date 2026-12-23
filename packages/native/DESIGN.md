@@ -71,7 +71,8 @@ Structure makes the layout. Add a wrapper only where this file asks for one.
 | hides detail until asked | `<details>`; share a `name` to keep one open |
 | picks one of 2 to 5 | radios in a `<fieldset>` |
 | picks one of many | `<select>`, or `<input list>` with `<datalist>` to type |
-| turns a setting on or off | `<input type="checkbox" role="switch">` |
+| turns a setting on or off right away, with nothing to save | `<input type="checkbox" role="switch">` |
+| turns an option on or off in a form that gets sent | `<input type="checkbox">` |
 | shows records, things to browse, or names with values | `<table>`, `<ul>` of `<article>`, or `<dl>` |
 | shows progress, or a level in a range | `<progress>`, or `<meter>` |
 | searches | `<search>` around the form |
@@ -120,6 +121,10 @@ Every component, with its full HTML: https://native.neonanomaly.io/llms-full.txt
 
 - Do keep one primary action per form, named for what it does: "Save changes", not "Submit".
 - Do say how to fix an error: "Enter a full email address."
+- Do name the object on a danger button: "Delete project", not "Delete".
+- Don't put a switch in a form with a submit button. A switch takes effect at once, so use a plain checkbox there.
+- Don't put `closedby="any"` on a dialog with fields. One stray click outside would close it mid-form. Escape still works without it.
+- Don't call a reset button "Cancel". It clears edits and goes nowhere, so write "Undo changes".
 - Don't write `class` or `style`, unless the app has its own class system built on top of native. Then follow that system.
 - Don't install a component library for something in the table above.
 

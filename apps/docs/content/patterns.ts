@@ -44,7 +44,12 @@ const basePatterns: Pattern[] = [
     element: "<dialog>",
     summary:
       "A modal dialog opened by a button with no JavaScript, using invoker commands.",
-    html: `<button type="button" commandfor="delete-dialog" command="show-modal">
+    sections: [
+      {
+        id: "confirm",
+        title: "Confirm an action",
+        intro: "<p>Ask before something that can't be undone. The title is the question, the text is the consequence, and the button says what it does.</p>",
+        html: `<button type="button" commandfor="delete-dialog" command="show-modal">
   Delete project…
 </button>
 
@@ -55,10 +60,43 @@ const basePatterns: Pattern[] = [
   <form method="dialog">
     <footer>
       <button type="button" commandfor="delete-dialog" command="close" autofocus>Cancel</button>
-      <button value="delete">Delete</button>
+      <button value="delete">Delete project</button>
     </footer>
   </form>
 </dialog>`,
+      },
+      {
+        id: "form-in-a-dialog",
+        title: "Form in a dialog",
+        intro: "<p>For a short form that belongs to the page behind it. Leave out <code>closedby=\"any\"</code>, so a stray click outside can't close it mid-form. Escape and Cancel still do. To send the form to a server, use <code>method=\"post\"</code> instead of <code>method=\"dialog\"</code>.</p>",
+        html: `<button type="button" commandfor="invite-dialog" command="show-modal">
+  Invite member…
+</button>
+
+<dialog id="invite-dialog" aria-labelledby="invite-dialog-title">
+  <h2 id="invite-dialog-title">Invite a member</h2>
+  <form method="dialog">
+    <div>
+      <label for="invite-email">Email</label>
+      <input id="invite-email" name="email" type="email" required
+        autocomplete="off" autofocus aria-describedby="invite-email-error">
+      <small id="invite-email-error" role="alert">Enter an email address like name@example.com.</small>
+    </div>
+    <div>
+      <label for="invite-role">Role</label>
+      <select id="invite-role" name="role">
+        <option>Viewer</option>
+        <option>Editor</option>
+      </select>
+    </div>
+    <footer>
+      <button type="button" commandfor="invite-dialog" command="close">Cancel</button>
+      <button value="invite">Send invite</button>
+    </footer>
+  </form>
+</dialog>`,
+      },
+    ],
     free: [
       "The dialog role and modal state are exposed to assistive tech.",
       "Everything behind the dialog becomes inert, so Tab can't leave it and screen readers can't wander out.",
@@ -69,7 +107,7 @@ const basePatterns: Pattern[] = [
     ],
     add: [
       "An accessible name: point aria-labelledby at the heading.",
-      "Pick the first focus on purpose. Put autofocus on the least destructive action.",
+      "Pick the first focus on purpose. Put autofocus on the least destructive action, or on the first field of a form.",
       "role=\"alertdialog\" when it asks to confirm something serious. native then draws its submit button in the danger color.",
       "A visible way to close it. Not everyone knows about Escape.",
     ],
