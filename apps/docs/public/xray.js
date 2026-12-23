@@ -3,7 +3,7 @@
  *
  * Every element is copied into a shadow root, where the page's stylesheets don't reach, and the
  * copy is laid exactly over the original. The whole layer of copies is clipped to a blob made of
- * a few drops on springs, which merge when they're close and separate when they're not.
+ * a few drops on springs, joined by strings that stretch and snap.
  * Nothing is added to the page's own markup, and without this script the page is just the page.
  */
 {
@@ -69,20 +69,20 @@
    *    the blob keeps its volume), `x`/`y` where it rests, and `pull` how tightly it follows.
    */
   const drops = [
-    { size: 0.65, rest: [0, 0], pull: 190 },
-    { size: 0.45, rest: [0.42, -0.12], pull: 120 },
-    { size: 0.37, rest: [-0.44, 0.14], pull: 90 },
-    { size: 0.32, rest: [0.1, 0.4], pull: 66 },
-    { size: 0.28, rest: [-0.16, -0.42], pull: 48 },
-    { size: 0.24, rest: [0.5, 0.26], pull: 34 },
+    { size: 0.65, rest: [0, 0], pull: 170 },
+    { size: 0.45, rest: [0.42, -0.12], pull: 90 },
+    { size: 0.37, rest: [-0.44, 0.14], pull: 62 },
+    { size: 0.32, rest: [0.1, 0.4], pull: 44 },
+    { size: 0.28, rest: [-0.16, -0.42], pull: 32 },
+    { size: 0.24, rest: [0.5, 0.26], pull: 23 },
   ].map((drop) => ({ ...drop, x: 0, y: 0, vx: 0, vy: 0 }));
   const swell = { now: 0, v: 0, goal: 0 };
-  const radius = () => Math.min(140, innerWidth * 0.24);
+  const radius = () => Math.min(120, innerWidth * 0.21);
 
   const step = (dt, target) => {
     const R = radius();
     for (const drop of drops) {
-      const drag = 1.1 * Math.sqrt(drop.pull); /* under 2√pull, so it overshoots and wobbles */
+      const drag = 1.35 * Math.sqrt(drop.pull); /* thick, but under 2√pull, so it still wobbles */
       drop.vx += ((target.x + drop.rest[0] * R - drop.x) * drop.pull - drop.vx * drag) * dt;
       drop.vy += ((target.y + drop.rest[1] * R - drop.y) * drop.pull - drop.vy * drag) * dt;
       drop.x += drop.vx * dt;
@@ -110,6 +110,24 @@
       for (let j = 0, k = 0; j < rows; j++) {
         const dy = (y0 + j * cell - drop.y) ** 2;
         for (let i = 0; i < cols; i++, k++) field[k] += power / ((x0 + i * cell - drop.x) ** 2 + dy + 1);
+      }
+    }
+    /* Goo: a string joins each drop to the next. It appears as they part, thins as it stretches, then snaps. */
+    for (let n = 1; n < drops.length; n++) {
+      const a = drops[n - 1];
+      const dx = drops[n].x - a.x;
+      const dy = drops[n].y - a.y;
+      const length = Math.hypot(dx, dy) / R;
+      const width = R * 0.2 * Math.min(1, Math.max(0, (length - 1) * 2)) * Math.max(0, 1 - length / 4.5);
+      if (!width) continue;
+      const span = dx * dx + dy * dy;
+      for (let j = 0, k = 0; j < rows; j++) {
+        const py = y0 + j * cell - a.y;
+        for (let i = 0; i < cols; i++, k++) {
+          const px = x0 + i * cell - a.x;
+          const t = Math.min(1, Math.max(0, (px * dx + py * dy) / span));
+          field[k] += width ** 2 / ((px - t * dx) ** 2 + (py - t * dy) ** 2 + 1);
+        }
       }
     }
     const next = new Map();
@@ -220,8 +238,8 @@
     /* A press splashes the smaller drops outward. */
     for (const drop of drops.slice(1)) {
       const far = Math.hypot(...drop.rest);
-      drop.vx += (drop.rest[0] / far) * 1100;
-      drop.vy += (drop.rest[1] / far) * 1100;
+      drop.vx += (drop.rest[0] / far) * 800;
+      drop.vy += (drop.rest[1] / far) * 800;
     }
   });
   root.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") { pointer = null; wake(); } });
