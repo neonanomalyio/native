@@ -507,6 +507,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
       > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; justify-items: start; }
       > div > * { margin: 0; }
       > div > p:first-child { display: flex; align-items: center; gap: var(--space); color: var(--muted); font: 0.75rem / 1.4 var(--mono); }
+      /* Touch screens have no Tab key. */
+      @media (hover: none) and (pointer: coarse) { > div > p:first-child { display: none; } }
       kbd {
         padding: 0.125rem var(--space) var(--space-xs);
         border: 1px solid var(--border-strong);
@@ -594,6 +596,8 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
       > samp > span { flex: 1; padding: var(--space-xs) 0.625rem; border-radius: 0.375rem; background: var(--surface); }
 
       > button { grid-area: 2 / 1; place-self: center; }
+      /* Covered by the dialog until it closes, so out of the tab order too. */
+      &:has(> dialog[open]:not(:modal)) > button { visibility: hidden; }
       > dialog:not(:modal) {
         position: relative;
         grid-area: 2 / 1;

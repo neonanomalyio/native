@@ -5,6 +5,8 @@
  * copy is laid exactly over the original. The whole layer of copies is clipped to a blob made of
  * a few drops on springs, joined by strings that stretch and snap.
  * Nothing is added to the page's own markup, and without this script the page is just the page.
+ *
+ * It follows the pointer, and the keyboard: Tab sends it to whatever has focus.
  */
 {
   const root = document.documentElement;
@@ -13,7 +15,7 @@
   /* Copied one by one. Where one holds another, only the outer one is copied. */
   const parts = ["#content", "body > footer"]
     .map((area) => `${area} :is(h1, h2, h3, p, pre, dialog, figure button, form button, label, a, figcaption, samp, li:not(:has(*)))`)
-    .join();
+    .join() + ", body > a, body > header :is(a, label)";
 
   /* Page furniture: the copies, the outline and the tag label, inside a stage that never widens the page. */
   const make = (name, css, ns = "http://www.w3.org/1999/xhtml") => {
@@ -37,27 +39,43 @@
   /* 1. The copies */
   let stale = true;
   let spots = [];
+  let twin = null; /* The focused element's copy, which can sit elsewhere in its block. */
+  let focused = null; /* The element Tab last moved to, until the pointer moves again. */
   const build = () => {
     stale = false;
     spots = [];
+    twin = null;
     stage.style.height = "0";
     stage.style.height = `${root.scrollHeight}px`;
     layer.replaceChildren();
+    if (focused?.closest("body > header")) {
+      /* Blank out whatever has scrolled under the header. Added first here, raised above the rest below. */
+      const bar = document.querySelector("body > header").getBoundingClientRect();
+      layer.append(make("div", `position:absolute;z-index:1;left:0;right:0;top:${bar.y + scrollY}px;height:${bar.height}px;background:white`));
+    }
     for (const el of document.querySelectorAll(parts)) {
       const box = el.getBoundingClientRect();
       if (!box.width || !box.height || el.parentElement.closest(parts) || el.matches(":modal")) continue;
+      /* The header sits above the x-ray, so its links only matter when one has focus. */
+      if (el.matches("body > a") && el !== focused) continue;
+      if (el.closest("body > header") && !focused?.closest("body > header")) continue;
       const x = box.x + scrollX;
       const y = box.y + scrollY;
       const centered = el.matches("h1, h2, h3, label, button, samp, li a, li");
       const host = make("div", `all:initial;position:absolute;left:${x}px;top:${y}px;width:${box.width}px;color:black;color-scheme:light;` +
         (centered ? `height:${box.height}px;display:grid;align-content:center;justify-items:start` : `display:flow-root;overflow-x:${el.matches("pre") ? "clip" : "visible"}`));
       const copy = el.cloneNode(true);
-      /* The copy buttons' icons have no size without styles. */
-      copy.querySelectorAll("svg").forEach((svg) => svg.remove());
-      copy.querySelectorAll("pre > button").forEach((button) => button.remove());
-      copy.matches("pre") && copy.querySelector(":scope > button")?.remove();
+      /* Without styles, the icons would fill the page. */
+      copy.querySelectorAll("svg").forEach((svg) => { svg.setAttribute("width", 16); svg.setAttribute("height", 16); });
+      if (focused && el.contains(focused)) {
+        /* The browser's own focus ring, on the copy. */
+        twin = el === focused ? copy : copy.querySelectorAll("*")[[...el.querySelectorAll("*")].indexOf(focused)];
+        twin.style.outline = "auto 1px";
+        twin.style.outline = "-webkit-focus-ring-color auto 1px";
+      }
       /* The copy's outer margin would shift it off the original. */
       copy.style.margin = "0";
+      if (el.closest("body > header") || el.matches("body > a")) host.style.zIndex = 1;
       host.attachShadow({ mode: "open" }).append(copy);
       layer.append(host);
       spots.push({ x, y, w: box.width, h: box.height });
@@ -175,18 +193,27 @@
   let pointer = null;
   let frame = 0;
   let last = 0;
+  /* Where the blob is heading, in page coordinates. */
   const aim = () => {
     swell.goal = 0;
-    if (!pointer || !toggle.checked) return;
-    const under = document.elementFromPoint(pointer.x, pointer.y);
-    if (!under || under.closest("body > header")) return;
-    /* With nothing to see through here, drain away instead of covering the page. */
+    if (!toggle.checked) return null;
     const R = radius();
+    if (focused) {
+      const box = (twin ?? focused).getBoundingClientRect();
+      swell.goal = 1;
+      tag.textContent = `<${focused.localName}>`;
+      return { x: box.x + scrollX + Math.min(box.width / 2, R * 0.8), y: box.y + scrollY + Math.min(box.height / 2, R * 0.8) };
+    }
+    if (!pointer) return null;
     const x = pointer.x + scrollX;
     const y = pointer.y + scrollY;
-    if (!spots.some((s) => x > s.x - R && x < s.x + s.w + R && y > s.y - R && y < s.y + s.h + R)) return;
-    swell.goal = 1;
-    tag.textContent = `<${under.localName}>`;
+    const under = document.elementFromPoint(pointer.x, pointer.y);
+    /* With nothing to see through here, drain away instead of covering the page. */
+    if (under && !under.closest("body > header") && spots.some((s) => x > s.x - R && x < s.x + s.w + R && y > s.y - R && y < s.y + s.h + R)) {
+      swell.goal = 1;
+      tag.textContent = `<${under.localName}>`;
+    }
+    return { x, y };
   };
   const paint = () => {
     const path = outline();
@@ -201,8 +228,7 @@
   };
   const tick = (now) => {
     if (stale) build();
-    aim();
-    const target = pointer ? { x: pointer.x + scrollX, y: pointer.y + scrollY } : drops[0];
+    const target = aim() ?? { x: drops[0].x, y: drops[0].y };
     const R = radius();
     if (calm.matches || (swell.now < 0.02 && swell.goal)) {
       /* Reduced motion, or just appearing: start in place rather than flying in. */
@@ -212,7 +238,7 @@
     if (!calm.matches) {
       const time = Math.min(0.05, (now - last) / 1000 || 0.016);
       const steps = Math.ceil(time * 240);
-      for (let i = 0; i < steps; i++) step(time / steps, { x: target.x, y: target.y });
+      for (let i = 0; i < steps; i++) step(time / steps, target);
     }
     last = now;
     paint();
@@ -227,13 +253,34 @@
   };
   const refresh = () => { stale = true; wake(); };
 
+  const look = (el) => {
+    if (el === focused) return;
+    focused = el;
+    /* Above the header while the keyboard drives, since focus goes there too. */
+    stage.style.zIndex = el ? 3 : 1;
+    refresh();
+  };
+  let tabbing = false;
+  addEventListener("keydown", (event) => { tabbing = event.key === "Tab"; });
+  addEventListener("focusin", (event) => { if (tabbing) look(event.target.closest("dialog:modal") ? null : event.target); });
+  addEventListener("focusout", (event) => { if (!event.relatedTarget) look(null); });
+  /* Clicking the hint does what it says: focus moves on to the next control. */
+  const hint = document.querySelector("#content kbd").parentElement;
+  hint.style.cursor = "pointer";
+  hint.addEventListener("click", () => {
+    tabbing = true;
+    document.querySelector("#content pre > button").focus({ focusVisible: true });
+  });
+
   const follow = (event) => {
     /* Some browsers send one empty move on load. */
     if (event.clientX || event.clientY) pointer = { x: event.clientX, y: event.clientY };
+    look(null);
     wake();
   };
   addEventListener("pointermove", follow);
   addEventListener("pointerdown", (event) => {
+    tabbing = false;
     follow(event);
     /* A press splashes the smaller drops outward. */
     for (const drop of drops.slice(1)) {
