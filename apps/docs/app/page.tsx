@@ -33,7 +33,7 @@ const native = `<button commandfor="confirm" command="show-modal">
   <form method="dialog">
     <button type="button" commandfor="confirm"
       command="close">Cancel</button>
-    <button value="delete">Delete</button>
+    <button value="delete">Delete project</button>
   </form>
 </dialog>`;
 
@@ -127,7 +127,7 @@ export default function Home() {
                   <button type="button" {...close}>
                     Cancel
                   </button>
-                  <button value="delete">Delete</button>
+                  <button value="delete">Delete project</button>
                 </footer>
               </form>
             </dialog>
@@ -206,10 +206,10 @@ export default function Home() {
                   {/* method="dialog" outside a dialog: the button is the form's default, and submits nothing. */}
                   <form method="dialog">
                     <button>Save changes</button>
-                    <label>
-                      <input type="checkbox" role="switch" defaultChecked /> Notifications
-                    </label>
                   </form>
+                  <label>
+                    <input type="checkbox" role="switch" defaultChecked /> Notifications
+                  </label>
                   <pre>
                     <code>npx @neonanomaly/native init {t.code}</code>
                   </pre>

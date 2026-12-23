@@ -1,0 +1,35 @@
+{
+  "spinner": {
+    "apps/docs/app/page.tsx": 1,
+    "apps/docs/content/patterns.ts": 2,
+    "examples/react/README.md": 1,
+    "packages/native/DESIGN.md": 1
+  },
+  "toggleNextToSubmit": {
+    "apps/docs/app/markup/page.tsx": 1,
+    "apps/docs/app/page.tsx": 2,
+    "apps/docs/app/themes/page.tsx": 1,
+    "apps/docs/content/patterns.ts": 1,
+    "packages/native/DESIGN.md": 1
+  },
+  "disabledSubmit": {
+    "examples/nextjs/app/new-project.tsx": 1
+  },
+  "vagueButton": {},
+  "areYouSure": {},
+  "hiddenLabel": {
+    "apps/docs/app/themes/page.tsx": 1,
+    "apps/docs/components/SearchDialog.tsx": 1
+  },
+  "clickAwayForm": {
+    "apps/docs/components/SearchDialog.tsx": 1
+  },
+  "resetAsCancel": {},
+  "tableWithoutEmpty": {
+    "apps/docs/app/colors/page.tsx": 2,
+    "apps/docs/app/components/[slug]/page.tsx": 1,
+    "apps/docs/app/components/page.tsx": 1,
+    "examples/nextjs/app/page.tsx": 1,
+    "examples/react/App.tsx": 1
+  }
+}
