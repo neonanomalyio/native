@@ -27,6 +27,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter docs build
         env:
+          # The header's star count, read at build time.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Docs analytics (PostHog project key is public by design). Unset = no analytics.
           POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}

@@ -1,6 +1,7 @@
 import { Mark } from "@/components/Mark";
+import { formatStars, getStars } from "@/lib/github";
+import { icon } from "@/lib/icons";
 import { site } from "@/lib/site";
-import { version } from "../../../packages/native/package.json";
 
 const links = [
   { href: "/getting-started/", label: "Docs", section: "docs" },
@@ -18,10 +19,11 @@ export type Section = (typeof links)[number]["section"];
  * The site header, the same on every page. The current link is marked on the server:
  * aria-current="page" on the page itself, "true" anywhere inside its section.
  *
- * The home page has the x-ray switch where other pages have the color scheme. The switch
- * ships hidden and /xray.js shows it, so it never appears without its script.
+ * The home page adds the x-ray switch. The switch and the buttons need a script, so they
+ * ship hidden and their script shows them.
  */
-export function SiteHeader({ section, current, xray = false }: { section?: Section; current?: string; xray?: boolean }) {
+export async function SiteHeader({ section, current, xray = false }: { section?: Section; current?: string; xray?: boolean }) {
+  const stars = await getStars();
   return (
     <header>
       <a href="/" aria-current={current === "/" ? "page" : undefined}>
@@ -43,28 +45,36 @@ export function SiteHeader({ section, current, xray = false }: { section?: Secti
         {/* Opens the search dialog in the layout. Ships hidden; /search.js shows it. */}
         <button type="button" {...openSearch} aria-keyshortcuts="Meta+K Control+K" hidden>
           <svg aria-hidden="true">
-            <use href="/icons.svg#magnifying-glass" />
+            <use href={icon("magnifying-glass")} />
           </svg>
           Search <kbd aria-hidden="true" suppressHydrationWarning>⌘K</kbd>
         </button>
-        {xray ? (
+        {xray && (
           <label hidden>
             <input id="xray" type="checkbox" role="switch" defaultChecked /> X-ray
           </label>
-        ) : (
-          <select name="color-scheme" aria-label="Color scheme" defaultValue="system" suppressHydrationWarning>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
         )}
-        <a href={site.github}>
+        <a href={site.github} aria-label={stars === null ? undefined : `GitHub ${stars} ${stars === 1 ? "star" : "stars"}`}>
           <svg aria-hidden="true">
-            <use href="/icons.svg#github-logo" />
+            <use href={icon("github-logo")} />
           </svg>
-          GitHub
+          GitHub{" "}
+          {stars !== null && (
+            <small>
+              <svg aria-hidden="true">
+                <use href={icon("star")} />
+              </svg>
+              {formatStars(stars)}
+            </small>
+          )}
         </a>
-        <small>v{version}</small>
+        {/* Named and shown by the script in the layout. docs.css paints the moon in light mode and the sun in dark. */}
+        <button id="color-scheme" type="button" aria-label="Color scheme" hidden suppressHydrationWarning>
+          <svg aria-hidden="true">
+            <use href={icon("moon")} />
+            <use href={icon("sun")} />
+          </svg>
+        </button>
       </div>
     </header>
   );
