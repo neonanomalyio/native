@@ -29,7 +29,8 @@
     "theme.mjs",
     "theme.d.ts",
     "AGENTS.md",
-    "DESIGN.md"
+    "DESIGN.md",
+    "examples"
   ],
   "style": "dist/native.css",
   "exports": {
@@ -42,7 +43,8 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json",
     "./AGENTS.md": "./AGENTS.md",
-    "./DESIGN.md": "./DESIGN.md"
+    "./DESIGN.md": "./DESIGN.md",
+    "./examples/*": "./examples/*"
   },
   "sideEffects": [
     "*.css"

@@ -43,7 +43,7 @@ export const pageSeo = {
   design: {
     title: "DESIGN.md for semantic HTML",
     description:
-      "A DESIGN.md that teaches coding agents to write semantic HTML: which element to use, how to lay out a page, three examples and a checklist.",
+      "A DESIGN.md that teaches coding agents to write semantic HTML: which element to use, how to lay out a page, example pages and a checklist.",
   },
   themes: {
     title: "CSS theme builder for any framework",
