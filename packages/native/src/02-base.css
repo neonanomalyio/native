@@ -94,7 +94,7 @@
   }
   :not(pre) > code {
     background: var(--surface);
-    border-radius: calc(var(--radius) * 0.66);
+    border-radius: calc(var(--radius) * 0.75);
     padding: 0.15em 0.35em;
   }
   kbd {
@@ -103,7 +103,7 @@
     font-weight: 500;
     background: var(--surface);
     color: var(--muted);
-    border-radius: calc(var(--radius) * 0.66);
+    border-radius: calc(var(--radius) * 0.75);
     padding: 0.1em 0.4em;
   }
   pre {
