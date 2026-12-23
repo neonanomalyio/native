@@ -102,9 +102,8 @@ export default function GettingStarted() {
 
       <h2 id="agents">Working with a coding agent?</h2>
       <p>
-        Point it at <a href="/llms.txt">llms.txt</a>, or at{" "}
-        <code>node_modules/@neonanomaly/native/AGENTS.md</code> once the package is installed. Both
-        spell out the HTML that native can style.
+        Give it <a href="/design/">DESIGN.md</a>. It says which HTML to write, with example pages and a
+        checklist. <a href="/llms.txt">llms.txt</a> links to everything else.
       </p>
     </Shell>
   );

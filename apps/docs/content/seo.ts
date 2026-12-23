@@ -40,6 +40,11 @@ export const pageSeo = {
     description:
       "Every CSS custom property in native: colors, type, spacing, sizes, radius and motion. See each default value and how to override it in your own CSS.",
   },
+  design: {
+    title: "DESIGN.md for semantic HTML",
+    description:
+      "A DESIGN.md that teaches coding agents to write semantic HTML: which element to use, how to lay out a page, three examples and a checklist.",
+  },
   themes: {
     title: "CSS theme builder for any framework",
     description:
