@@ -42,13 +42,10 @@
   }
 
   /*
-   * Focus on a control: its border darkens and a soft ring surrounds it.
-   * The border change alone meets 3:1; the ring adds the halo.
+   * Focus on a field: the ring every element gets (see 02-base.css), and a darker
+   * border. The ring alone meets 3:1, since not every control has a border.
    */
-  :is(input, textarea, select, button, summary):focus-visible,
-  ::file-selector-button:focus-visible {
-    outline: 3px solid color-mix(in oklch, var(--muted) 40%, transparent);
-    outline-offset: 0;
+  :is(input, textarea, select):focus-visible {
     border-color: var(--muted);
   }
 
@@ -169,7 +166,7 @@
    */
   :is(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) {
     border-color: var(--danger);
-    outline-color: color-mix(in oklch, var(--danger) 25%, transparent);
+    outline-color: var(--danger);
   }
   /*
    * Error messages: a role="alert" next to the field. Hidden until the field
@@ -211,6 +208,11 @@
   input:is([type="checkbox"], [type="radio"]):is(:user-invalid, [aria-invalid="true"]) {
     outline: 2px solid var(--danger);
     outline-offset: 1px;
+  }
+  /* The red outline is always there, so focus swaps it for the usual ring. */
+  input:is([type="checkbox"], [type="radio"]):is(:user-invalid, [aria-invalid="true"]):focus-visible {
+    outline-color: var(--muted);
+    outline-offset: 2px;
   }
   /* A form-level message ("There are 2 problems with the form") reads as an error too. */
   p[role~="alert"] { color: var(--danger); font-weight: 500; }

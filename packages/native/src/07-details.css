@@ -45,6 +45,7 @@
     block-size: 0;
     opacity: 0;
     overflow: clip;
+    overflow-clip-margin: 4px; /* room for a focus ring at the panel's edge */
     transition:
       block-size var(--duration) var(--ease-out),
       opacity var(--duration) var(--ease-out),
@@ -86,6 +87,7 @@
     background: none;
     text-decoration-line: none;
   }
+  [data-layout~="tabs"] > details > summary:focus-visible { outline-offset: -2px; }
   [data-layout~="tabs"] > details > summary::after { content: none; }
   [data-layout~="tabs"] > details > summary:hover { color: var(--fg); }
   [data-layout~="tabs"] > details[open] > summary {
