@@ -26,7 +26,7 @@ export function themeEngine() {
   const radii = ["0", "0.25rem", "0.375rem", "0.5rem", "0.75rem", "1rem"];
   const densities = {
     c: { label: "Compact", control: "2rem" },
-    d: { label: "Default", control: "2.25rem" },
+    d: { label: "Comfortable", control: "2.25rem" },
     r: { label: "Roomy", control: "2.5rem" },
   };
   const fonts = {
