@@ -32,13 +32,27 @@ export const viewport: Viewport = {
 };
 
 /*
- * The color scheme switch is pure CSS (select[name="color-scheme"] in the library).
- * These two inline scripts only remember the choice between visits:
- * the first applies it before paint, the second syncs the select and saves changes.
+ * The color scheme button. The first script applies a saved choice before paint; the second
+ * runs the button. Choosing what the system already uses clears the choice, so the site
+ * follows the system again.
  */
 const KEY = "native-color-scheme";
 const restore = `try{var s=localStorage.getItem("${KEY}");if(s==="light"||s==="dark")document.documentElement.style.colorScheme=s}catch(e){}`;
-const remember = `(function(){var el=document.querySelector('select[name="color-scheme"]'),root=document.documentElement;if(!el)return;try{var s=localStorage.getItem("${KEY}");if(s)el.value=s}catch(e){}el.addEventListener("change",function(){try{localStorage.setItem("${KEY}",el.value)}catch(e){}root.style.colorScheme=el.value==="system"?"":el.value})})()`;
+const toggle = `(function(){
+  var button = document.getElementById("color-scheme"), root = document.documentElement, system = matchMedia("(prefers-color-scheme: dark)");
+  if (!button) return;
+  var dark = function(){ return root.style.colorScheme ? root.style.colorScheme === "dark" : system.matches; };
+  var name = function(){ button.setAttribute("aria-label", dark() ? "Switch to light mode" : "Switch to dark mode"); };
+  button.addEventListener("click", function(){
+    var next = dark() ? "light" : "dark", same = (next === "dark") === system.matches;
+    root.style.colorScheme = same ? "" : next;
+    try { if (same) localStorage.removeItem("${KEY}"); else localStorage.setItem("${KEY}", next); } catch (e) {}
+    name();
+  });
+  system.addEventListener("change", name);
+  name();
+  button.hidden = false;
+})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -54,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#content">Skip to content</a>
         {children}
         <SearchDialog />
-        <script dangerouslySetInnerHTML={{ __html: remember }} />
+        <script dangerouslySetInnerHTML={{ __html: toggle }} />
         {/* Docs only: runs the ARIA tabs demo. The library itself has no JavaScript. */}
         <script dangerouslySetInnerHTML={{ __html: tabsScript }} />
         {/* The script wrappers (@neonanomaly/native-elements), for the combobox and menu demos. */}

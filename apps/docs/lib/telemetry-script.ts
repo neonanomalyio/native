@@ -58,8 +58,9 @@ export const telemetryScript = `(function(){
     }
   }, true);
 
-  document.addEventListener('change', function(event){
-    if (event.target.matches('select[name="color-scheme"]')) track('color scheme changed', { scheme: event.target.value });
+  /* Bubble phase, so the button has already switched. */
+  document.addEventListener('click', function(event){
+    if (event.target.closest && event.target.closest('#color-scheme')) track('color scheme changed', { scheme: document.documentElement.style.colorScheme || 'system' });
   });
 
   /* The Test results and Browser support cards on component pages. */

@@ -3,6 +3,7 @@ import { comparisons } from "@/content/compare";
 import { examples } from "@/content/examples";
 import { guides } from "@/lib/guides";
 import { SiteFooter, SiteHeader, type Section } from "@/components/SiteHeader";
+import { icon } from "@/lib/icons";
 
 
 const sectionOf = (path: string): Section =>
@@ -111,7 +112,7 @@ export function Shell({ current, children }: { current: string; children: React.
               <a href={next.href}>
                 Next: {next.label}
                 <svg aria-hidden="true">
-                  <use href="/icons.svg#arrow-right" />
+                  <use href={icon("arrow-right")} />
                 </svg>
               </a>
             </nav>

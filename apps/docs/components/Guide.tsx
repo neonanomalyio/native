@@ -1,3 +1,5 @@
+import { icon } from "@/lib/icons";
+
 /** The parts the guides share: a page's contents list, a code block and a command to copy. */
 
 export function Contents({ items }: { items: readonly (readonly [id: string, label: string])[] }) {
@@ -29,7 +31,7 @@ export function Command({ children, label }: { children: string; label: string }
       <code>{children}</code>
       <button type="button" aria-label={`Copy ${label} command`} hidden>
         <svg aria-hidden="true">
-          <use href="/icons.svg#copy" />
+          <use href={icon("copy")} />
         </svg>
       </button>
     </pre>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { pageMeta } from "@/lib/site";
 import { themeEngine, themeScript } from "@/lib/theme";
+import { icon } from "@/lib/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "Themes",
@@ -311,7 +312,7 @@ export default function Themes() {
                     <code>npm install @neonanomaly/native</code>
                     <button type="button" aria-label="Copy install command" hidden>
                     <svg aria-hidden="true">
-                      <use href="/icons.svg#copy" />
+                      <use href={icon("copy")} />
                     </svg>
                   </button>
                   </pre>
@@ -324,7 +325,7 @@ export default function Themes() {
                     </code>
                     <button type="button" aria-label="Copy init command" hidden>
                     <svg aria-hidden="true">
-                      <use href="/icons.svg#copy" />
+                      <use href={icon("copy")} />
                     </svg>
                   </button>
                   </pre>
@@ -341,7 +342,7 @@ export default function Themes() {
                     <code>npm install @neonanomaly/native</code>
                     <button type="button" aria-label="Copy install command" hidden>
                     <svg aria-hidden="true">
-                      <use href="/icons.svg#copy" />
+                      <use href={icon("copy")} />
                     </svg>
                   </button>
                   </pre>
@@ -352,7 +353,7 @@ export default function Themes() {
                     <code id="theme-css" suppressHydrationWarning>{defaultCss}</code>
                     <button type="button" aria-label="Copy theme CSS" hidden>
                     <svg aria-hidden="true">
-                      <use href="/icons.svg#copy" />
+                      <use href={icon("copy")} />
                     </svg>
                   </button>
                   </pre>

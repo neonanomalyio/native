@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { comparisons, getComparison, nativeDialog } from "@/content/compare";
+import { icon } from "@/lib/icons";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +19,7 @@ function Tip({ id, label, text }: { id: string; label: string; text: string }) {
     <>
       {" "}
       <button type="button" aria-label={label} aria-describedby={id} {...invoker}>
-        <svg aria-hidden="true"><use href="/icons.svg#info" /></svg>
+        <svg aria-hidden="true"><use href={icon("info")} /></svg>
       </button>
       <span id={id} role="tooltip" {...hint}>{text}</span>
     </>

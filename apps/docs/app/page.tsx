@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { patterns } from "@/content/patterns";
+import { icon } from "@/lib/icons";
 
 const library = `import { Dialog, DialogTrigger, DialogContent,
   DialogHeader, DialogTitle, DialogFooter } from "@/ui/dialog"
@@ -87,7 +88,7 @@ export default function Home() {
                 <code>npm install @neonanomaly/native</code>
                 <button type="button" aria-label="Copy install command" hidden>
                   <svg aria-hidden="true">
-                    <use href="/icons.svg#copy" />
+                    <use href={icon("copy")} />
                   </svg>
                 </button>
               </pre>
@@ -179,7 +180,7 @@ export default function Home() {
             <a href="/components/">
               Browse all {patterns.length} components
               <svg aria-hidden="true">
-                <use href="/icons.svg#arrow-right" />
+                <use href={icon("arrow-right")} />
               </svg>
             </a>
           </p>

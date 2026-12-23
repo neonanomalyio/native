@@ -1,3 +1,5 @@
+import { icon } from "@/lib/icons";
+
 /**
  * Renders a live example and its source from the same string,
  * so what you see is exactly the markup you copy.
@@ -12,7 +14,7 @@ export function Example({ html, label, live = true }: { html: string; label: str
       {/* Shown by the copy script; without JavaScript the code is still selectable. */}
       <button type="button" aria-label={`Copy ${label} code`} hidden>
         <svg aria-hidden="true">
-          <use href="/icons.svg#copy" />
+          <use href={icon("copy")} />
         </svg>
       </button>
     </figure>
