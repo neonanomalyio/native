@@ -17,14 +17,16 @@
     font-size: var(--small);
 
     opacity: 0;
+    scale: 0.97;
     transition:
-      opacity var(--duration) ease-out,
+      opacity var(--duration) var(--ease-out),
+      scale var(--duration) var(--ease-out),
       overlay var(--duration) allow-discrete,
       display var(--duration) allow-discrete;
   }
-  [popover]:popover-open { opacity: 1; }
+  [popover]:popover-open { opacity: 1; scale: 1; }
   @starting-style {
-    [popover]:popover-open { opacity: 0; }
+    [popover]:popover-open { opacity: 0; scale: 0.97; }
   }
 
   /* Anchor the popover to the button that opened it, where supported. */
@@ -34,7 +36,10 @@
       inset: auto;
       position-area: block-end span-inline-end;
       position-try-fallbacks: flip-block, flip-inline;
+      /* It grows out of the corner that touches the button. */
+      transform-origin: top left;
     }
+    [popover]:dir(rtl) { transform-origin: top right; }
   }
 
   /* A list of links or buttons inside a popover reads as a menu. */
@@ -55,6 +60,7 @@
     color: var(--fg);
     font-weight: 400;
     text-decoration-line: none;
+    scale: none; /* Menu items don't move when pressed. */
   }
   [popover] > ul > li > :is(a, button):is(:hover, :focus-visible) {
     background: var(--surface);
@@ -77,6 +83,10 @@
   [role~="listbox"][popover] {
     max-block-size: min(20rem, 50dvh);
     overflow-y: auto;
+    scale: 1; /* Suggestions open while someone types: they only fade. */
+  }
+  @starting-style {
+    [role~="listbox"][popover]:popover-open { scale: 1; }
   }
   @supports (min-inline-size: anchor-size(inline)) {
     [role~="listbox"][popover] { min-inline-size: anchor-size(inline); }
@@ -114,6 +124,7 @@
       position-area: block-start;
       position-try-fallbacks: flip-block;
       margin: 0 0 var(--space);
+      transform-origin: bottom;
       overflow: visible;
       container-type: anchored;
     }
@@ -152,8 +163,19 @@
     display: none;
     align-items: center;
     gap: var(--space-lg);
+    /* It rises from the bottom edge, and leaves the same way. */
+    scale: 1;
+    translate: 0 100%;
+    transition:
+      opacity calc(var(--duration) * 2.5) ease,
+      translate calc(var(--duration) * 2.5) ease,
+      overlay calc(var(--duration) * 2.5) allow-discrete,
+      display calc(var(--duration) * 2.5) allow-discrete;
   }
-  [popover="manual"]:is([role~="status"], [role~="alert"]):popover-open { display: flex; }
+  [popover="manual"]:is([role~="status"], [role~="alert"]):popover-open { display: flex; translate: 0 0; }
+  @starting-style {
+    [popover="manual"]:is([role~="status"], [role~="alert"]):popover-open { scale: 1; translate: 0 100%; }
+  }
   /* Status toasts get an info edge, alerts a danger edge. */
   [popover="manual"]:is([role~="status"], [role~="alert"]) {
     background: var(--bg);

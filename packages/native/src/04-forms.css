@@ -38,7 +38,7 @@
     line-height: 1.6;
     padding: var(--space-2xs) var(--space);
     min-block-size: var(--control); /* 32px: above the 24px WCAG 2.5.8 minimum */
-    transition: border-color var(--duration) ease-out, outline-color var(--duration) ease-out;
+    transition: border-color var(--duration) ease, outline-color var(--duration) ease;
   }
 
   /*
@@ -184,6 +184,18 @@
   :is(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) ~ [role~="alert"] {
     display: block;
   }
+  /* The message fades in just below the field. It leaves at once, so a fixed field never looks wrong. */
+  :is(input, select, textarea, label:has(> input)) ~ [role~="alert"]:not([popover]) {
+    transition:
+      opacity var(--duration) var(--ease-out),
+      translate var(--duration) var(--ease-out);
+  }
+  @starting-style {
+    :is(input, select, textarea, label:has(> input)) ~ [role~="alert"]:not([popover]) {
+      opacity: 0;
+      translate: 0 calc(var(--space-xs) * -1);
+    }
+  }
   :has(> :is(:user-invalid, [aria-invalid="true"])) > label {
     color: var(--danger);
   }
@@ -224,7 +236,16 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    transition: background-color var(--duration) ease-out, border-color var(--duration) ease-out;
+    transition:
+      background-color var(--duration) ease,
+      border-color var(--duration) ease,
+      scale var(--duration) var(--ease-out);
+  }
+  /* A pressed button gives a little. Tabs switch in place, so they stay still. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(button, input:is([type="submit"], [type="reset"], [type="button"])):active:not(:disabled, [aria-disabled="true"], [role~="tab"]) {
+      scale: 0.97;
+    }
   }
   button:hover:not(:disabled),
   input:is([type="submit"], [type="reset"], [type="button"]):hover:not(:disabled) {
@@ -369,7 +390,10 @@
       no-repeat left center / 1.125rem 100%,
       var(--bg);
     cursor: pointer;
-    transition: background-position var(--duration) ease-out, background-color var(--duration) ease-out;
+    transition:
+      background-position var(--duration) var(--ease-in-out),
+      background-color var(--duration) ease,
+      border-color var(--duration) ease;
   }
   input[type="checkbox"][role~="switch"]:checked {
     border-color: var(--accent);
@@ -423,7 +447,7 @@
     flex: none;
     background: var(--muted);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
-    transition: rotate var(--duration) ease-out;
+    transition: rotate var(--duration) var(--ease-out);
   }
   button:is([aria-expanded="true"], :has(+ [popover]:popover-open))::after {
     rotate: 180deg;
