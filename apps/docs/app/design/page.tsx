@@ -18,8 +18,9 @@ export default function Design() {
 
       <p>
         Most <code>DESIGN.md</code> files describe a look for the agent to copy. native already has the
-        look, so this one covers the HTML: which element to use for what, how a page is put together,
-        and a list the agent checks its own work against.
+        look, so this one covers the HTML: accessible semantics first, because they drive the styles, then
+        which element to use for what, how a page is put together, and a list the agent checks its own
+        work against.
       </p>
       <p>
         It follows <a href="https://github.com/google-labs-code/design.md">Google’s DESIGN.md format</a>,

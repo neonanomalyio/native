@@ -14,6 +14,19 @@ So don't recreate a look. Choose the element that says what a thing is, and the 
 
 Setup: load `native.css` once, then `native-theme.css` if the project has one, then the project's own CSS.
 
+## Accessibility
+
+Accessibility drives the design here. native styles the same elements and attributes that screen readers announce, so correct semantics are what make a page look right.
+
+- Use the HTML element first. Add ARIA only for what HTML can't say, and don't repeat a role the element already has.
+- Keep ARIA true. Never add an attribute to get its look, and when a script changes a state, update the attribute with it.
+- Give every control a visible `<label>`. A placeholder isn't one. Use `aria-label` only where there is no visible text, like an icon button.
+- Name every dialog and scrolling region with `aria-labelledby`, and every `<nav>` with `aria-label` when there is more than one.
+- Give every image an `alt` that says what it shows, or `alt=""` if it's decoration.
+- Write the HTML in reading order. Tab follows it, so never use a `tabindex` above 0.
+- Don't rely on color alone. Say it in words too.
+- Don't add `role="menu"`, `role="tablist"` or `role="toolbar"` unless a script adds their arrow keys.
+
 ## Tokens
 
 Colors, type, spacing, corners and motion are CSS custom properties, and the stylesheet already applies them. You need them only when you write your own CSS. See https://native.neonanomaly.io/tokens/ or `node_modules/@neonanomaly/native/src/01-tokens.css`, then `native-theme.css` if the project has one. Never put a color or a size in the HTML.
@@ -105,11 +118,9 @@ Every component, with its full HTML: https://native.neonanomaly.io/llms-full.txt
 
 ## Do's and Don'ts
 
-- Do give every control a visible `<label>`. A placeholder isn't one.
 - Do keep one primary action per form, named for what it does: "Save changes", not "Submit".
 - Do say how to fix an error: "Enter a full email address."
 - Don't write `class` or `style`, unless the app has its own class system built on top of native. Then follow that system.
-- Don't add `role="menu"`, `role="tablist"` or `role="toolbar"` unless a script adds their arrow keys.
 - Don't install a component library for something in the table above.
 
 ## Example pages
@@ -126,7 +137,7 @@ Before you finish, read your HTML and confirm:
 
 1. There is no `class` or `style`, unless the app has its own class system built on top of native.
 2. There is one `h1`, and no heading level is skipped.
-3. Every input has a `<label>`, and every icon button has an `aria-label`.
+3. Every control has a name, every image has an `alt`, and every ARIA attribute is true.
 4. Every button that shouldn't submit has `type="button"`.
 5. Every dialog has a name and a visible way to close it.
 6. Everything works with the keyboard alone, in light and dark.
