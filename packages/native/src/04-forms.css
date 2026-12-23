@@ -248,7 +248,7 @@
   [role~="alertdialog"] :is(button, input[type="submit"]):default {
     background: var(--danger);
     border-color: var(--danger);
-    color: oklch(1 0 0);
+    color: light-dark(oklch(1 0 0), oklch(0.145 0 0)); /* --danger is a light red in dark mode */
   }
   [role~="alertdialog"] :is(button, input[type="submit"]):default:hover:not(:disabled) {
     background: color-mix(in oklch, var(--danger) 85%, black);
