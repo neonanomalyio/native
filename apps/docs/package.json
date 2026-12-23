@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "pnpm --filter @neonanomaly/native build && pnpm --filter examples build && node -e \"const fs=require('fs');fs.copyFileSync('node_modules/@neonanomaly/native/dist/native.css','public/native.css');fs.mkdirSync('public/fonts',{recursive:true});fs.copyFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','public/fonts/inter-latin-wght-normal.woff2');fs.cpSync('node_modules/@neonanomaly/native-elements/src','public/elements',{recursive:true})\"",
     "build": "next build",
+    "postbuild": "pagefind --site out --glob \"*/**/*.html\" --root-selector \"#content\" --exclude-selectors \"nav, figure > div, details, [aria-labelledby='not-found']\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "pagefind": "^1.6.0",
     "typescript": "^5",
     "web-features": "^3.51.0"
   }

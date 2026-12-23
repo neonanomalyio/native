@@ -15,7 +15,7 @@
   /* Copied one by one. Where one holds another, only the outer one is copied. */
   const parts = ["#content", "body > footer"]
     .map((area) => `${area} :is(h1, h2, h3, p, pre, dialog, figure button, form button, label, a, figcaption, samp, li:not(:has(*)))`)
-    .join() + ", body > a, body > header :is(a, label)";
+    .join() + ", body > a, body > header :is(a, button, label)";
 
   /* Page furniture: the copies, the outline and the tag label, inside a stage that never widens the page. */
   const make = (name, css, ns = "http://www.w3.org/1999/xhtml") => {
@@ -316,7 +316,7 @@
   };
   let tabbing = false;
   addEventListener("keydown", (event) => { tabbing = event.key === "Tab"; });
-  addEventListener("focusin", (event) => { if (tabbing) look(event.target.closest("dialog:modal") ? null : event.target); });
+  addEventListener("focusin", (event) => { if (event.target.closest("dialog:modal")) look(null); else if (tabbing) look(event.target); });
   addEventListener("focusout", (event) => { if (!event.relatedTarget) look(null); });
   /* Clicking the hint does what it says: focus moves on to the next control. */
   const hint = document.querySelector("#content kbd").parentElement;

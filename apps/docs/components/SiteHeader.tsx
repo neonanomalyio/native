@@ -9,6 +9,9 @@ const links = [
   { href: "/themes/", label: "Themes", section: "themes" },
 ] as const;
 
+// Invoker attributes, spread because React's types don't have them yet.
+const openSearch = { commandfor: "site-search", command: "show-modal" };
+
 export type Section = (typeof links)[number]["section"];
 
 /**
@@ -37,6 +40,13 @@ export function SiteHeader({ section, current, xray = false }: { section?: Secti
         </ul>
       </nav>
       <div>
+        {/* Opens the search dialog in the layout. Ships hidden; /search.js shows it. */}
+        <button type="button" {...openSearch} aria-keyshortcuts="Meta+K Control+K" hidden>
+          <svg aria-hidden="true">
+            <use href="/icons.svg#magnifying-glass" />
+          </svg>
+          Search <kbd aria-hidden="true" suppressHydrationWarning>⌘K</kbd>
+        </button>
         {xray ? (
           <label hidden>
             <input id="xray" type="checkbox" role="switch" defaultChecked /> X-ray
