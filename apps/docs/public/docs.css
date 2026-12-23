@@ -208,7 +208,7 @@
       /* Wide: the details is held open and its summary goes away. */
       @supports selector(::details-content) {
         > aside summary { display: none; }
-        > aside details::details-content { block-size: auto; content-visibility: visible; overflow: visible; }
+        > aside details::details-content { block-size: auto; opacity: 1; content-visibility: visible; overflow: visible; }
         > aside details > summary + h2 { margin-block-start: 0; }
       }
       /*
