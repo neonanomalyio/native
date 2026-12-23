@@ -263,8 +263,8 @@
     border-color: var(--accent);
     color: var(--accent-fg);
   }
-  :is(button, input[type="submit"]):default:hover:not(:disabled) {
-    background: color-mix(in oklch, var(--accent) 85%, var(--bg));
+  :is(button, input[type="submit"]):default:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in oklch, var(--accent) 85%, var(--accent-hover));
   }
 
   /* Danger: the default button of an alert dialog confirms something serious. */

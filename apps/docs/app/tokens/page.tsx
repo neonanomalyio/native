@@ -69,6 +69,7 @@ const groups: { id: string; title: string; intro: string; rows: [name: string, u
       ["--link", "Links"],
       ["--accent", "Primary buttons"],
       ["--accent-fg", "Text on the accent"],
+      ["--accent-hover", "What a primary button mixes toward on hover"],
       ["--danger", "Errors and destructive buttons"],
       ["--warning", "Meters past their limit"],
       ["--success", "Meters in their good range"],
