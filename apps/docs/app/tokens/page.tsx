@@ -1,14 +1,11 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
 import { Contents, Code } from "@/components/Guide";
+import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 import { token, tokens } from "@/lib/tokens";
 
-export const metadata: Metadata = pageMeta({
-  title: "Tokens",
-  description: "Every custom property in native: colors, type, spacing, sizes, radius and motion, and how to override them.",
-  path: "/tokens/",
-});
+export const metadata: Metadata = pageMeta("/tokens/", pageSeo.tokens);
 
 const groups: { id: string; title: string; intro: string; rows: [name: string, use: string][] }[] = [
   {

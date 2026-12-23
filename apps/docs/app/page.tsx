@@ -1,6 +1,14 @@
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { patterns } from "@/content/patterns";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageSeo } from "@/content/seo";
 import { asset, icon } from "@/lib/asset";
+import { pageMeta, site } from "@/lib/site";
+
+export const metadata: Metadata = pageMeta("/", pageSeo.home);
+
+const author = { "@type": "Organization", name: site.author.name, url: site.author.url };
 
 const library = `import { Dialog, DialogTrigger, DialogContent,
   DialogHeader, DialogTitle, DialogFooter } from "@/ui/dialog"
@@ -212,6 +220,24 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
+      <JsonLd
+        data={{
+          "@graph": [
+            { "@type": "WebSite", name: site.name, url: `${site.url}/`, description: site.description, publisher: author },
+            {
+              "@type": "SoftwareSourceCode",
+              name: site.name,
+              description: site.description,
+              url: `${site.url}/`,
+              codeRepository: site.github,
+              sameAs: site.npm,
+              programmingLanguage: "CSS",
+              license: "https://opensource.org/license/mit",
+              author,
+            },
+          ],
+        }}
+      />
       {/* Home page only: the liquid x-ray. The library itself has no JavaScript. */}
       <script type="module" src={asset("/xray.js")} />
     </>

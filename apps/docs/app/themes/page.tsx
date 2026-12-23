@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
+import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 import { themeEngine, themeScript } from "@/lib/theme";
 import { icon } from "@/lib/asset";
 
-export const metadata: Metadata = pageMeta({
-  title: "Themes",
-  description: "Build a native theme: pick your brand color, a base tint, radius, density and font, see every component change, then copy the CSS or share the theme hash.",
-  path: "/themes/",
-});
+export const metadata: Metadata = pageMeta("/themes/", pageSeo.themes);
 
 const E = themeEngine();
 const defaults = E.fallback;
@@ -66,6 +64,7 @@ export default function Themes() {
   return (
     <>
       <SiteHeader section="themes" current="/themes/" />
+      <Breadcrumbs trail={[["Themes", "/themes/"]]} />
       <main id="content" tabIndex={-1}>
         <section aria-labelledby="themes-title">
           <h1 id="themes-title">Your brand, native.</h1>

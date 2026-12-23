@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/themes/",
+    "/components/",
     ...guides.map((g) => g.href),
     ...patterns.map((p) => `/components/${p.slug}/`),
     ...examples.map((e) => `/examples/${e.slug}/`),

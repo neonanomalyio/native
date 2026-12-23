@@ -3,13 +3,26 @@ import { comparisons } from "@/content/compare";
 import { examples } from "@/content/examples";
 import { guides } from "@/lib/guides";
 import { SiteFooter, SiteHeader, type Section } from "@/components/SiteHeader";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { icon } from "@/lib/asset";
-
 
 const sectionOf = (path: string): Section =>
   path.startsWith("/components/") ? "components"
   : path.startsWith("/examples/") ? "examples"
   : "docs";
+
+/** The page's place in the site, for search results. Examples and comparisons have no index page to name. */
+function trail(path: string): [name: string, path: string][] {
+  const [, section, slug] = path.split("/");
+  const pattern = patternsByGroup().flatMap((g) => g.items).find((p) => p.slug === slug);
+  if (section === "components" && pattern) return [["Components", "/components/"], [pattern.title, path]];
+  if (section === "components") return [["Components", path]];
+  const example = examples.find((e) => e.slug === slug);
+  if (section === "examples" && example) return [[`${example.title} example`, path]];
+  const comparison = comparisons.find((c) => c.slug === slug);
+  if (section === "compare" && comparison) return [[`native vs ${comparison.name}`, path]];
+  return [[guides.find((g) => g.href === path)?.label ?? path, path]];
+}
 
 /**
  * The docs' shell: the site header, then a sidebar that stays put beside the page. On narrow
@@ -27,6 +40,7 @@ export function Shell({ current, children }: { current: string; children: React.
   return (
     <>
       <SiteHeader section={section} current={current} />
+      <Breadcrumbs trail={trail(current)} />
       <div>
         <aside>
           <nav aria-label="Docs">

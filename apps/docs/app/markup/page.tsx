@@ -2,13 +2,10 @@ import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
 import { Contents } from "@/components/Guide";
 import { getPattern } from "@/content/patterns";
+import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({
-  title: "Markup",
-  description: "What to write for each look in native: buttons, states and layouts all come from real HTML and ARIA, never from a class.",
-  path: "/markup/",
-});
+export const metadata: Metadata = pageMeta("/markup/", pageSeo.markup);
 
 /* [what you want, what you write, the component page that shows it, a note] */
 type Row = [want: string, write: string, slug: string, note?: string];

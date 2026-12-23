@@ -1049,3 +1049,35 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
   :is(td, summary) > data[value="unsupported"] { --tone: var(--danger); }
   td > data[value] + small { margin-inline-start: var(--space); color: var(--muted); }
 }
+
+/*
+ * Touch: links that stand on their own get a 44px tap area. Where a taller link would push
+ * the page around, an invisible box around it takes the tap instead. Links inside a
+ * sentence keep their size.
+ */
+@layer docs {
+  @media (pointer: coarse) {
+    body > header {
+      padding-block-end: var(--space);
+      > a, > div > button { position: relative; }
+      > a::after { content: ""; position: absolute; inset: -0.5rem; }
+      > div > button::after { content: ""; position: absolute; inset: calc((var(--control) - 2.75rem) / 2) calc(var(--space) / -2); }
+      > div > a { min-block-size: 2.75rem; }
+      > div > label:not([hidden]) { min-block-size: 2.75rem; }
+      nav a { display: flex; align-items: center; min-block-size: 2.75rem; }
+    }
+    body > div > aside a { display: flex; align-items: center; min-block-size: 2.75rem; }
+    body > div > aside summary { min-block-size: 2.75rem; }
+    body > div > main > nav a { min-block-size: 2.75rem; }
+    body > div > main > nav[aria-label="On this page"] a { display: inline-flex; align-items: center; }
+    table[aria-labelledby^="group-"] tbody th { position: relative; }
+    table[aria-labelledby^="group-"] tbody th > a::after { content: ""; position: absolute; inset: 0; }
+    main > figure > figcaption > a { display: inline-block; padding-block: 0.75rem; }
+    main > section[aria-labelledby^="src-"] > h3 > a { display: inline-block; padding-block: 0.875rem; }
+    footer:has(> nav[aria-label="Footer"]) {
+      > a:last-of-type { padding-block: var(--space-xs); }
+      ul { row-gap: 0; }
+      ul a, > div > a { display: flex; align-items: center; min-block-size: 2.75rem; }
+    }
+  }
+}

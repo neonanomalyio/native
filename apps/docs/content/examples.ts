@@ -13,6 +13,8 @@ export type Example = {
   how: string[];
   /** Files shown on the page, relative to /examples/<slug>/. The first is the main one. */
   sources: ExampleSource[];
+  /** Slugs of the components it shows best. Their pages link here. */
+  uses: string[];
   /** Frame height in CSS pixels. */
   height: number;
 };
@@ -31,6 +33,7 @@ export const examples: Example[] = [
       { file: "App.tsx", lang: "tsx" },
       { file: "render.tsx", lang: "tsx" },
     ],
+    uses: ["dialog", "accordion", "progress-and-meter"],
     height: 720,
   },
   {
@@ -48,6 +51,7 @@ export const examples: Example[] = [
       { file: "app/actions.ts", lang: "ts" },
       { file: "app/layout.tsx", lang: "tsx" },
     ],
+    uses: ["table", "select", "validation"],
     height: 1000,
   },
   {
@@ -63,6 +67,7 @@ export const examples: Example[] = [
       { file: "post.md", lang: "markdown" },
       { file: "render.mjs", lang: "js" },
     ],
+    uses: ["typography", "code", "table"],
     height: 840,
   },
   {
@@ -75,6 +80,7 @@ export const examples: Example[] = [
       "The only change for the demo is wrapping it in main.",
     ],
     sources: [{ file: "post.html", lang: "html" }],
+    uses: ["quotes", "media", "typography"],
     height: 900,
   },
   {
@@ -87,6 +93,7 @@ export const examples: Example[] = [
       "native draws the error state from those two attributes. Run it yourself with node examples/server-form/server.mjs.",
     ],
     sources: [{ file: "server.mjs", lang: "js" }],
+    uses: ["validation", "text-fields", "textarea", "fieldset"],
     height: 820,
   },
 ];

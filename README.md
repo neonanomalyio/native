@@ -98,6 +98,7 @@ pnpm build   # library + static docs in apps/docs/out
 pnpm check   # no classes, styles or stray data-*; W3C validator
 pnpm audit:a11y   # axe, tab order, ARIA tree and reduced motion for every component (after a build)
 pnpm graphics     # the pictures in this README (after a build; needs ffmpeg)
+pnpm social-cards # the pictures shown when a docs link is shared (after a build)
 ```
 
 ## Principles

@@ -1,14 +1,14 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
+import { Fragment } from "react";
+import { comparisons } from "@/content/compare";
+import { examples } from "@/content/examples";
 import { Example } from "@/components/Example";
 import { Code, Command } from "@/components/Guide";
+import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({
-  title: "Getting started",
-  description: "Add one stylesheet and write plain HTML. Install native from npm or link the CSS file directly.",
-  path: "/getting-started/",
-});
+export const metadata: Metadata = pageMeta("/getting-started/", pageSeo.gettingStarted);
 
 const page = `<!doctype html>
 <html lang="en">
@@ -78,6 +78,26 @@ export default function GettingStarted() {
       <p>
         Or pick colors, corners and a font in the <a href="/themes/">theme builder</a>, which gives you
         one command to run. <a href="/customizing/">Customizing</a> covers everything else.
+      </p>
+
+      <h2 id="see-it">See it on real pages</h2>
+      <p>The same stylesheet on pages made five different ways:</p>
+      <ul>
+        {examples.map((e) => (
+          <li key={e.slug}>
+            <a href={`/examples/${e.slug}/`}>{e.title}</a>: {e.summary}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Using a component library today? See how native compares with{" "}
+        {comparisons.map((c, i) => (
+          <Fragment key={c.slug}>
+            {i > 0 && (i === comparisons.length - 1 ? " and " : ", ")}
+            <a href={`/compare/${c.slug}/`}>{c.name}</a>
+          </Fragment>
+        ))}
+        .
       </p>
 
       <h2 id="agents">Working with a coding agent?</h2>

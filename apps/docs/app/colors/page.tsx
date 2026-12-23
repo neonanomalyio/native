@@ -1,14 +1,11 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
 import { Chip, Contents } from "@/components/Guide";
+import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 import { contrast, schemes, toHex } from "@/lib/tokens";
 
-export const metadata: Metadata = pageMeta({
-  title: "Colors",
-  description: "native's color roles, status colors and neutral palette, in light and dark mode, with their contrast ratios.",
-  path: "/colors/",
-});
+export const metadata: Metadata = pageMeta("/colors/", pageSeo.colors);
 
 /* What native paints with. Values come from the library source, see lib/tokens.ts. */
 const roles: [name: string, use: string][] = [
