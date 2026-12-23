@@ -135,67 +135,6 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   body > main > section > p { max-inline-size: 40rem; }
   body > main > section > p { color: var(--muted); font-size: 1.125rem; }
 
-  /* Hero */
-  body > main > section[aria-labelledby="hero"] {
-    padding-block: 7rem 5rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2xl);
-  }
-  body > main > section[aria-labelledby="hero"] h1 {
-    font-size: clamp(2.5rem, 7vw, 4.5rem);
-    letter-spacing: -0.045em;
-    line-height: 1.05;
-    max-inline-size: 14ch;
-    margin-inline: auto;
-  }
-  /* Wide screens: headline left, install + calls to action right, the headline
-     sized to match their height. */
-  @media (min-width: 64rem) {
-    body > main > section[aria-labelledby="hero"] {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 3rem;
-      text-align: start;
-    }
-    body > main > section[aria-labelledby="hero"] h1 {
-      margin: 0;
-      max-inline-size: none;
-      font-size: clamp(4.5rem, 8vw, 6.5rem);
-      line-height: 0.9;
-      letter-spacing: -0.055em;
-      white-space: nowrap;
-    }
-    body > main > section[aria-labelledby="hero"] > div { inline-size: 22rem; }
-  }
-
-  /* Install snippet with the calls to action under it, both one width. */
-  body > main > section[aria-labelledby="hero"] > div {
-    display: grid;
-    gap: var(--space-md);
-  }
-  body > main > section[aria-labelledby="hero"] > div > pre {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    margin: 0;
-    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
-    user-select: all;
-  }
-  body > main > section[aria-labelledby="hero"] > div > pre > code { user-select: all; }
-  body > main > section[aria-labelledby="hero"] > div > pre > button {
-    margin-inline-start: auto;
-    user-select: none;
-  }
-  body > main > section[aria-labelledby="hero"] > div > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  body > main > section[aria-labelledby="hero"] > div > div > a { justify-content: center; }
-
   /* Calls to action: links styled like native's buttons. The first is the primary one. */
   body > main > section div:has(> a) {
     display: flex;
@@ -222,129 +161,6 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
     color: var(--accent-fg);
   }
   body > main > section div > a:first-child:hover { background: color-mix(in oklch, var(--accent) 88%, var(--bg)); }
-
-  /* Numbers: four cards. Each one rises in as it scrolls into view, and wears the
-     brand's focus ring on hover. Motion is skipped for people who ask for less. */
-  body > main > section > dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: var(--space-lg);
-    margin: 0;
-  }
-  body > main > section > dl > div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: var(--space-md);
-    padding: var(--space-2xl);
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) * 2);
-    background:
-      radial-gradient(120% 90% at 0% 0%, color-mix(in oklch, var(--fg) 5%, transparent), transparent 60%),
-      var(--bg);
-    outline: 2px solid transparent;
-    outline-offset: 0;
-    transition: outline-color 0.2s, outline-offset 0.2s, translate 0.2s;
-  }
-  body > main > section > dl > div:hover {
-    outline-color: var(--fg);
-    outline-offset: 4px;
-    translate: 0 -2px;
-  }
-  body > main > section > dl dd {
-    margin: 0;
-    font-size: clamp(3rem, 6vw, 4.25rem);
-    font-weight: 600;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  body > main > section > dl dt { color: var(--muted); font-size: var(--small); font-weight: 400; }
-
-  /* The label is the hint's invoker; it stretches over the whole card, so the
-     card itself is the hover and click target. */
-  body > main > section > dl > div { position: relative; }
-  body > main > section > dl dt > button {
-    all: unset;
-    cursor: help;
-    color: inherit;
-    font: inherit;
-  }
-  body > main > section > dl dt > button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-  body > main > section > dl > div:has(:focus-visible) { outline-color: var(--fg); outline-offset: 4px; }
-  body > main > section > dl [popover="hint"] {
-    max-inline-size: 20rem;
-    padding: var(--space-md) var(--space-lg);
-    line-height: 1.5;
-    text-align: start;
-  }
-  @supports (position-area: block-start) {
-    body > main > section > dl [popover="hint"] {
-      position-area: block-end span-inline-end;
-      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
-      margin: var(--space) 0 0;
-    }
-    body > main > section > dl [popover="hint"]::after { content: none; }
-    body > main > section > dl > div:last-child [popover="hint"] { position-area: block-end span-inline-start; }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      body > main > section > dl > div {
-        animation: stat-rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 80%;
-      }
-      body > main > section > dl > div:nth-child(2) { animation-range: entry 8% entry 88%; }
-      body > main > section > dl > div:nth-child(3) { animation-range: entry 16% entry 96%; }
-      body > main > section > dl > div:nth-child(4) { animation-range: entry 24% entry 100%; }
-    }
-  }
-  body > main > section:has(> dl) { padding-block: 0 1rem; }
-
-
-  /* The source spans the full width; on wide screens the live form floats over
-     its right side, bobbing gently (still for people who ask for less motion). */
-  body > main > section > figure > [role="group"] {
-    padding: var(--space-2xl);
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) * 2);
-    background: var(--bg);
-  }
-  /* The copy button needs the overlapping layout below; on small screens the source is selectable as is. */
-  body > main > section > figure > button { display: none; border: 1px solid var(--border); }
-  body > main > section > figure > pre {
-    margin: 0;
-    padding: var(--space-2xl);
-    border-radius: calc(var(--radius) * 2);
-  }
-  @media (min-width: 56rem) {
-    body > main > section > figure {
-      display: grid;
-      grid-template: 1fr / 1fr;
-      align-items: center;
-    }
-    body > main > section > figure > * { grid-area: 1 / 1; }
-    body > main > section > figure > pre { padding-block: 3rem; }
-    body > main > section > figure > button:not([hidden]) { display: inline-flex; }
-    body > main > section > figure > button { justify-self: end; align-self: start; margin: var(--space-sm); z-index: 2; }
-    body > main > section > figure > [role="group"] {
-      z-index: 1;
-      justify-self: end;
-      inline-size: min(24rem, 45%);
-      margin-inline-end: 3rem;
-      box-shadow:
-        0 1px 2px color-mix(in oklch, black 8%, transparent),
-        0 24px 48px -12px color-mix(in oklch, black 22%, transparent);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      body > main > section > figure > [role="group"] {
-        animation: float 6s ease-in-out infinite;
-      }
-    }
-  }
-
-  /* Footer on a marketing page. */
 }
 
 @layer docs {
@@ -610,14 +426,330 @@ body > header nav a[aria-current] { color: var(--fg); font-weight: 600; }
   #use-theme pre > button { margin-inline-start: auto; flex: none; }
 }
 
-@keyframes stat-rise {
-  from { opacity: 0; translate: 0 1.5rem; scale: 0.96; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
-}
+/*
+ * Home page (Figma: "Redesign B / Unslopped"). Scoped by the hero, so nothing
+ * here reaches another page.
+ */
+@layer docs {
+  body:has(> main > section[aria-labelledby="hero"]) {
+    --column: 70rem;
+    --gutter: max(var(--space-xl), (100% - var(--column)) / 2);
+    /* Source on this page is one color; the design reads as a diff, not an editor. */
+    --code-tag: currentColor;
+    --code-attr: currentColor;
+    --code-string: currentColor;
+    --code-keyword: currentColor;
+    --code-number: currentColor;
 
-@keyframes float {
-  0%, 100% { translate: 0 -6px; rotate: -0.4deg; }
-  50% { translate: 0 6px; rotate: 0.4deg; }
+    /* Header: the page's own column, no rule under it. */
+    > header {
+      z-index: 2;
+      gap: var(--space-3xl);
+      padding: var(--space-lg) var(--gutter);
+      border: 0;
+
+      > a { margin-inline-end: 0; }
+      > nav { margin-inline-end: auto; }
+      nav ul { gap: var(--space-2xl); }
+      nav a { color: var(--muted); font-size: var(--small); font-weight: 500; text-decoration: none; }
+      nav a:hover { color: var(--fg); }
+      > div { display: flex; align-items: center; gap: var(--space-xl); color: var(--muted); }
+      > div > a { display: inline-flex; align-items: center; gap: var(--space); color: inherit; font-size: var(--small); font-weight: 500; text-decoration: none; }
+      > div > a:hover { color: var(--fg); }
+      > div > small { font-family: var(--mono); font-size: 0.75rem; }
+      > div > label[hidden] { display: none; }
+      > div > label:not([hidden]) { display: inline-flex; align-items: center; gap: var(--space); margin: 0; color: var(--fg); }
+    }
+    @media (max-width: 40rem) {
+      > header { row-gap: var(--space-xs); }
+      > header > div > small { display: none; }
+    }
+
+    > main > section {
+      max-inline-size: var(--column);
+      padding-block: clamp(5rem, 10vw, 9rem) 0;
+    }
+    > main > section:last-child { padding-block-end: clamp(5rem, 10vw, 9rem); }
+    > main > section > h2 {
+      margin-block-end: 2.5rem;
+      font-size: clamp(1.875rem, 4vw, 2.75rem);
+      line-height: 1.14;
+    }
+    > footer { margin-block-start: 0; }
+
+    /* An inspector's label: a small dark chip that names what it points at. */
+    figure > p,
+    article > p {
+      color-scheme: dark;
+      display: flex;
+      gap: var(--space);
+      inline-size: fit-content;
+      padding: 0.3125rem var(--space);
+      border-radius: 0.375rem;
+      background: var(--bg);
+      color: var(--muted);
+      font: 0.6875rem / 1.4 var(--mono);
+      white-space: nowrap;
+      box-shadow: 0 0 0 1px var(--border), 0 4px 12px rgb(0 0 0 / 0.15);
+    }
+    :is(figure, article) > p > code { padding: 0; background: none; color: var(--fg); font-size: inherit; }
+
+    /* Hero */
+    section[aria-labelledby="hero"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4rem;
+      align-items: center;
+      padding-block-start: clamp(3rem, 8vw, 7rem);
+
+      @media (min-width: 64rem) { grid-template-columns: minmax(0, 1fr) 31.25rem; }
+
+      > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; justify-items: start; }
+      > div > * { margin: 0; }
+      > div > p:first-child { display: flex; align-items: center; gap: var(--space); color: var(--muted); font: 0.75rem / 1.4 var(--mono); }
+      /* Touch screens have no Tab key. */
+      @media (hover: none) and (pointer: coarse) { > div > p:first-child { display: none; } }
+      kbd {
+        padding: 0.125rem var(--space) var(--space-xs);
+        border: 1px solid var(--border-strong);
+        border-block-end-width: 3px;
+        border-radius: 0.375rem;
+        background: var(--bg);
+        color: var(--fg);
+        font-size: inherit;
+      }
+      h1 { font-size: clamp(3.5rem, 8.2vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.046em; }
+      /* "finished." wears native's focus ring. */
+      h1 > mark {
+        display: block;
+        inline-size: fit-content;
+        margin-block-start: 0.19em;
+        padding: 0.02em 0.23em 0.135em 0.19em;
+        border: max(3px, 0.0385em) solid var(--muted);
+        border-radius: 0.27em;
+        background: none;
+        color: inherit;
+      }
+      > div > p:nth-child(3) { max-inline-size: 31.25rem; font-size: 1.125rem; line-height: 1.556; }
+
+      /* Install and the call to action, one row at one height. */
+      > div > div { display: flex; flex-wrap: wrap; gap: var(--space); max-inline-size: 100%; }
+      pre {
+        display: flex;
+        align-items: center;
+        gap: var(--space);
+        inline-size: 22.5rem;
+        max-inline-size: 100%;
+        block-size: 2.75rem;
+        margin: 0;
+        padding: 0 var(--space-sm) 0 var(--space-xl);
+        border-radius: 0.5rem;
+        font-size: 0.8125rem;
+      }
+      pre::before { content: "$" / ""; color: var(--muted); }
+      pre > code { font-size: inherit; user-select: all; }
+      pre > button { margin-inline-start: auto; }
+      > div > div > p { margin: 0; }
+      > div > div a {
+        display: inline-flex;
+        align-items: center;
+        block-size: 2.75rem;
+        padding-inline: 0.875rem;
+        border-radius: var(--radius);
+        background: var(--accent);
+        color: var(--accent-fg);
+        font-size: var(--small);
+        font-weight: 500;
+        text-decoration: none;
+      }
+      > div > div a:hover { background: color-mix(in oklch, var(--accent) 88%, var(--bg)); }
+    }
+
+    /* A browser window with a real dialog in it, inspected. */
+    section[aria-labelledby="hero"] > figure {
+      --edge: #6fa8dc;
+      display: grid;
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+      gap: 0;
+      block-size: 26.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+      background: var(--surface);
+      box-shadow: 0 24px 48px -8px rgb(0 0 0 / 0.08);
+      position: relative;
+      overflow: clip;
+
+      /* The address bar; its three window dots are drawn. */
+      > samp {
+        display: flex;
+        padding: var(--space-lg) 0.875rem var(--space-lg) 4rem;
+        border-block-end: 1px solid var(--border);
+        background:
+          radial-gradient(circle at 1.1875rem 50%, var(--border) 5px, transparent 5.5px),
+          radial-gradient(circle at 2.1875rem 50%, var(--border) 5px, transparent 5.5px),
+          radial-gradient(circle at 3.1875rem 50%, var(--border) 5px, transparent 5.5px),
+          var(--bg);
+        color: var(--muted);
+        font-size: 0.6875rem;
+        line-height: 1.4;
+      }
+      > samp > span { flex: 1; padding: var(--space-xs) 0.625rem; border-radius: 0.375rem; background: var(--surface); }
+
+      > button { grid-area: 2 / 1; place-self: center; }
+      /* Covered by the dialog until it closes, so out of the tab order too. */
+      &:has(> dialog[open]:not(:modal)) > button { visibility: hidden; }
+      > dialog:not(:modal) {
+        position: relative;
+        grid-area: 2 / 1;
+        place-self: center;
+        inline-size: min(20rem, 100% - 2rem);
+        margin: 0;
+        padding: 1.25rem;
+        overflow: visible;
+      }
+      /* The inspector's tint, over the dialog and just past its edge. */
+      > dialog:not(:modal)::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border: 1.5px dashed color-mix(in srgb, var(--edge) 90%, transparent);
+        border-radius: 0.75rem;
+        background: color-mix(in srgb, var(--edge) 12%, transparent);
+        pointer-events: none;
+      }
+      > dialog h2 { font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.015em; }
+      > dialog p { margin-block-end: var(--space-xl); font-size: var(--small); line-height: 1.43; }
+      > dialog footer { margin: 0; }
+      > dialog footer button { block-size: 2.25rem; padding-inline: 0.875rem; }
+      > dialog + p, > dialog + p + p { grid-area: 2 / 1; align-self: center; justify-self: center; z-index: 1; }
+      > dialog + p { translate: calc(-10rem - 4px + 50%) -6.625rem; }
+      > dialog + p + p { translate: calc(11rem - 50%) 6.625rem; }
+      /* The labels only make sense while the dialog sits in the page. */
+      > :is(dialog:not([open]), dialog:modal) ~ p { display: none; }
+      > figcaption {
+        grid-area: 2 / 1;
+        align-self: end;
+        margin: 0;
+        padding: 0 var(--space-2xl) var(--space-2xl);
+        font: 0.6875rem / 1.6 var(--mono);
+        white-space: pre-line;
+      }
+    }
+
+    /* The diff: two panes, the old way struck through (it is a <del>). */
+    section[aria-labelledby="diff"] {
+      > div {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr));
+        border: 1px solid var(--border);
+        border-radius: 0.875rem;
+        overflow: clip;
+      }
+      > div > div { min-inline-size: 0; box-shadow: 0 0 0 1px var(--border); }
+      > div > div:first-child { background: var(--surface); }
+      h3 {
+        display: flex;
+        gap: 0.625rem;
+        margin: 0;
+        padding: 0.875rem var(--space-2xl);
+        border-block-end: 1px solid var(--border);
+        font-size: var(--small);
+        font-weight: 500;
+        line-height: 1.43;
+        letter-spacing: 0;
+      }
+      h3::before { font-family: var(--mono); font-weight: 400; }
+      > div > div:first-child > h3::before { content: "−" / ""; color: var(--danger); }
+      > div > div:last-child > h3::before { content: "+" / ""; color: var(--success); }
+      pre { margin: 0; padding: 1.25rem var(--space-2xl) var(--space-2xl); border: 0; border-radius: 0; background: none; font-size: 0.8125rem; }
+      pre > code { font-size: inherit; }
+      del { background: none; color: var(--muted); }
+      > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space) var(--space-2xl);
+        margin: 2.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font: 0.8125rem / 1.5 var(--mono);
+      }
+    }
+
+    /* The numbers, as one sentence. */
+    section[aria-label="native in numbers"] > p {
+      max-inline-size: none;
+      margin: 0;
+      font-size: clamp(1.875rem, 4vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.27;
+      letter-spacing: -0.03em;
+    }
+    section[aria-label="native in numbers"] strong { color: var(--fg); font-weight: inherit; }
+
+    /* Elements: each one links to its page. */
+    section[aria-labelledby="elements"] {
+      > ul { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+      > ul a {
+        display: flex;
+        align-items: center;
+        block-size: 2.5rem;
+        padding-inline: 0.875rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background: var(--surface);
+        text-decoration: none;
+      }
+      > ul code { padding: 0; background: none; font-size: 1rem; }
+      > ul a:is(:hover, :focus-visible),
+      /* One wears the ring at rest, to show what the others do. */
+      > ul:not(:hover, :focus-within) > li:nth-child(4) > a { border-color: var(--fg); outline: 1px solid var(--fg); outline-offset: 0; background: var(--bg); }
+      > p { margin: 2.5rem 0 0; font-size: var(--small); font-weight: 500; }
+      > p > a { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--fg); text-decoration: none; }
+      > p > a:hover { text-decoration: underline; }
+    }
+
+    /* Themes: each card sets the tokens its init command writes. */
+    section[aria-labelledby="brand"] > ul {
+      grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+      margin: 0;
+
+      > li { font-family: var(--font); }
+      > li > article { display: grid; align-content: start; justify-items: start; gap: var(--space-xl); padding: 1.25rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+      > li > article > * { margin: 0; }
+      form { gap: var(--space-xl); }
+      form > button { align-self: start; padding-inline: 0.875rem; }
+      /* Every button gets the tallest one's room, so the rows below line up. */
+      form > button { margin-block: calc((2.5rem - var(--control)) / 2); }
+      pre { padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 0.6875rem; white-space: pre-wrap; }
+      pre > code { font-size: inherit; line-height: 1.45; }
+
+      > li:nth-child(1) {
+        --accent: light-dark(oklch(0.546 0.215 262.9), oklch(0.72 0.215 262.9));
+        --accent-fg: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+        --control: 2.25rem;
+      }
+      > li:nth-child(2) {
+        --accent: light-dark(oklch(0.586 0.222 17.6), oklch(0.72 0.222 17.6));
+        --accent-fg: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+        --radius: 1rem;
+        --control: 2.5rem;
+      }
+      > li:nth-child(3) {
+        --accent: light-dark(oklch(0.527 0.137 150.1), oklch(0.72 0.137 150.1));
+        --accent-fg: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+        --radius: 0px;
+        --font: ui-monospace, Menlo, monospace;
+      }
+      > li:nth-child(4) {
+        --accent: oklch(0.769 0.165 70.1);
+        --accent-fg: oklch(0.145 0 0);
+        --radius: 0.5rem;
+        --control: 2.25rem;
+        --font: ui-serif, Georgia, serif;
+      }
+    }
+  }
 }
 
 /* The same footer at the end of a docs page: the width of the content column. */
