@@ -28,6 +28,8 @@ Heading level sets the size. Choose it by the outline, never by how big it looks
 
 ## Layout
 
+A page is a skip link, then `<header>`, `<main id="content">` and `<footer>`, straight inside `<body>`. The skip link comes first: `<a href="#content">Skip to content</a>`.
+
 Structure makes the layout. Add a wrapper only where this file asks for one.
 
 | Layout | Write |
@@ -112,126 +114,11 @@ Every component, with its full HTML: https://native.neonanomaly.io/llms-full.txt
 
 ## Example pages
 
-Start from the closest one. The first is a whole document, the others only `<main>`.
+Building one of these? Open the closest one first. They are also in `node_modules/@neonanomaly/native/examples/`.
 
-### Settings, in an app with a sidebar
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Settings</title>
-<link rel="stylesheet" href="/native.css">
-</head>
-<body>
-<a href="#content">Skip to content</a>
-<header>
-  <a href="/">Acme</a>
-  <nav aria-label="Account">
-    <ul><li><a href="/account">Account</a></li></ul>
-  </nav>
-</header>
-<div>
-  <aside>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="/projects">Projects</a></li>
-        <li><a href="/settings" aria-current="page">Settings</a></li>
-      </ul>
-    </nav>
-  </aside>
-  <main id="content">
-    <h1>Settings</h1>
-    <form method="post">
-      <div>
-        <label for="name">Project name</label>
-        <input id="name" name="name" value="Website" required>
-      </div>
-      <fieldset>
-        <legend>Who can see it</legend>
-        <label><input type="radio" name="access" value="team" checked> Team</label>
-        <label><input type="radio" name="access" value="public"> Anyone with the link</label>
-      </fieldset>
-      <label><input type="checkbox" role="switch" name="digest" checked> Send a weekly summary</label>
-      <footer>
-        <button>Save changes</button>
-        <button type="reset">Undo changes</button>
-      </footer>
-    </form>
-    <h2>Delete project</h2>
-    <p>This removes the project and its history.</p>
-    <button type="button" commandfor="delete" command="show-modal">Delete project…</button>
-    <dialog id="delete" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text">
-      <h2 id="delete-title">Delete this project?</h2>
-      <p id="delete-text">You can't undo this.</p>
-      <form method="post" action="/delete">
-        <footer>
-          <button type="button" commandfor="delete" command="close" autofocus>Cancel</button>
-          <button>Delete project</button>
-        </footer>
-      </form>
-    </dialog>
-  </main>
-</div>
-</body>
-</html>
-```
-
-### Sign in
-
-```html
-<main>
-  <h1>Sign in</h1>
-  <form method="post">
-    <div>
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="username" required>
-    </div>
-    <div>
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required>
-    </div>
-    <button>Sign in</button>
-    <p><a href="/reset">Forgot your password?</a></p>
-  </form>
-</main>
-```
-
-### A list of records
-
-```html
-<main>
-  <h1>Invoices</h1>
-  <search>
-    <form>
-      <div>
-        <label for="q">Search invoices</label>
-        <input id="q" name="q" type="search">
-      </div>
-      <button>Search</button>
-    </form>
-  </search>
-  <div role="region" aria-labelledby="invoices" tabindex="0">
-    <table>
-      <caption id="invoices">Last 30 days</caption>
-      <thead>
-        <tr><th scope="col">Invoice</th><th scope="col" aria-sort="descending">Date</th><th scope="col">Amount</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row"><a href="/invoices/104">104</a></th><td><time datetime="2026-12-18">Dec 18</time></td><td>$240</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <nav aria-label="Pagination">
-    <ul>
-      <li><a href="?page=1" aria-current="page">1</a></li>
-      <li><a href="?page=2" rel="next">Next</a></li>
-    </ul>
-  </nav>
-</main>
-```
+- App page with a sidebar, form and delete dialog: https://native.neonanomaly.io/design/settings.md
+- Sign-in form: https://native.neonanomaly.io/design/sign-in.md
+- Search, table and pagination: https://native.neonanomaly.io/design/list.md
 
 ## Check your work
 

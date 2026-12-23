@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Code, Command } from "@/components/Guide";
 import { pageSeo } from "@/content/seo";
 import { icon } from "@/lib/asset";
-import { designMd } from "@/lib/design-md";
+import { designExamples, designMd } from "@/lib/design-md";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("/design/", pageSeo.design);
@@ -19,7 +19,7 @@ export default function Design() {
       <p>
         Most <code>DESIGN.md</code> files describe a look for the agent to copy. native already has the
         look, so this one covers the HTML: which element to use for what, how a page is put together,
-        three pages to start from, and a list the agent checks its own work against.
+        and a list the agent checks its own work against.
       </p>
       <p>
         It follows <a href="https://github.com/google-labs-code/design.md">Google’s DESIGN.md format</a>,
@@ -35,6 +35,16 @@ export default function Design() {
         <code>CLAUDE.md</code>:
       </p>
       <Code>Read DESIGN.md before you write any HTML.</Code>
+
+      <h2 id="examples">Example pages</h2>
+      <p>The file links to these, so an agent opens only the one it needs:</p>
+      <ul>
+        {designExamples.map(({ file, title }) => (
+          <li key={file}>
+            <a href={`/design/${file}`}>{title}</a>
+          </li>
+        ))}
+      </ul>
 
       <h2 id="file">The file</h2>
       <p>
