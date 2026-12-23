@@ -47,8 +47,13 @@ const groups: { id: string; title: string; intro: string; rows: [name: string, u
   {
     id: "motion",
     title: "Motion",
-    intro: "Every transition uses it, and it drops to 0ms for people who ask for reduced motion.",
-    rows: [["--duration", "Every transition"]],
+    intro: "Every transition is timed from --duration, which drops to 0ms for people who ask for reduced motion.",
+    rows: [
+      ["--duration", "Every transition. Dialogs take 1.5 times as long, drawers 2 and toasts 2.5"],
+      ["--ease-out", "Things that open, close or get pressed"],
+      ["--ease-in-out", "Things that move across the screen, like a switch's knob"],
+      ["--ease-drawer", "Drawers"],
+    ],
   },
   {
     id: "color",
