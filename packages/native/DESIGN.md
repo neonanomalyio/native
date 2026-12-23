@@ -173,7 +173,7 @@ Every component, with its full HTML: https://native.neonanomaly.io/llms-full.txt
 - Do give every control a visible `<label>`. A placeholder isn't one.
 - Do keep one primary action per form, named for what it does: "Save changes", not "Submit".
 - Do say how to fix an error: "Enter a full email address."
-- Don't write `class` or `style` to change a look. Keep any class your own code needs.
+- Don't write `class` or `style`, unless the app has its own class system built on top of native. Then follow that system.
 - Don't add `role="menu"`, `role="tablist"` or `role="toolbar"` unless a script adds their arrow keys.
 - Don't install a component library for something in the table above.
 
@@ -304,7 +304,7 @@ Start from the closest one. The first is a whole document, the others only `<mai
 
 Before you finish, read your HTML and confirm:
 
-1. No `class`, `style` or `<div>` is there only for looks, apart from the wrappers this file asks for.
+1. There is no `class` or `style`, unless the app has its own class system built on top of native.
 2. There is one `h1`, and no heading level is skipped.
 3. Every input has a `<label>`, and every icon button has an `aria-label`.
 4. Every button that shouldn't submit has `type="button"`.
