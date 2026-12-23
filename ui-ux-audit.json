@@ -1,0 +1,60 @@
+{
+  "include": [
+    "apps/docs/app/**/*.tsx",
+    "apps/docs/components/**/*.tsx",
+    "apps/docs/content/**/*.ts",
+    "examples/**/*.{tsx,html,mjs,md}",
+    "packages/native/**/*.md",
+    "packages/elements/**/*.md",
+    "README.md"
+  ],
+  "exclude": ["**/node_modules/**", "**/dist/**", "apps/docs/content/compare.ts"],
+  "checks": {
+    "spinner": {
+      "behave": "page.loading / table.loading",
+      "pattern": "<progress\\b(?!(?:[^<>]|=>)*\\bvalue=)",
+      "fix": "Give <progress> a value when the amount is known; for a loading area, set aria-busy on that area"
+    },
+    "toggleNextToSubmit": {
+      "behave": "ui-ux-form: toggles",
+      "pattern": "role=\"switch\"",
+      "with": "<button>",
+      "fix": "A switch takes effect immediately. In a form that is submitted, use a plain checkbox. File-level heuristic: counts every switch in a file that also has a submit button"
+    },
+    "disabledSubmit": {
+      "behave": "action.blocked / form.submitting",
+      "pattern": "<button\\b(?!(?:[^<>]|=>)*\\btype=\"(?:button|reset)\")(?=(?:[^<>]|=>)*\\bdisabled\\b)",
+      "fix": "Keep submit enabled and show field errors; disable only while sending"
+    },
+    "vagueButton": {
+      "behave": "action.primary / dialog.confirm",
+      "pattern": "(?i)<button\\b(?:[^<>]|=>)*>\\s*(?:OK|Okay|Yes|No|Submit|Confirm|Continue|Delete)\\s*</button>",
+      "fix": "Verb + noun (\"Delete project\")"
+    },
+    "areYouSure": {
+      "behave": "dialog.confirm",
+      "pattern": "(?i)are you sure",
+      "fix": "Title = question with the object, text = consequence"
+    },
+    "hiddenLabel": {
+      "behave": "ui-ux-form: visible label",
+      "pattern": "<(?:input|select|textarea)\\b(?=(?:[^<>]|=>)*\\baria-label=)",
+      "fix": "Use a visible <label>; aria-label only where the context already shows the name"
+    },
+    "clickAwayForm": {
+      "behave": "dialog.form / form.dirtyGuard",
+      "pattern": "<dialog\\b(?=(?:[^<>]|=>)*\\bclosedby=\"any\")(?:(?!</dialog>)[\\s\\S])*?<(?:input|select|textarea)\\b",
+      "fix": "Leave closedby=\"any\" off a dialog with fields, so a stray click can't close it. Escape still closes it"
+    },
+    "resetAsCancel": {
+      "behave": "form.dirtyGuard",
+      "pattern": "<button\\b(?=(?:[^<>]|=>)*\\btype=\"reset\")(?:[^<>]|=>)*>\\s*Cancel\\s*</button>",
+      "fix": "Reset wipes the form and goes nowhere. Call it \"Undo changes\", or make Cancel leave"
+    },
+    "tableWithoutEmpty": {
+      "behave": "table.empty",
+      "pattern": "<tbody>\\s*\\{\\w+\\.map\\(",
+      "fix": "Handle zero rows: a sentence saying what will appear here, plus the primary action"
+    }
+  }
+}

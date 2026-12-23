@@ -1,6 +1,6 @@
 # Settings page
 
-An app page with a sidebar: a form, a switch, and a dialog that confirms before deleting. This is a whole document.
+An app page with a sidebar: a form and a dialog that confirms before deleting. This is a whole document.
 
 ```html
 <!doctype html>
@@ -40,7 +40,7 @@ An app page with a sidebar: a form, a switch, and a dialog that confirms before 
         <label><input type="radio" name="access" value="team" checked> Team</label>
         <label><input type="radio" name="access" value="public"> Anyone with the link</label>
       </fieldset>
-      <label><input type="checkbox" role="switch" name="digest" checked> Send a weekly summary</label>
+      <label><input type="checkbox" name="digest" checked> Send a weekly summary</label>
       <footer>
         <button>Save changes</button>
         <button type="reset">Undo changes</button>

@@ -31,7 +31,7 @@ const form = `<form action="#write-html">
     <input id="email" name="email" type="email" required aria-describedby="email-hint">
     <small id="email-hint">We only use it to reply.</small>
   </div>
-  <label><input type="checkbox" role="switch" name="updates"> Product updates</label>
+  <label><input type="checkbox" name="updates"> Send me product updates</label>
   <footer>
     <button type="button">Cancel</button>
     <button>Create account</button>

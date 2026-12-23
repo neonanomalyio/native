@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-18",
-  "browser": "Chromium 158",
+  "date": "2026-12-23",
+  "browser": "Chromium 159",
   "axe": "4.14.1",
   "patterns": {
     "accordion": {
@@ -187,7 +187,7 @@
       "tree": [
         {
           "label": "No script example",
-          "snapshot": "- group \"No script example\":\n  - paragraph:\n    - text: Favorite browser\n    - combobox \"Favorite browser\""
+          "snapshot": "- group \"No script example\":\n  - text: Favorite browser\n  - combobox \"Favorite browser\""
         },
         {
           "label": "With native-elements example",
@@ -221,7 +221,7 @@
       "tree": [
         {
           "label": "Date and time example",
-          "snapshot": "- group \"Date and time example\":\n  - paragraph:\n    - text: Date\n    - textbox \"Date\"\n  - paragraph:\n    - text: Time\n    - textbox \"Time\"\n  - paragraph:\n    - text: Date and time\n    - textbox \"Date and time\""
+          "snapshot": "- group \"Date and time example\":\n  - text: Date\n  - textbox \"Date\"\n  - text: Time\n  - textbox \"Time\"\n  - text: Date and time\n  - textbox \"Date and time\""
         }
       ],
       "motion": []
@@ -262,12 +262,17 @@
         "dark": []
       },
       "keyboard": [
-        "button \"Delete project…\""
+        "button \"Delete project…\"",
+        "button \"Invite member…\""
       ],
       "tree": [
         {
-          "label": "Dialog example",
-          "snapshot": "- group \"Dialog example\":\n  - button \"Delete project…\""
+          "label": "Confirm an action example",
+          "snapshot": "- group \"Confirm an action example\":\n  - button \"Delete project…\""
+        },
+        {
+          "label": "Form in a dialog example",
+          "snapshot": "- group \"Form in a dialog example\":\n  - button \"Invite member…\""
         }
       ],
       "motion": []
@@ -316,7 +321,7 @@
       "tree": [
         {
           "label": "Fieldset example",
-          "snapshot": "- group \"Fieldset example\":\n  - group \"Shipping address\":\n    - text: Shipping address\n    - paragraph:\n      - text: Street\n      - textbox \"Street\"\n    - paragraph:\n      - text: City\n      - textbox \"City\"\n  - group \"Billing address (same as shipping)\":\n    - text: Billing address (same as shipping)\n    - paragraph:\n      - text: Street\n      - textbox \"Street\" [disabled]\n  - region \"Team settings\":\n    - heading \"Team settings\" [level=3]\n    - paragraph: Inert until you choose the Team plan.\n    - button \"Invite people\""
+          "snapshot": "- group \"Fieldset example\":\n  - group \"Shipping address\":\n    - text: Shipping address Street\n    - textbox \"Street\"\n    - text: City\n    - textbox \"City\"\n  - group \"Billing address (same as shipping)\":\n    - text: Billing address (same as shipping) Street\n    - textbox \"Street\" [disabled]\n  - region \"Team settings\":\n    - heading \"Team settings\" [level=3]\n    - paragraph: Inert until you choose the Team plan.\n    - button \"Invite people\""
         }
       ],
       "motion": []
@@ -365,7 +370,7 @@
       "tree": [
         {
           "label": "Listbox example",
-          "snapshot": "- group \"Listbox example\":\n  - paragraph:\n    - text: Tags\n    - listbox \"Tags\":\n      - group:\n        - option \"dialog\" [selected]\n        - option \"popover\"\n        - option \"details\"\n      - group:\n        - option \"validation\"\n        - option \"select\"\n    - text: Hold Ctrl or Cmd to pick more than one."
+          "snapshot": "- group \"Listbox example\":\n  - text: Tags\n  - listbox \"Tags\":\n    - group:\n      - option \"dialog\" [selected]\n      - option \"popover\"\n      - option \"details\"\n    - group:\n      - option \"validation\"\n      - option \"select\"\n  - text: Hold Ctrl or Cmd to pick more than one."
         }
       ],
       "motion": []
@@ -497,7 +502,7 @@
       "tree": [
         {
           "label": "Range, color and file example",
-          "snapshot": "- group \"Range, color and file example\":\n  - paragraph:\n    - text: Volume\n    - slider \"Volume\": \"60\"\n  - paragraph:\n    - text: Highlight color\n    - textbox \"Highlight color\": \"#ffcc00\"\n  - paragraph:\n    - text: Attachment\n    - button \"Attachment\""
+          "snapshot": "- group \"Range, color and file example\":\n  - text: Volume\n  - slider \"Volume\": \"60\"\n  - text: Highlight color\n  - textbox \"Highlight color\": \"#ffcc00\"\n  - text: Attachment\n  - button \"Attachment\""
         }
       ],
       "motion": []
@@ -528,7 +533,7 @@
       "tree": [
         {
           "label": "Search example",
-          "snapshot": "- group \"Search example\":\n  - search:\n    - paragraph:\n      - text: Search the docs\n      - searchbox \"Search the docs\"\n    - button \"Search\""
+          "snapshot": "- group \"Search example\":\n  - search:\n    - text: Search the docs\n    - searchbox \"Search the docs\"\n    - button \"Search\""
         }
       ],
       "motion": []
@@ -592,12 +597,12 @@
       "keyboard": [
         "textbox \"Email\"",
         "button \"Save\"",
-        "button \"Cancel\""
+        "button \"Undo changes\""
       ],
       "tree": [
         {
           "label": "Stack example",
-          "snapshot": "- group \"Stack example\":\n  - heading \"Account\" [level=3]\n  - paragraph: A form stacks its fields, headings and button rows with one consistent gap.\n  - text: Email\n  - textbox \"Email\"\n  - button \"Save\"\n  - button \"Cancel\""
+          "snapshot": "- group \"Stack example\":\n  - heading \"Account\" [level=3]\n  - paragraph: A form stacks its fields, headings and button rows with one consistent gap.\n  - text: Email\n  - textbox \"Email\"\n  - button \"Save\"\n  - button \"Undo changes\""
         }
       ],
       "motion": []
@@ -674,7 +679,7 @@
       "tree": [
         {
           "label": "Text fields example",
-          "snapshot": "- group \"Text fields example\":\n  - paragraph:\n    - text: Name\n    - textbox \"Name\"\n  - paragraph:\n    - text: Email\n    - textbox \"Email\"\n  - paragraph:\n    - text: Password\n    - textbox \"Password\"\n  - paragraph:\n    - text: Search\n    - searchbox \"Search\"\n  - paragraph:\n    - text: Phone\n    - textbox \"Phone\"\n  - paragraph:\n    - text: Website\n    - textbox \"Website\":\n      - /placeholder: https://\n  - paragraph:\n    - text: Quantity\n    - spinbutton \"Quantity\": \"1\"\n  - paragraph:\n    - text: ZIP code\n    - textbox \"ZIP code\""
+          "snapshot": "- group \"Text fields example\":\n  - text: Name\n  - textbox \"Name\"\n  - text: Email\n  - textbox \"Email\"\n  - text: Password\n  - textbox \"Password\"\n  - text: Search\n  - searchbox \"Search\"\n  - text: Phone\n  - textbox \"Phone\"\n  - text: Website\n  - textbox \"Website\":\n    - /placeholder: https://\n  - text: Quantity\n  - spinbutton \"Quantity\": \"1\"\n  - text: ZIP code\n  - textbox \"ZIP code\""
         }
       ],
       "motion": []
@@ -690,7 +695,7 @@
       "tree": [
         {
           "label": "Textarea example",
-          "snapshot": "- group \"Textarea example\":\n  - paragraph:\n    - text: Message\n    - textbox \"Message\"\n    - text: Up to 500 characters."
+          "snapshot": "- group \"Textarea example\":\n  - text: Message\n  - textbox \"Message\"\n  - text: Up to 500 characters."
         }
       ],
       "motion": []
@@ -800,7 +805,7 @@
       "tree": [
         {
           "label": "Form validation example",
-          "snapshot": "- group \"Form validation example\":\n  - paragraph:\n    - text: Email\n    - textbox \"Email\"\n    - text: We only use it to reply.\n  - paragraph:\n    - text: Invite code\n    - textbox \"Invite code\":\n      - /placeholder: ABC-123\n    - text: Three capital letters, a dash, then three digits.\n  - paragraph:\n    - checkbox \"I agree to the terms\"\n    - text: I agree to the terms\n  - button \"Request access\""
+          "snapshot": "- group \"Form validation example\":\n  - text: Email\n  - textbox \"Email\"\n  - text: We only use it to reply. Invite code\n  - textbox \"Invite code\":\n    - /placeholder: ABC-123\n  - text: Three capital letters, a dash, then three digits.\n  - checkbox \"I agree to the terms\"\n  - text: I agree to the terms\n  - button \"Request access\""
         }
       ],
       "motion": []

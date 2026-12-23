@@ -32,14 +32,14 @@ Every pattern comes with an accessibility contract: what the browser gives you f
 This is all of it:
 
 ```html
-<button type="button" commandfor="confirm" command="show-modal">Delete…</button>
+<button type="button" commandfor="confirm" command="show-modal">Delete project…</button>
 
 <dialog id="confirm" role="alertdialog" closedby="any" aria-labelledby="confirm-title">
   <h2 id="confirm-title">Delete this project?</h2>
   <form method="dialog">
     <footer>
       <button type="button" commandfor="confirm" command="close" autofocus>Cancel</button>
-      <button value="delete">Delete</button>
+      <button value="delete">Delete project</button>
     </footer>
   </form>
 </dialog>

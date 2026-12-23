@@ -96,7 +96,7 @@ export default function App() {
           <p>Can read everything and leave comments.</p>
         </details>
 
-        <dialog id="invite" closedby="any" aria-labelledby="invite-title">
+        <dialog id="invite" aria-labelledby="invite-title">
           <h2 id="invite-title">Invite a member</h2>
           <form method="dialog">
             <label htmlFor="invite-email">Email</label>

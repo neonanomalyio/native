@@ -29,7 +29,8 @@ const scheme = `<!-- One scheme for the whole page -->
 <meta name="color-scheme" content="dark">
 
 <!-- A switch people can use, with no script -->
-<select name="color-scheme" aria-label="Color scheme">
+<label for="color-scheme">Color scheme</label>
+<select id="color-scheme" name="color-scheme">
   <option value="system">System</option>
   <option value="light">Light</option>
   <option value="dark">Dark</option>
