@@ -13,7 +13,7 @@
     inline-size: min(28rem, calc(100vw - 2 * var(--space-xl)));
     max-block-size: calc(100dvh - 2 * var(--space-xl));
     overflow: auto;
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    box-shadow: var(--shadow-dialog);
 
     opacity: 0;
     scale: 0.95;
@@ -95,6 +95,7 @@
   :is(header, nav) > dialog[open] { translate: 0 0; }
   @starting-style {
     :is(header, nav) > dialog[open] { opacity: 1; scale: 1; translate: 100% 0; }
+    :is(header, nav) > dialog[open]:dir(rtl) { translate: -100% 0; }
   }
   /* Links in a drawer list down, not across. */
   nav > dialog ul { flex-direction: column; gap: var(--space-xs); }

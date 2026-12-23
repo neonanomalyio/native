@@ -45,6 +45,7 @@ const pairs: [label: string, front: string, back: string, needs: number][] = [
   ["Secondary text", "--muted", "--bg", 4.5],
   ["Secondary text on a muted fill", "--muted", "--surface", 4.5],
   ["Primary button", "--accent-fg", "--accent", 4.5],
+  ["Danger button", "--danger-fg", "--danger", 4.5],
   ["Danger", "--danger", "--bg", 4.5],
   ["Warning", "--warning", "--bg", 4.5],
   ["Success", "--success", "--bg", 4.5],

@@ -26,7 +26,7 @@ export function themeEngine() {
   const radii = ["0", "0.25rem", "0.375rem", "0.5rem", "0.75rem", "1rem"];
   const densities = {
     c: { label: "Compact", control: "2rem" },
-    d: { label: "Default", control: "2.25rem" },
+    d: { label: "Comfortable", control: "2.25rem" },
     r: { label: "Roomy", control: "2.5rem" },
   };
   const fonts = {
@@ -84,6 +84,17 @@ export function themeEngine() {
   const round = (n, d = 3) => +n.toFixed(d);
   const color = (l, c, h) => `oklch(${round(l)} ${round(c)} ${round(h, 1)})`;
 
+  // WCAG relative luminance of a hex color. White text needs it at 0.183 or lower for 4.5:1.
+  const luminance = (h) => {
+    const [r, g, b] = [0, 2, 4].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const white = "oklch(1 0 0)";
+  const black = "oklch(0 0 0)";
+
   const tokens = (t) => {
     // The base only tints the neutrals: its hue, at a whisper of its chroma.
     const base = oklch(t.base);
@@ -95,7 +106,9 @@ export function themeEngine() {
     const a = oklch(t.accent);
     const ink = a.c < 0.02;
     const darkL = Math.max(a.l, 0.72);
-    const onLight = a.l > 0.65 ? "oklch(0.145 0 0)" : "oklch(0.985 0 0)";
+    // White text where it reaches 4.5:1, black where it doesn't: one of the two always does.
+    const whiteText = 1.05 / (luminance(t.accent) + 0.05) >= 4.5;
+    const onLight = whiteText ? white : black;
     const onDark = darkL > 0.65 ? "oklch(0.145 0 0)" : "oklch(0.985 0 0)";
     return [
       ["--bg", ld("oklch(1 0 0)", n(0.145))],
@@ -106,6 +119,8 @@ export function themeEngine() {
       ["--border-strong", ld(n(0.66), n(0.5))],
       ["--accent", ink ? ld(n(0.205), n(0.922)) : ld(color(a.l, a.c, a.h), color(darkL, a.c, a.h))],
       ["--accent-fg", ink ? ld(n(0.985, 0.3), n(0.205)) : ld(onLight, onDark)],
+      // Hover moves the button away from its text color, so the text only gets easier to read.
+      ["--accent-hover", ink ? "var(--bg)" : ld(whiteText ? black : white, white)],
       ["--radius", radii[Number(t.radius)]],
       ["--control", densities[t.density].control],
       ["--font", fonts[t.font].stack],

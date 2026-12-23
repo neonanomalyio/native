@@ -142,7 +142,7 @@
     content: "" / "Completed:";
     background: var(--fg);
     /* Phosphor check, cut out of the filled circle. */
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / 0.875rem no-repeat, linear-gradient(#000 0 0);
+    mask: var(--icon-check) center / 0.875rem no-repeat, linear-gradient(#000 0 0);
     mask-composite: exclude;
     border-color: var(--fg);
     color: var(--bg);
@@ -199,7 +199,7 @@
   }
   /* The tabs sit on a line; the selected one is underlined in the text color. */
   button[role~="tab"],
-  button[role~="tab"]:hover:not(:disabled) {
+  button[role~="tab"]:hover:not(:disabled, [aria-disabled="true"]) {
     background: transparent;
     border: 0;
     border-block-end: 2px solid transparent;
@@ -210,7 +210,9 @@
     color: var(--muted);
     box-shadow: none;
   }
-  button[role~="tab"]:hover:not(:disabled) { color: var(--fg); }
+  button[role~="tab"]:hover:not(:disabled, [aria-disabled="true"]) { color: var(--fg); }
+  /* The row scrolls, so it would cut off a ring drawn outside the tab. */
+  button[role~="tab"]:focus-visible { outline-offset: -2px; }
   button[role~="tab"][aria-selected="true"] {
     color: var(--fg);
     border-block-end-color: var(--fg);
@@ -238,7 +240,7 @@
      * where every border turns CanvasText. Redraw it with system colors.
      */
     button[aria-pressed="true"],
-    button[aria-pressed="true"]:hover:not(:disabled) {
+    button[aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"]) {
       forced-color-adjust: none;
       background: SelectedItem;
       color: SelectedItemText;

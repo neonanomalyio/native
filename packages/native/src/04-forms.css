@@ -31,7 +31,7 @@
     inline-size: 100%;
     font: inherit;
     color: inherit;
-    background: light-dark(transparent, oklch(1 0 0 / 4.5%));
+    background: var(--control-bg);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     font-size: var(--field-text, var(--small));
@@ -42,13 +42,10 @@
   }
 
   /*
-   * Focus on a control: its border darkens and a soft ring surrounds it.
-   * The border change alone meets 3:1; the ring adds the halo.
+   * Focus on a field: the ring every element gets (see 02-base.css), and a darker
+   * border. The ring alone meets 3:1, since not every control has a border.
    */
-  :is(input, textarea, select, button, summary):focus-visible,
-  ::file-selector-button:focus-visible {
-    outline: 3px solid color-mix(in oklch, var(--muted) 40%, transparent);
-    outline-offset: 0;
+  :is(input, textarea, select):focus-visible {
     border-color: var(--muted);
   }
 
@@ -140,9 +137,11 @@
 
   :disabled,
   [aria-disabled="true"] {
-    opacity: 0.55;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
+  /* A disabled fieldset already fades what's inside it, so its fields don't fade twice. */
+  :disabled :is(:disabled, [aria-disabled="true"]) { opacity: 1; }
 
   fieldset {
     border: 1px solid var(--border);
@@ -169,7 +168,7 @@
    */
   :is(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) {
     border-color: var(--danger);
-    outline-color: color-mix(in oklch, var(--danger) 25%, transparent);
+    outline-color: var(--danger);
   }
   /*
    * Error messages: a role="alert" next to the field. Hidden until the field
@@ -212,6 +211,11 @@
     outline: 2px solid var(--danger);
     outline-offset: 1px;
   }
+  /* The red outline is always there, so focus swaps it for the usual ring. */
+  input:is([type="checkbox"], [type="radio"]):is(:user-invalid, [aria-invalid="true"]):focus-visible {
+    outline-color: var(--muted);
+    outline-offset: 2px;
+  }
   /* A form-level message ("There are 2 problems with the form") reads as an error too. */
   p[role~="alert"] { color: var(--danger); font-weight: 500; }
 
@@ -225,7 +229,7 @@
     line-height: 1.6;
     white-space: nowrap;
     color: var(--fg);
-    background: light-dark(var(--bg), oklch(1 0 0 / 4.5%));
+    background: light-dark(var(--bg), var(--control-bg));
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 0 var(--space);
@@ -247,8 +251,8 @@
       scale: 0.97;
     }
   }
-  button:hover:not(:disabled),
-  input:is([type="submit"], [type="reset"], [type="button"]):hover:not(:disabled) {
+  button:hover:not(:disabled, [aria-disabled="true"]),
+  input:is([type="submit"], [type="reset"], [type="button"]):hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--surface);
   }
 
@@ -261,23 +265,23 @@
     border-color: var(--accent);
     color: var(--accent-fg);
   }
-  :is(button, input[type="submit"]):default:hover:not(:disabled) {
-    background: color-mix(in oklch, var(--accent) 85%, var(--bg));
+  :is(button, input[type="submit"]):default:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in oklch, var(--accent) 85%, var(--accent-hover));
   }
 
   /* Danger: the default button of an alert dialog confirms something serious. */
   [role~="alertdialog"] :is(button, input[type="submit"]):default {
     background: var(--danger);
     border-color: var(--danger);
-    color: light-dark(oklch(1 0 0), oklch(0.145 0 0)); /* --danger is a light red in dark mode */
+    color: var(--danger-fg);
   }
-  [role~="alertdialog"] :is(button, input[type="submit"]):default:hover:not(:disabled) {
+  [role~="alertdialog"] :is(button, input[type="submit"]):default:hover:not(:disabled, [aria-disabled="true"]) {
     background: color-mix(in oklch, var(--danger) 85%, black);
   }
 
   /* Toggle buttons: aria-pressed shows the pressed state as a muted fill. */
   button[aria-pressed="true"],
-  button[aria-pressed="true"]:hover:not(:disabled) {
+  button[aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--surface);
     border-color: var(--border-strong);
   }
@@ -291,7 +295,7 @@
     border-color: transparent;
     color: var(--fg);
   }
-  button[aria-label]:has(> [aria-hidden="true"]:only-child):hover:not(:disabled) {
+  button[aria-label]:has(> [aria-hidden="true"]:only-child):hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--surface);
   }
 }
@@ -346,13 +350,6 @@
   }
   th[aria-sort="ascending"]::after { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z'/%3E%3C/svg%3E") center / contain no-repeat; }
   th[aria-sort="descending"]::after { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat; }
-}
-
-@layer native.forms {
-  /* iOS zooms into fields with text under 16px, so touch screens keep 16px. */
-  @media (pointer: coarse) {
-    :root { --field-text: max(1rem, var(--small)); }
-  }
 }
 
 /*
@@ -410,7 +407,7 @@
   /* Right to left: the knob starts at the right and slides left. */
   input[type="checkbox"][role~="switch"]:dir(rtl) { background-position: right center, 0 0; }
   input[type="checkbox"][role~="switch"]:dir(rtl):checked { background-position: left center, 0 0; }
-  input[type="checkbox"][role~="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
+  input[type="checkbox"][role~="switch"]:disabled { cursor: not-allowed; }
   @media (forced-colors: active) {
     input[type="checkbox"][role~="switch"] { appearance: auto; }
   }
@@ -446,7 +443,7 @@
     block-size: 1em;
     flex: none;
     background: var(--muted);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: var(--icon-caret) center / contain no-repeat;
     transition: rotate var(--duration) var(--ease-out);
   }
   button:is([aria-expanded="true"], :has(+ [popover]:popover-open))::after {
