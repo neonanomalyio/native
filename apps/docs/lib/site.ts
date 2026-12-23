@@ -8,6 +8,7 @@ export const site = {
   description:
     "native is a design system for plain HTML: one CSS file that styles semantic elements, with no classes, no JavaScript and accessibility built in.",
   github: "https://github.com/neonanomalyio/native",
+  npm: "https://www.npmjs.com/package/@neonanomaly/native",
   author: { name: "Neon Anomaly", url: "https://neonanomaly.io" },
 };
 
