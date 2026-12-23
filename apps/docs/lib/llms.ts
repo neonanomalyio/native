@@ -1,15 +1,12 @@
 /**
  * llms.txt and llms-full.txt (https://llmstxt.org): the site for agents.
- * The contract itself is packages/native/AGENTS.md, which also ships in the npm
- * package, so agents read the same rules on the web and in node_modules.
+ * The rules themselves are packages/native/DESIGN.md, which also ships in the npm
+ * package, so agents read the same ones on the web and in node_modules.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { patternsByGroup, type Pattern } from "@/content/patterns";
 import { examples } from "@/content/examples";
+import { designMd } from "@/lib/design-md";
 import { site } from "@/lib/site";
-
-const agents = () => readFileSync(join(process.cwd(), "..", "..", "packages", "native", "AGENTS.md"), "utf8");
 
 const install = `## Install
 
@@ -29,14 +26,14 @@ export function llms() {
     "",
     `> ${site.tagline} ${site.description}`,
     "",
-    "Write semantic HTML with the right ARIA states and native.css styles it. There are no classes or components to learn: the rules for agents are in AGENTS.md, linked below and shipped in the npm package at node_modules/@neonanomaly/native/AGENTS.md.",
+    "Write semantic HTML with the right ARIA states and native.css styles it. There are no classes or components to learn: the rules for agents are in DESIGN.md, linked below. Read it before you write any HTML.",
     "",
     install,
     "",
     "## Docs",
     "",
-    `- [AGENTS.md: the HTML contract](${site.github}/blob/main/packages/native/AGENTS.md): what to write so native can style it`,
-    `- [Full reference](${site.url}/llms-full.txt): the contract plus every component's markup in one file`,
+    `- [DESIGN.md](${site.url}/design.md): which element to use, how to lay out a page, example pages and a checklist`,
+    `- [Full reference](${site.url}/llms-full.txt): DESIGN.md plus every component's markup in one file`,
     `- [Getting started](${site.url}/getting-started/)`,
     `- [Markup](${site.url}/markup/): what to write for each look, state and layout`,
     `- [Customizing](${site.url}/customizing/): tokens, layers and overrides`,
@@ -82,5 +79,6 @@ export function llmsFull() {
       "",
     ]),
   ]);
-  return [`# ${site.name}: full reference`, "", `> ${site.tagline} ${site.description}`, "", install, "", agents().replace(/^# .*\n/, "## AGENTS.md\n"), "# Components", "", ...sections].join("\n");
+  return [`# ${site.name}: full reference`, "", `> ${site.tagline} ${site.description}`, "", install, "", // Without its token block, and one level down, so the headings nest under this file's own.
+    designMd().replace(/^---\n[\s\S]*?\n---\n+/, "").replace(/^# .*$/m, "# DESIGN.md"), "# Components", "", ...sections].join("\n");
 }

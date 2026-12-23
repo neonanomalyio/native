@@ -51,7 +51,13 @@ Load `native-theme.css` after `native.css`. The CLI runs in Node only and adds n
 
 ## For coding agents
 
-`AGENTS.md` in this package spells out the HTML contract: which elements, attributes and ARIA states native styles, and what not to write. The docs also serve [llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
+`DESIGN.md` in this package tells a coding agent what HTML to write: which element to use for what, how to lay out a page, three example pages and a checklist. Copy it to the root of your project, with your theme's colors filled in:
+
+```sh
+npx @neonanomaly/native init <hash> --design
+```
+
+It never replaces a `DESIGN.md` you already have. The docs also serve [llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
 
 ## License
 

@@ -3,6 +3,8 @@
 // Dev tooling only. Nothing here ships to the browser.
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { createInterface } from "node:readline/promises";
+import { designMd } from "../design.mjs";
 import { themeEngine } from "../theme.mjs";
 
 const URL = "https://native.neonanomaly.io/themes/";
@@ -12,6 +14,8 @@ const help = `native: HTML, finished.
 
 Usage
   npx @neonanomaly/native init [hash] [--out file]   Write a theme file (default ./native-theme.css)
+      --design      Also write DESIGN.md, which tells coding agents what HTML to write
+      --no-design   Don't ask about it
   npx @neonanomaly/native theme [hash]               Print a theme's CSS to stdout
   npx @neonanomaly/native help                       Show this help
 
@@ -45,11 +49,36 @@ function fail(message) {
   process.exit(1);
 }
 
+/** --design or --no-design decides. Otherwise ask, but only where someone can answer. */
+async function wantsDesign() {
+  if (args.includes("--design")) return true;
+  if (args.includes("--no-design")) return false;
+  if (!process.stdin.isTTY || !process.stdout.isTTY) {
+    process.stdout.write("\nUsing a coding agent? Add --design to write a DESIGN.md that tells it what HTML to write.\n");
+    return false;
+  }
+  const prompt = createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await prompt.question("\nWrite DESIGN.md too? It tells coding agents what HTML to write. (Y/n) ");
+  prompt.close();
+  return !/^n/i.test(answer.trim());
+}
+
+async function writeDesign(theme) {
+  try {
+    // wx fails if the file exists, so a DESIGN.md someone wrote is never replaced.
+    await writeFile(resolve("DESIGN.md"), designMd(E.tokens(theme)), { flag: "wx" });
+    process.stdout.write("\nWrote DESIGN.md. Tell your agent to read it before it writes HTML.\n");
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+    process.stdout.write("\nLeft DESIGN.md alone, because you already have one.\n");
+  }
+}
+
 const args = process.argv.slice(2);
 const command = args[0];
 const outAt = args.indexOf("--out");
 const out = outAt === -1 ? "native-theme.css" : args[outAt + 1];
-const rest = args.slice(1).filter((a, i) => a !== "--out" && args[i] !== "--out");
+const rest = args.slice(1).filter((a, i) => !a.startsWith("--") && args[i] !== "--out");
 
 if (!command || ["help", "--help", "-h"].includes(command)) {
   process.stdout.write(help);
@@ -66,6 +95,7 @@ if (!command || ["help", "--help", "-h"].includes(command)) {
       `  <link rel="stylesheet" href="native.css">\n` +
       `  <link rel="stylesheet" href="${out}">\n`,
   );
+  if (await wantsDesign()) await writeDesign(theme);
 } else {
   fail(`unknown command "${command}". Run "native help".`);
 }

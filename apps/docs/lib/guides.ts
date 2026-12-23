@@ -5,4 +5,5 @@ export const guides = [
   { href: "/customizing/", label: "Customizing" },
   { href: "/colors/", label: "Colors" },
   { href: "/tokens/", label: "Tokens" },
+  { href: "/design/", label: "DESIGN.md" },
 ] as const;

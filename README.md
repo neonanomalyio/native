@@ -63,7 +63,7 @@ Or link it with no install:
 
 ### For coding agents
 
-[`packages/native/AGENTS.md`](packages/native/AGENTS.md) spells out the HTML contract: which elements, attributes and ARIA states native styles, and what not to write. It ships in the package (`node_modules/@neonanomaly/native/AGENTS.md`), and the docs serve it with every component's markup at [native.neonanomaly.io/llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
+[`packages/native/DESIGN.md`](packages/native/DESIGN.md) tells a coding agent what HTML to write: which element to use for what, how to lay out a page, three example pages and a checklist. Read [how to add it to a project](https://native.neonanomaly.io/design/). The docs list every component's markup at [native.neonanomaly.io/llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
 
 ## Theming
 
