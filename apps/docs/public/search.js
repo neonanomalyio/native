@@ -122,10 +122,13 @@ list.addEventListener("click", (event) => {
   if (event.target.closest("a")) dialog.close();
 });
 
+/* On focus, not on toggle: toggle fires late enough to select over the first letters typed. */
+input.addEventListener("focus", () => input.select());
+
 dialog.addEventListener("toggle", (event) => {
   if (event.newState !== "open") return;
-  input.select();
-  load().catch(() => {});
+  /* After the opening animation, so loading never competes with it. Typing loads it sooner. */
+  setTimeout(() => load().catch(() => {}), 250);
 });
 
 const mac = /Mac|iPhone|iPad/.test(navigator.platform);
