@@ -6,6 +6,7 @@
     "build": "pnpm -r build",
     "dev": "pnpm --filter docs dev",
     "check": "node scripts/check-html.mjs",
+    "test": "pnpm --filter @neonanomaly/native test",
     "audit:a11y": "node scripts/a11y-audit.mjs",
     "graphics": "node scripts/readme-graphics.mjs",
     "social-cards": "node scripts/social-cards.mjs"

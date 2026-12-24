@@ -65,6 +65,8 @@ Or link it with no install:
 
 [`packages/native/DESIGN.md`](packages/native/DESIGN.md) tells a coding agent what HTML to write: which element to use for what, how to lay out a page, example pages and a checklist. Read [how to add it to a project](https://native.neonanomaly.io/design/). The docs list every component's markup at [native.neonanomaly.io/llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
 
+To find mistakes against those rules, run `npx @neonanomaly/native check` on a built file, a folder or a URL.
+
 ## Theming
 
 <picture>

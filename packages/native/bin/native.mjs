@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// native's CLI: writes a theme from a hash made at https://native.neonanomaly.io/themes/.
+// native's CLI: writes a theme from a hash made at https://native.neonanomaly.io/themes/,
+// and checks HTML against the rules in DESIGN.md.
 // Dev tooling only. Nothing here ships to the browser.
-import { readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { extname, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { themeEngine } from "../theme.mjs";
 
@@ -16,6 +17,9 @@ Usage
       --design      Also write DESIGN.md, which tells coding agents what HTML to write
       --no-design   Don't ask about it
   npx @neonanomaly/native theme [hash]               Print a theme's CSS to stdout
+  npx @neonanomaly/native check <where...>           Check HTML against the rules in DESIGN.md
+      Where is a file, a folder of .html files, a URL, or - for stdin
+      --ignore a,b  Skip these rules. The name of each is at the end of its message
   npx @neonanomaly/native help                       Show this help
 
 A hash is 15 characters, in this order:
@@ -74,6 +78,89 @@ async function writeDesign() {
   }
 }
 
+const SOURCE = new Set([".astro", ".js", ".jsx", ".md", ".mdx", ".mjs", ".svelte", ".ts", ".tsx", ".vue"]);
+const REPEATS = 5; // Problems shown per rule and page. A page full of classes shouldn't hide the rest.
+
+async function* htmlFiles(folder) {
+  for (const entry of await readdir(folder, { withFileTypes: true })) {
+    const path = join(folder, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name !== "node_modules" && !entry.name.startsWith(".")) yield* htmlFiles(path);
+    } else if (/\.html?$/i.test(entry.name)) yield path;
+  }
+}
+
+/** Turn one argument of `native check` into pages: [name, html] pairs. */
+async function* pagesAt(where) {
+  if (where === "-") {
+    let html = "";
+    process.stdin.setEncoding("utf8");
+    for await (const chunk of process.stdin) html += chunk;
+    yield ["stdin", html];
+  } else if (/^https?:\/\//i.test(where)) {
+    const response = await fetch(where).catch((error) => fail(`can't reach ${where} (${error.cause?.code ?? error.message}).`));
+    if (!response.ok) fail(`${where} answered ${response.status}.`);
+    if (!/html/i.test(response.headers.get("content-type") ?? "")) fail(`${where} isn't an HTML page.`);
+    yield [where, await response.text()];
+  } else {
+    const info = await stat(where).catch(() => fail(`can't find ${where}. For a URL, start it with http:// or https://.`));
+    if (info.isDirectory()) {
+      let found = false;
+      for await (const path of htmlFiles(where)) {
+        found = true;
+        yield [path, await readFile(path, "utf8")];
+      }
+      if (!found) fail(`there are no .html files in ${where}.`);
+    } else if (SOURCE.has(extname(where).toLowerCase())) {
+      fail(`${where} isn't HTML yet. Check the page it makes: a built .html file, or its URL while your dev server runs.`);
+    } else yield [where, await readFile(where, "utf8")];
+  }
+}
+
+async function check(argv) {
+  const { checkHtml, rules } = await import("../check.mjs");
+  const places = [];
+  const ignore = [];
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--ignore") ignore.push(...(argv[++i] ?? "").split(","));
+    else if (argv[i].startsWith("--ignore=")) ignore.push(...argv[i].slice(9).split(","));
+    else if (argv[i].startsWith("--")) fail(`unknown option "${argv[i]}". Run "native help".`);
+    else places.push(argv[i]);
+  }
+  for (const rule of ignore) {
+    if (!Object.hasOwn(rules, rule)) fail(`there is no rule "${rule}". The rules are ${Object.keys(rules).join(", ")}.`);
+  }
+  if (!places.length) fail("say what to check: a file, a folder, a URL, or - for stdin.");
+
+  let pages = 0;
+  let total = 0;
+  let classes = false;
+  for (const where of places) {
+    for await (const [name, html] of pagesAt(where)) {
+      pages++;
+      const shown = {};
+      for (const { rule, line, column, message } of checkHtml(html, { ignore })) {
+        total++;
+        classes ||= rule === "class";
+        shown[rule] = (shown[rule] ?? 0) + 1;
+        if (shown[rule] <= REPEATS) console.log(`${name}:${line}:${column} ${message} (${rule})`);
+      }
+      for (const [rule, count] of Object.entries(shown)) {
+        if (count > REPEATS) console.log(`${name} has ${count - REPEATS} more like these. (${rule})`);
+      }
+    }
+  }
+
+  const checked = `${pages} ${pages === 1 ? "page" : "pages"}`;
+  if (!total) {
+    console.log(`No problems in ${checked}. Now go through "Check your work" in DESIGN.md for what a program can't see.`);
+    return;
+  }
+  console.log(`\n${total} ${total === 1 ? "problem" : "problems"} in ${checked}.`);
+  if (classes) console.log("If this project has its own class system on top of native, add --ignore class.");
+  process.exitCode = 1;
+}
+
 const args = process.argv.slice(2);
 const command = args[0];
 const outAt = args.indexOf("--out");
@@ -96,6 +183,8 @@ if (!command || ["help", "--help", "-h"].includes(command)) {
       `  <link rel="stylesheet" href="${out}">\n`,
   );
   if (await wantsDesign()) await writeDesign();
+} else if (command === "check") {
+  await check(args.slice(1));
 } else {
   fail(`unknown command "${command}". Run "native help".`);
 }

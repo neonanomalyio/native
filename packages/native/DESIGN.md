@@ -138,7 +138,13 @@ Building one of these? Open the closest one first. They are also in `node_module
 
 ## Check your work
 
-Before you finish, read your HTML and confirm:
+Before you finish, run the checker on a built file, a folder or a page of your running app, and fix what it reports:
+
+```sh
+npx @neonanomaly/native check http://localhost:3000
+```
+
+It can't judge everything, so then read your HTML and confirm:
 
 1. There is no `class` or `style`, unless the app has its own class system built on top of native.
 2. There is one `h1`, and no heading level is skipped.

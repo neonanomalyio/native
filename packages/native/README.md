@@ -59,6 +59,17 @@ npx @neonanomaly/native init <hash> --design
 
 It never replaces a `DESIGN.md` you already have. The docs also serve [llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
 
+## Check your HTML
+
+`check` finds mistakes against the rules in `DESIGN.md`, such as a field with no label, a dialog that can't be closed, or a switch in a form with a submit button:
+
+```sh
+npx @neonanomaly/native check dist                   # a folder of built pages
+npx @neonanomaly/native check http://localhost:3000  # a page of your running app
+```
+
+It reads HTML, so for React or a template language check the page it makes. Each problem comes with its line, a fix and the rule's name. Skip rules with `--ignore class,style`. It exits with an error when it finds something, so it can run in CI.
+
 ## License
 
 MIT
