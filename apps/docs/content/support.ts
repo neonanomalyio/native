@@ -49,7 +49,7 @@ export const needs: Record<string, Needs> = {
   "date-and-time": { core: ["input-date-time"] },
   choices: { enhance: { "switch-control": "Switches show as regular checkboxes" } },
   textarea: { enhance: { "field-sizing": "Fixed height of five lines; scrolls" } },
-  datalist: { core: ["datalist"], enhance: { "anchor-positioning": "The scripted popup opens in the center of the screen" } },
+  datalist: { core: ["datalist"] },
   "range-color-file": { core: ["input-range", "input-file"] },
   fieldset: { core: ["fieldset"] },
   "progress-and-meter": { core: ["progress", "meter"] },
