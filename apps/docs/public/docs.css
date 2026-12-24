@@ -13,16 +13,14 @@
  * The docs' own page shells. native leaves those to each app; this file is the docs
  * site's, and the only CSS here besides the library.
  *
- * Every page scrolls as a normal page in one 70rem column (80rem in the docs), under the same sticky header.
+ * Every page scrolls as a normal page in one 80rem column, under the same sticky header.
  * Marketing pages (a <main> right in the body) fill the column; docs pages put a sidebar in it.
  */
 @layer docs {
   body {
-    --column: 70rem;
+    --column: 80rem;
     --gutter: max(var(--space-xl), (100% - var(--column)) / 2);
   }
-  /* The docs have a third column, "On this page", so theirs is wider. */
-  body:has(> div > aside) { --column: 80rem; }
   /* Links into a page stop below the sticky header. */
   html { scroll-padding-block-start: 6rem; }
   @media (prefers-reduced-motion: no-preference) {
