@@ -5,6 +5,13 @@
  * turn away as they leave the middle.
  */
 @layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+/* Phosphor's arrow-left and arrow-right (MIT), as a font so they take the text color. Without it, plain arrows. */
+@font-face {
+  font-family: "Native Arrows";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAFMAAoAAAAAArgAAAECAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAPAqBPIEtATYCJAMICwgABCAFBgcgG/ABKIYHvrX0z84mvHdBVhEOQaiwInAkcSKhREKSMVUqtu3z1bfu+Dt9fuCrnOC3J9480UwDC7AtSgJOIAowveEjKQ6PhcjndjEX3qmSEzYE5p4z/G74Q0yVREzSYjVDRJsooE1uFNVyQXaTKxXCWS8XL+cCACKoRoZxrAByQBD6+q4fftaXNr8+dHx5ajv8JLUffX7uhOVG+fnX9deg6TiPT9xZLz19l340lNeQN0fHQypGiqt/fx97Hr/1fBscfCyKx8FBc2xV+1UxYuzijKpiug8EBErb63M75en/tTEHf1bjc5hL5mPKfiPKQOBFykmKSUAfhhySJCDqE0DG9dUiAAA=") format("woff2");
+  font-display: block;
+  unicode-range: U+2190, U+2192;
+}
 @layer native.patterns {
   [aria-roledescription~="gallery"] {
     --item: min(76%, 22rem);
@@ -32,6 +39,13 @@
     border-radius: calc(var(--radius) * 1.75);
   }
   [aria-roledescription~="gallery"] figcaption { text-align: center; }
+  /* The arrows and dots do the scrollbar's job. Browsers without them keep it. */
+  @supports selector(::scroll-button(*)) {
+    [aria-roledescription~="gallery"] { scrollbar-width: none; }
+    [aria-roledescription~="gallery"]::scroll-button(*) { padding: 0; font: 1.125rem / 1 "Native Arrows", var(--font); }
+    [aria-roledescription~="gallery"]:dir(rtl)::scroll-button(inline-start) { content: "\2192" / "Previous"; }
+    [aria-roledescription~="gallery"]:dir(rtl)::scroll-button(inline-end) { content: "\2190" / "Next"; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       /* Not right to left: Chromium places the timeline wrong there, so the neighbors stay flat. */
