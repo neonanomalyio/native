@@ -40,7 +40,6 @@
     details::details-content {
       content-visibility: visible;
       block-size: auto;
-      opacity: 1;
       transition: none;
     }
     summary::after { content: none; }

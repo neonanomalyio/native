@@ -41,17 +41,20 @@
   details > :not(summary):first-of-type { margin-block-start: 0; }
   details > :last-child:not(summary) { margin-block-end: var(--space); }
 
+  /*
+   * The panel opens by height alone. Don't hide it another way too, such as
+   * with opacity: a page may hold a closed details open on wide screens by
+   * setting block-size and content-visibility, and its content must show.
+   */
   details::details-content {
     block-size: 0;
-    opacity: 0;
     overflow: clip;
     overflow-clip-margin: 4px; /* room for a focus ring at the panel's edge */
     transition:
       block-size var(--duration) var(--ease-out),
-      opacity var(--duration) var(--ease-out),
       content-visibility var(--duration) allow-discrete;
   }
-  details[open]::details-content { block-size: auto; opacity: 1; }
+  details[open]::details-content { block-size: auto; }
 }
 
 /*
