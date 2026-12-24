@@ -8,6 +8,9 @@ import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { Example } from "@/components/Example";
 import { getPattern, patterns } from "@/content/patterns";
+import { Code } from "@/components/Guide";
+import { addOnSize } from "@/lib/add-ons";
+import { asset } from "@/lib/asset";
 import { TestResults } from "@/components/TestResults";
 import { statusLabel, supportFor, worstStatus } from "@/lib/support";
 
@@ -43,6 +46,24 @@ function Related({ slug }: { slug: string }) {
   ));
 }
 
+/** How to load an add-on: the base stylesheet doesn't include it. */
+function AddOn({ name }: { name: string }) {
+  return (
+    <section aria-labelledby="add-on">
+      {/* In the body, so only this page loads it. */}
+      <link rel="stylesheet" href={asset(`/add-ons/${name}.css`)} />
+      <h2 id="add-on">Add it to your app</h2>
+      <p>
+        This is an add-on: <code>native.css</code> doesn&apos;t include it. Load it after native, where you want it. It
+        adds {addOnSize(name)} gzipped.
+      </p>
+      <Code>{`import "@neonanomaly/native";\nimport "@neonanomaly/native/${name}.css";`}</Code>
+      <p>Or link it with no install:</p>
+      <Code>{`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/${name}.css">`}</Code>
+    </section>
+  );
+}
+
 export default async function PatternPage({ params }: Props) {
   const pattern = getPattern((await params).slug);
   if (!pattern) notFound();
@@ -52,10 +73,13 @@ export default async function PatternPage({ params }: Props) {
       <hgroup>
         <p>
           <code>{pattern.element}</code>
+          {pattern.addOn && <small>Add-on</small>}
         </p>
         <h1>{pattern.title}</h1>
         <p>{pattern.summary}</p>
       </hgroup>
+
+      {pattern.addOn && <AddOn name={pattern.addOn} />}
 
       {pattern.sections ? (
         <>

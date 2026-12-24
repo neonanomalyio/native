@@ -59,6 +59,62 @@ export const pageSeo = {
 
 /** Keyed by the pattern's slug. The build fails if a component has no entry. */
 export const componentSeo: Record<string, Seo> = {
+  // Add-ons
+  gallery: {
+    title: "CSS image and card gallery, no JavaScript",
+    description:
+      "A coverflow-style gallery for images or cards, built from a plain HTML list. Scroll-driven CSS turns the neighbors away as you swipe, with no script.",
+  },
+  lightbox: {
+    title: "CSS lightbox with the dialog element",
+    description:
+      "Open thumbnails in a lightbox with plain HTML: a button, a dialog and an image. Escape, focus and the backdrop are handled by the browser, not a script.",
+  },
+  compare: {
+    title: "CSS before and after image slider",
+    description:
+      "Compare two images with a before and after slider in plain HTML and CSS. The divider is a real range input, so the keyboard and screen readers work.",
+  },
+  rating: {
+    title: "CSS star rating with radio buttons",
+    description:
+      "An accessible star rating made from radio buttons and CSS. Stars fill up to the choice, hovering previews it, and the form sends a plain number.",
+  },
+  timeline: {
+    title: "CSS timeline from an ordered list",
+    description:
+      "Turn an ordered list into a vertical timeline with CSS alone. Each item starts with a time element, and aria-current marks what is happening now.",
+  },
+  tree: {
+    title: "CSS tree view with nested details",
+    description:
+      "A folding file tree made from nested HTML lists and details elements. It needs no script, and find-in-page opens the branch that holds a match.",
+  },
+  "scroll-hints": {
+    title: "CSS scroll fade for wide tables",
+    description:
+      "Fade the edge of a wide table or a long tab row when there is more to scroll to. Scroll-driven CSS does the work, with no scroll listener.",
+  },
+  contents: {
+    title: "CSS table of contents with scroll spy",
+    description:
+      "A table of contents that marks the section you are reading, in CSS alone. The browser tracks the headings, so there is no scroll listener to write.",
+  },
+  glide: {
+    title: "CSS sliding tab underline and menu hover",
+    description:
+      "Make the tab underline slide and the menu highlight follow the pointer, using CSS anchor positioning. Works on plain HTML with no script to load.",
+  },
+  controls: {
+    title: "CSS animated checkbox, switch and slider",
+    description:
+      "Animated checkboxes, radios, switches and range sliders on native inputs. The slider fills and shows its value as it moves, with no JavaScript.",
+  },
+  "page-transitions": {
+    title: "CSS page transitions for any website",
+    description:
+      "Cross-fade between the pages of a normal website with one small stylesheet. It uses cross-document view transitions and respects reduced motion.",
+  },
   // Text
   typography: {
     title: "Classless CSS typography and type scale",

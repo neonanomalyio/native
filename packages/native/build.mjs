@@ -1,4 +1,4 @@
-// Concatenate src/*.css (in filename order) into dist/native.css.
+// Concatenate src/*.css (in filename order) into dist/native.css, and copy each optional add-on beside it.
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 
 const src = new URL("./src/", import.meta.url);
@@ -13,3 +13,12 @@ await writeFile(
   `/*! @neonanomaly/native v${version} | MIT | https://github.com/neonanomalyio/native */\n` + parts.join("\n"),
 );
 console.log(`dist/native.css <- ${files.join(", ")}`);
+
+// Add-ons: one file each, loaded after native.css by the apps that want them.
+const addons = new URL("./addons/", import.meta.url);
+const names = (await readdir(addons)).filter((f) => f.endsWith(".css")).sort();
+for (const f of names) {
+  const css = await readFile(new URL(f, addons), "utf8");
+  await writeFile(new URL(f, dist), `/*! @neonanomaly/native/${f} v${version} | MIT */\n` + css);
+}
+console.log(`dist/ <- ${names.join(", ")}`);

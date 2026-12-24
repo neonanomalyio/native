@@ -1,0 +1,59 @@
+/*
+ * Gallery: a carousel with one item at center stage, for cards or images. Write
+ * aria-roledescription="gallery carousel" on the list. The word "carousel" brings
+ * native's own swiping, arrows and dots; "gallery" adds the stage. The neighbors
+ * turn away as they leave the middle.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  [aria-roledescription~="gallery"] {
+    --item: min(76%, 22rem);
+    grid-auto-columns: 100%; /* of the space between the paddings: one item */
+    grid-template-columns: none;
+    gap: 0;
+    padding-inline: calc((100% - var(--item)) / 2);
+    padding-block: var(--space);
+    anchor-scope: --carousel; /* several on a page keep their own arrows */
+  }
+  [aria-roledescription~="gallery"] > li {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    perspective: 60rem;
+  }
+  [aria-roledescription~="gallery"] > li > figure { margin: 0; }
+  [aria-roledescription~="gallery"] figure img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--radius) * 1.75);
+  }
+  [aria-roledescription~="gallery"] figcaption { text-align: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Not right to left: Chromium places the timeline wrong there, so the neighbors stay flat. */
+      [aria-roledescription~="gallery"] > li { view-timeline: --native-stage inline; }
+      [aria-roledescription~="gallery"]:dir(ltr) > li > * {
+        animation: native-stage linear both;
+        animation-timeline: --native-stage;
+      }
+      /* Only pictures fade: text keeps its contrast. */
+      [aria-roledescription~="gallery"]:dir(ltr) > li > figure > img {
+        animation: native-stage-light linear both;
+        animation-timeline: --native-stage;
+      }
+    }
+  }
+  @keyframes native-stage {
+    0% { transform: translateX(-14%) rotateY(-32deg) scale(0.8); }
+    50% { transform: none; }
+    100% { transform: translateX(14%) rotateY(32deg) scale(0.8); }
+  }
+  @keyframes native-stage-light {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+}

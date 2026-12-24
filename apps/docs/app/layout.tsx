@@ -63,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href={asset("/native.css")} />
         {/* The docs' own page shells: a scrolling marketing page, and the docs' sidebar layout. */}
         <link rel="stylesheet" href={asset("/docs.css")} />
+        {/* An add-on: links between docs pages cross-fade. */}
+        <link rel="stylesheet" href={asset("/add-ons/page-transitions.css")} />
         <script dangerouslySetInnerHTML={{ __html: restore }} />
       </head>
       <body>

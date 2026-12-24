@@ -1,0 +1,62 @@
+/*
+ * Glide: selection that moves instead of jumping. One underline slides between
+ * tabs, one highlight follows the pointer down a menu, and once a tooltip is open
+ * the next one shows at once. Needs anchor positioning; without it nothing changes.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  /* The underline is one line that slides to the open tab. */
+  @supports (anchor-scope: --x) {
+    [data-layout~="tabs"] { position: relative; anchor-scope: --native-tab; }
+    [data-layout~="tabs"] > details[open] > summary { anchor-name: --native-tab; border-block-end-color: transparent; }
+    [data-layout~="tabs"]::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      position-anchor: --native-tab;
+      inset: calc(anchor(bottom) - 2px) anchor(right) auto anchor(left);
+      block-size: 2px;
+      background: var(--fg);
+      transition: left calc(var(--duration) * 1.5) var(--ease-out), right calc(var(--duration) * 1.5) var(--ease-out);
+    }
+  }
+  @supports (anchor-scope: --x) {
+    [role~="tablist"] { position: relative; anchor-scope: --native-tab; }
+    button[role~="tab"][aria-selected="true"] { anchor-name: --native-tab; border-block-end-color: transparent; }
+    [role~="tablist"]::before {
+      content: "";
+      position: absolute;
+      position-anchor: --native-tab;
+      inset: calc(anchor(bottom) - 2px) anchor(right) auto anchor(left);
+      block-size: 2px;
+      background: var(--fg);
+      transition: left calc(var(--duration) * 1.5) var(--ease-out), right calc(var(--duration) * 1.5) var(--ease-out);
+    }
+  }
+  /* Forced colors: the base stylesheet draws the selected tab with a system color. On paper there are no tabs. */
+  @media print, (forced-colors: active) {
+    :is([data-layout~="tabs"], [role~="tablist"])::before { content: none; }
+  }
+
+  /* One highlight follows the pointer from item to item. The keyboard's highlight doesn't travel. */
+  @media (hover: hover) {
+    @supports (anchor-scope: --x) {
+      [popover] > ul { position: relative; isolation: isolate; anchor-scope: --native-item; }
+      [popover] > ul > li > :is(a, button):hover { anchor-name: --native-item; }
+      [popover] > ul > li > :is(a, button):hover:not(:focus-visible) { background: transparent; }
+      [popover] > ul:has(> li > :is(a, button):hover)::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        position-anchor: --native-item;
+        inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+        border-radius: calc(var(--radius) * 0.75);
+        background: var(--surface);
+        transition: inset var(--duration) var(--ease-out);
+      }
+    }
+  }
+
+  /* Once one tooltip is open, the next one shows at once: the first wait was enough. */
+  :root:has([popover="hint"]:popover-open) [interestfor] { interest-delay-start: 0s; }
+}

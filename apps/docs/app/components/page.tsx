@@ -16,6 +16,10 @@ export default function Components() {
           Each page shows the markup, what the browser does for you, and what you still add.
         </p>
       </hgroup>
+      <p>
+        The ones marked <small>Add-on</small> are not in <code>native.css</code>. Each is its own small stylesheet, so an
+        app loads only the ones it uses.
+      </p>
       {patternsByGroup().map(({ group, items }) => (
         <section key={group} aria-labelledby={`group-${group}`}>
           <h2 id={`group-${group}`}>{group}</h2>
@@ -33,6 +37,7 @@ export default function Components() {
                 <tr key={p.slug}>
                   <th scope="row">
                     <a href={`/components/${p.slug}/`}>{p.title}</a>
+                    {p.addOn && <small>Add-on</small>}
                   </th>
                   <td>
                     <code>{p.element}</code>

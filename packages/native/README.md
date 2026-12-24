@@ -38,6 +38,17 @@ Then write plain HTML:
 </dialog>
 ```
 
+## Add-ons
+
+`native.css` holds what most apps need. Everything else is its own small stylesheet, so an app loads only the ones it uses. Load them after native:
+
+```js
+import "@neonanomaly/native";
+import "@neonanomaly/native/lightbox.css";
+```
+
+There is a gallery, lightbox, before and after slider, star rating, timeline, tree, table of contents, gliding highlights, animated controls, scroll hints and page transitions. The [components page](https://native.neonanomaly.io/components/) marks them "Add-on".
+
 ## Theming
 
 Build a theme at [native.neonanomaly.io/themes](https://native.neonanomaly.io/themes/), then turn its hash into a stylesheet:

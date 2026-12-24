@@ -53,5 +53,17 @@ export const needs: Record<string, Needs> = {
   "range-color-file": { core: ["input-range", "input-file"] },
   fieldset: { core: ["fieldset"] },
   "progress-and-meter": { core: ["progress", "meter"] },
+  gallery: { enhance: { "scroll-buttons": "No arrow buttons or dots; swipe or scroll instead", "scroll-markers": "No arrow buttons or dots; swipe or scroll instead", "scroll-driven-animations": "The neighbors stay flat" } },
+  lightbox: { core: ["dialog", "invoker-commands"], enhance: { "dialog-closedby": "A backdrop click doesn't close it" } },
+  // The drawn sliders check for scroll markers, to stay in the one engine they are tested in.
+  compare: { core: ["has"], enhance: { "scroll-markers": "No slider; the two images sit side by side" } },
+  rating: { core: ["has", "masks"] },
+  timeline: { core: ["has"] },
+  tree: { core: ["has"] },
+  "scroll-hints": { core: ["has"], enhance: { "scroll-driven-animations": "The edges don't fade" } },
+  contents: { core: ["has"], enhance: { "scroll-target-group": "The links work, but none is marked", "scroll-marker-targets": "The links work, but none is marked" } },
+  glide: { enhance: { "anchor-positioning-animations": "Highlights jump instead of sliding", "interest-invokers": "No tooltips on hover" } },
+  controls: { core: ["masks"], enhance: { "scroll-markers": "Sliders keep the browser's look" } },
+  "page-transitions": { enhance: { "cross-document-view-transitions": "Pages change with no fade" } },
   tabs: { core: ["details-name"], enhance: { "details-content": "Shows as a stacked accordion" } },
 };

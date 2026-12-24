@@ -65,6 +65,17 @@ Or link it with no install:
 
 [`packages/native/DESIGN.md`](packages/native/DESIGN.md) tells a coding agent what HTML to write: which element to use for what, how to lay out a page, example pages and a checklist. Read [how to add it to a project](https://native.neonanomaly.io/design/). The docs list every component's markup at [native.neonanomaly.io/llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
 
+## Add-ons
+
+`native.css` holds what most apps need. Everything else is its own small stylesheet, so an app loads only the ones it uses. Load them after native:
+
+```js
+import "@neonanomaly/native";
+import "@neonanomaly/native/lightbox.css";
+```
+
+There is a gallery, lightbox, before and after slider, star rating, timeline, tree, table of contents, gliding highlights, animated controls, scroll hints and page transitions. The [components page](https://native.neonanomaly.io/components/) marks them "Add-on".
+
 ## Theming
 
 <picture>
@@ -86,7 +97,7 @@ Load `native-theme.css` after `native.css`.
 
 | Path | What |
 | --- | --- |
-| `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. |
+| `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. Optional stylesheets are in `addons/`. |
 | `packages/elements` | `@neonanomaly/native-elements`: optional scripts (`<native-combobox>`, `<native-menu>`) that wrap markup which already works without them. |
 | `apps/docs` | The docs site (Next.js, static export). It is styled only by native. |
 | `examples` | Real-world pages (React, Next.js, Markdown, a CMS post, a server form) rendered with native.css alone. |

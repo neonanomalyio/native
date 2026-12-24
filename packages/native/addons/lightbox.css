@@ -1,0 +1,54 @@
+/*
+ * Lightbox: a button that holds only an image is a thumbnail, and a dialog that
+ * starts with a figure shows it large.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  button:has(> img:only-child),
+  button:has(> img:only-child):hover:not(:disabled, [aria-disabled="true"]) {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: calc(var(--radius) * 1.25);
+    overflow: clip;
+    cursor: zoom-in;
+  }
+  button > img:only-child { inline-size: 100%; transition: scale calc(var(--duration) * 2) var(--ease-out); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    button:hover > img:only-child { scale: 1.03; }
+  }
+  /* A list of thumbnails is a grid. */
+  ul:has(> li > button > img:only-child) {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+    gap: var(--space);
+  }
+  ul > li > button:has(> img:only-child) { inline-size: 100%; }
+  ul > li > button > img:only-child { aspect-ratio: 1; object-fit: cover; }
+
+  dialog:has(> figure:first-child) {
+    inline-size: fit-content;
+    max-inline-size: calc(100vw - 2 * var(--space-xl));
+    padding: var(--space);
+  }
+  dialog:has(> figure:first-child)::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(8px); }
+  dialog > figure:first-child { margin: 0; }
+  dialog > figure:first-child > img { max-block-size: calc(100dvh - 8rem); inline-size: auto; }
+  dialog > figure:first-child > figcaption { padding-inline: var(--space-xs); }
+  /* The close button sits on the picture's corner. */
+  dialog > figure:first-child ~ form[method="dialog"] {
+    position: absolute;
+    inset-block-start: var(--space-lg);
+    inset-inline-end: var(--space-lg);
+    margin: 0;
+  }
+  dialog > figure:first-child ~ form[method="dialog"] > button {
+    background: color-mix(in oklch, var(--bg) 85%, transparent);
+    color: var(--fg);
+    border-color: transparent;
+    backdrop-filter: blur(16px);
+  }
+}

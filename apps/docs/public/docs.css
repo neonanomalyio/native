@@ -996,6 +996,24 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
   body > div > main figure:has(> pre + button) > button:hover { background: var(--bg); }
 }
 
+/* Add-ons: a small tag beside the name of a component that has its own stylesheet. */
+@layer docs {
+  :is(table[aria-labelledby^="group-"] th, main > hgroup > p, main > hgroup + p) > small {
+    display: inline-block;
+    margin-inline-start: var(--space);
+    padding: 0 var(--space-sm);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font: 500 0.75rem / 1.6 var(--font);
+    white-space: nowrap;
+  }
+  main > hgroup + p > small { margin-inline: 0; }
+  /* The "On this page" demo scrolls in its own box, so its marker can be seen moving. */
+  [aria-label="On this page example"] [role="region"] { block-size: 14rem; overflow-y: auto; padding-inline: var(--space-xl); }
+  [aria-label="On this page example"] aside { flex-basis: 8rem; position: static; }
+}
+
 /* Component pages: the "Example" heading is for screen readers and the outline only. */
 @layer docs {
   #example {

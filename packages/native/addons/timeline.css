@@ -1,0 +1,40 @@
+/* Timeline: an ordered list whose items each start with a <time>. */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  ol:has(> li > time:first-child) {
+    list-style: none;
+    padding: 0;
+  }
+  ol > li:has(> time:first-child) {
+    position: relative;
+    padding-inline-start: var(--space-2xl);
+    padding-block-end: var(--space-2xl);
+  }
+  ol > li:has(> time:first-child):last-child { padding-block-end: 0; }
+  ol > li:has(> time:first-child)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(0.5lh - 0.3125rem);
+    inset-inline-start: 0;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+  }
+  /* The line runs from this dot to the next one. */
+  ol > li:has(> time:first-child):not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(0.5lh + 0.5625rem) calc(-0.5lh + 0.5625rem);
+    inset-inline-start: calc(0.3125rem - 0.5px);
+    border-inline-start: 1px solid var(--border);
+  }
+  ol > li[aria-current]:has(> time:first-child)::before { background: var(--accent); border-color: var(--accent); }
+  ol > li[aria-current]:has(> time:first-child) { font-weight: inherit; }
+  @media (forced-colors: active) {
+    ol > li[aria-current]:has(> time:first-child)::before { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
+  }
+  ol > li > time:first-child { display: block; font-size: var(--small); line-height: calc(1.6rem); color: var(--muted); }
+  ol > li:has(> time:first-child) > :is(h2, h3, h4, h5, h6) { margin-block: 0 var(--space-xs); font-size: 1rem; }
+  ol > li:has(> time:first-child) > :last-child { margin-block-end: 0; }
+}

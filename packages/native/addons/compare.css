@@ -1,0 +1,79 @@
+/*
+ * Before and after: a figure with two images and a range input. The slider is
+ * the divider. Its thumb is a view timeline, so its position drives the clip
+ * with no script. Without that, the two images sit side by side. The scroll-marker
+ * check limits the slider to Chromium, the only engine it's tested in.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  figure:has(> img + img + input[type="range"]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space);
+  }
+  figure:has(> img + img + input[type="range"]) > img { inline-size: 100%; }
+  figure:has(> img + img + input[type="range"]) > figcaption { grid-column: 1 / -1; }
+  figure > img + img + input[type="range"] { display: none; }
+
+  @supports (inline-size: attr(x type(<length>))) and (timeline-scope: --x) and (scroll-marker-group: after) and selector(::-webkit-slider-thumb) {
+    figure:has(> img + img + input[type="range"]) {
+      --handle: 2.5rem;
+      timeline-scope: --native-divide;
+      grid-template-columns: minmax(0, 1fr);
+      overflow-x: clip;
+      overflow-clip-margin: 4px;
+      animation: native-divide linear both;
+      animation-timeline: --native-divide;
+      animation-range: contain;
+    }
+    figure:has(> img + img + input[type="range"]) > :is(img, input) { grid-area: 1 / 1; }
+    figure > img:has(+ input[type="range"]) { clip-path: inset(0 0 0 calc(var(--native-divide) * 100%)); }
+    /* A slider's insides always run left to right. */
+    figure:dir(rtl):has(> img + img + input[type="range"]) { animation-direction: reverse; }
+    figure:dir(rtl) > img:has(+ input[type="range"]) { clip-path: inset(0 calc(var(--native-divide) * 100%) 0 0); }
+
+    figure > img + img + input[type="range"] {
+      appearance: none;
+      display: block;
+      z-index: 1;
+      inline-size: calc(100% + var(--handle));
+      max-inline-size: none;
+      block-size: 100%;
+      margin-inline: calc(var(--handle) / -2);
+      background: none;
+      cursor: ew-resize;
+      outline: none;
+    }
+    figure > img + img + input[type="range"]::-webkit-slider-runnable-track {
+      block-size: 100%;
+      overflow: hidden;
+      background: none;
+    }
+    figure > img + img + input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      view-timeline: --native-divide inline;
+      inline-size: var(--handle);
+      block-size: 100%;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      /* A round grip with two carets, on a 2px line. */
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23fff'/%3E%3Cpath d='M16 14l-6 6 6 6M24 14l6 6-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / var(--handle) no-repeat,
+        linear-gradient(#fff 0 0) center / 2px 100% no-repeat;
+      filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.5));
+    }
+    figure:has(> img + img + input[type="range"]:focus-visible) > img { outline: 2px solid var(--muted); outline-offset: 2px; }
+  }
+  @property --native-divide {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0.5;
+  }
+  /* The timeline runs from the end of the track to its start. */
+  @keyframes native-divide {
+    from { --native-divide: 1; }
+    to { --native-divide: 0; }
+  }
+}
