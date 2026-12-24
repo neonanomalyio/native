@@ -224,7 +224,7 @@ export const morePatterns: Pattern[] = [
   </dialog>
 </nav>`,
     free: [
-      "Everything a modal dialog gets: inert background, Escape, focus moving in and back out.",
+      "Everything a modal dialog gets: inert background that doesn't scroll, Escape, focus moving in and back out.",
       "closedby=\"any\" closes it when you click the backdrop.",
       "Inside a nav, the menu's links are still part of the navigation landmark.",
     ],
