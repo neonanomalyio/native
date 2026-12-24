@@ -309,7 +309,7 @@ export default function Themes() {
                   Install native.
                   <pre>
                     <code>npm install @neonanomaly/native</code>
-                    <button type="button" aria-label="Copy install command" hidden>
+                    <button type="button" aria-label="Copy install command" hidden suppressHydrationWarning>
                     <svg aria-hidden="true">
                       <use href={icon("copy")} />
                     </svg>
@@ -322,7 +322,7 @@ export default function Themes() {
                     <code id="theme-init" suppressHydrationWarning>
                       {`npx @neonanomaly/native init ${E.encode(defaults)}`}
                     </code>
-                    <button type="button" aria-label="Copy init command" hidden>
+                    <button type="button" aria-label="Copy init command" hidden suppressHydrationWarning>
                     <svg aria-hidden="true">
                       <use href={icon("copy")} />
                     </svg>
@@ -339,7 +339,7 @@ export default function Themes() {
                   Install native.
                   <pre>
                     <code>npm install @neonanomaly/native</code>
-                    <button type="button" aria-label="Copy install command" hidden>
+                    <button type="button" aria-label="Copy install command" hidden suppressHydrationWarning>
                     <svg aria-hidden="true">
                       <use href={icon("copy")} />
                     </svg>
@@ -350,7 +350,7 @@ export default function Themes() {
                   Save this as <code>native-theme.css</code>.
                   <pre>
                     <code id="theme-css" suppressHydrationWarning>{defaultCss}</code>
-                    <button type="button" aria-label="Copy theme CSS" hidden>
+                    <button type="button" aria-label="Copy theme CSS" hidden suppressHydrationWarning>
                     <svg aria-hidden="true">
                       <use href={icon("copy")} />
                     </svg>

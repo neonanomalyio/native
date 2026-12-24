@@ -76,7 +76,7 @@ export default function Design() {
         <pre tabIndex={0}>
           <code>{designMd()}</code>
         </pre>
-        <button type="button" aria-label="Copy DESIGN.md" hidden>
+        <button type="button" aria-label="Copy DESIGN.md" hidden suppressHydrationWarning>
           <svg aria-hidden="true">
             <use href={icon("copy")} />
           </svg>

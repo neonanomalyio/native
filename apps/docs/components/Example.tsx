@@ -12,7 +12,7 @@ export function Example({ html, label, live = true }: { html: string; label: str
         <code>{html}</code>
       </pre>
       {/* Shown by the copy script; without JavaScript the code is still selectable. */}
-      <button type="button" aria-label={`Copy ${label} code`} hidden>
+      <button type="button" aria-label={`Copy ${label} code`} hidden suppressHydrationWarning>
         <svg aria-hidden="true">
           <use href={icon("copy")} />
         </svg>

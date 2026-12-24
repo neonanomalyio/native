@@ -15,7 +15,7 @@ export function Command({ children, label }: { children: string; label: string }
   return (
     <pre>
       <code>{children}</code>
-      <button type="button" aria-label={`Copy ${label} command`} hidden>
+      <button type="button" aria-label={`Copy ${label} command`} hidden suppressHydrationWarning>
         <svg aria-hidden="true">
           <use href={icon("copy")} />
         </svg>
