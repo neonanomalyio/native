@@ -847,7 +847,7 @@ const order = [
   "typography", "quotes", "code", "changes", "footnotes", "dates-and-data", "math", "ruby",
   "stack", "cluster", "spread", "sidebar", "grid",
   "page-header", "description-list", "media", "audio", "embeds", "table", "card", "steps", "accordion", "carousel",
-  "navigation", "search", "tabs",
+  "breadcrumbs", "pagination", "search", "tabs",
   "buttons", "toolbar",
   "text-fields", "textarea", "select", "listbox", "datalist", "date-and-time", "choices", "range-color-file", "fieldset", "validation",
   "progress-and-meter", "toast",

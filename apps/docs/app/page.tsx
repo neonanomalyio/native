@@ -57,10 +57,10 @@ const elements = [
   ['[role="switch"]', "choices"],
   ["<datalist>", "datalist"],
   ["<figure>", "media"],
-  ["<nav>", "navigation"],
+  ["<nav>", "breadcrumbs"],
   ["<aside>", "sidebar"],
   [":user-invalid", "validation"],
-  ["[aria-current]", "navigation"],
+  ["[aria-current]", "pagination"],
   ["[aria-busy]", "buttons"],
   ["<search>", "search"],
 ] as const;
@@ -84,7 +84,7 @@ export default function Home() {
       <main id="content" tabIndex={-1}>
         <section aria-labelledby="hero">
           <div>
-            <p>
+            <p suppressHydrationWarning>
               <kbd>Tab</kbd> to see what native does
             </p>
             <h1 id="hero">
@@ -94,7 +94,7 @@ export default function Home() {
             <div>
               <pre>
                 <code>npm install @neonanomaly/native</code>
-                <button type="button" aria-label="Copy install command" hidden>
+                <button type="button" aria-label="Copy install command" hidden suppressHydrationWarning>
                   <svg aria-hidden="true">
                     <use href={icon("copy")} />
                   </svg>

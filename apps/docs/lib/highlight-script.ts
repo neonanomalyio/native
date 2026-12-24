@@ -63,7 +63,7 @@ const source = () => {
     if (/^(\$ |(npm|pnpm|npx|yarn|curl|git) )/.test(t)) return scan(text, shell, ["comment", "string", "command", "attr"]);
     if (/^(import|export|const|function|"use |'use )/m.test(t)) return scan(text, js, ["comment", "string", "attr", "keyword", "tag", "number"]);
     if (t.startsWith("<")) return html(text);
-    if (/^(@[\w-]+|:root|[\w\s.:#\[\]="*>~+(),-]+\{)/.test(t)) return scan(text, css, ["comment", "string", "keyword", "property", "number", "punct"]);
+    if (/^(@[\w-]+|:root|[\w\s.:#\[\]="*^$|>~+(),-]+\{)/.test(t)) return scan(text, css, ["comment", "string", "keyword", "property", "number", "punct"]);
     return [];
   }
 

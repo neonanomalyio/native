@@ -13,16 +13,19 @@
  * The docs' own page shells. native leaves those to each app; this file is the docs
  * site's, and the only CSS here besides the library.
  *
- * Every page scrolls as a normal page in one 70rem column, under the same sticky header.
+ * Every page scrolls as a normal page in one 80rem column, under the same sticky header.
  * Marketing pages (a <main> right in the body) fill the column; docs pages put a sidebar in it.
  */
 @layer docs {
   body {
-    --column: 70rem;
+    --column: 80rem;
     --gutter: max(var(--space-xl), (100% - var(--column)) / 2);
   }
   /* Links into a page stop below the sticky header. */
   html { scroll-padding-block-start: 6rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(nav[aria-label="On this page"]) { scroll-behavior: smooth; }
+  }
 
   /* A main that the skip link focuses gets no focus ring. */
   body main:focus { outline: none; }
@@ -168,7 +171,7 @@
 
 /* Docs pages: the sidebar and the page, side by side in the column. */
 @layer docs {
-  body > div:has(> aside:first-child + main) {
+  body > div:has(> aside:first-child ~ main) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     padding-inline: var(--gutter);
@@ -178,6 +181,8 @@
 
     /* Narrow: the sidebar is a closed <details> above the page. */
     > aside { border-block: 1px solid var(--border); }
+    > aside + aside { border-block-start: 0; }
+    > aside + aside h2 { display: none; }
     > aside details { border: 0; }
     > aside summary { font-size: var(--small); }
     > aside details > :last-child { margin-block-end: var(--space-xl); }
@@ -188,8 +193,8 @@
     > aside a[aria-current] { color: var(--fg); font-weight: 500; }
 
     @media (min-width: 60rem) {
-      grid-template-columns: 11.5rem minmax(0, 1fr);
-      column-gap: 5rem;
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      column-gap: 4rem;
 
       > main { padding-block: 4rem 5rem; }
       > aside {
@@ -216,6 +221,45 @@
        * scrolled to the current page's link, with no script.
        */
       > aside li:has(> a[aria-current="page"]) { scroll-initial-target: nearest; scroll-snap-align: center; }
+
+      /* Not wide enough for three columns: "On this page" stays a closed bar, above the page. */
+      > aside:first-child { grid-row: 1 / span 2; }
+      > :is(aside + aside, main) { grid-column: 2; }
+      &:has(> aside + aside) { grid-template-rows: auto 1fr; }
+    }
+    @media (min-width: 60rem) and (max-width: 74.99rem) {
+      > aside + aside { position: static; max-block-size: none; margin-block-start: 3rem; padding-block: 0; border-block: 1px solid var(--border); mask: none; overflow: visible; }
+      > aside + aside summary { display: flex; }
+      > aside + aside details:not([open])::details-content { block-size: 0; content-visibility: hidden; }
+      > aside + aside + main { padding-block-start: var(--space-2xl); }
+    }
+    @media (min-width: 75rem) {
+      &:has(> aside + aside) { grid-template-columns: 12.5rem minmax(0, 1fr) 11rem; column-gap: 3.5rem; }
+      > aside:first-child, > aside + aside, > main { grid-row: 1; }
+      > aside + aside { grid-column: 3; border: 0; }
+      > aside + aside h2 { display: block; }
+    }
+
+    /* "On this page": a rail with a marker beside the section being read. */
+    > aside + aside ul {
+      scroll-target-group: auto;
+      position: relative;
+      anchor-scope: --here;
+      border-inline-start: 1px solid var(--border);
+      padding-inline-start: var(--space-lg);
+    }
+    > aside + aside a:target-current { color: var(--fg); font-weight: 500; anchor-name: --here; }
+    @supports (anchor-scope: --x) and selector(:target-current) {
+      > aside + aside ul::before {
+        content: "";
+        position: absolute;
+        position-anchor: --here;
+        inset-block: anchor(start) anchor(end);
+        inset-inline-start: -1px;
+        border-inline-start: 1px solid var(--fg);
+        transition: inset-block calc(var(--duration) * 1.5) var(--ease-out);
+      }
+      @media (forced-colors: active) { > aside + aside ul::before { border-inline-start: 3px solid Highlight; } }
     }
   }
 
@@ -248,10 +292,6 @@
     /* Swatches: four to a row. */
     > section > ul:has(> li > figure) { max-inline-size: none; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); }
     > section > ul:has(> li > figure > iframe) { grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
-
-    > nav[aria-label="On this page"] { margin-block-end: 3rem; font-size: var(--small); }
-    > nav[aria-label="On this page"] a { color: var(--muted); font-weight: 500; }
-    > nav[aria-label="On this page"] a:hover { color: var(--fg); }
 
     > nav[aria-label="Next"] { margin-block-start: 5rem; padding-block-start: var(--space-2xl); border-block-start: 1px solid var(--border); }
     > nav[aria-label="Next"] > a { display: inline-flex; align-items: center; gap: var(--space-sm); font-size: var(--small); font-weight: 500; }
@@ -410,7 +450,7 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 2.5rem var(--space-xl);
-    inline-size: min(70rem, 100% - 2 * var(--space-xl));
+    inline-size: min(var(--column), 100% - 2 * var(--space-xl));
     margin: 4rem auto var(--space-xl);
     padding: 6rem var(--pad) 1.5rem;
     border-radius: 1.5rem;
@@ -962,38 +1002,104 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
  * below it, and a copy button in the corner of the source.
  */
 @layer docs {
-  body > div > main figure:has(> pre + button) {
+  body > div > main figure:has(> :is(pre, details) + button) {
     display: grid;
     grid-template: "demo" auto "code" auto / minmax(0, 1fr);
     gap: 0;
     border: 1px solid var(--border);
     border-radius: 0.875rem;
-    overflow: hidden;
+    overflow: clip;
   }
-  body > div > main figure:has(> pre + button) > [role="group"] {
+  body > div > main figure:has(> :is(pre, details) + button) > [role="group"] {
     grid-area: demo;
     padding: 2.5rem var(--space-2xl);
     background: var(--bg);
     border-block-end: 1px solid var(--border);
   }
-  body > div > main figure:has(> pre + button) > pre {
+  body > div > main figure:has(> :is(pre, details) + button) > :is(pre, details) {
     grid-area: code;
     margin: 0;
     border: 0;
     border-radius: 0;
-    padding-inline-end: calc(var(--control) + var(--space-lg) * 2);
-    max-block-size: 28rem;
-    overflow: auto;
+    background: var(--surface);
   }
-  body > div > main figure:has(> pre + button) > button {
+  body > div > main figure:has(> :is(pre, details) + button) pre { padding-inline-end: calc(var(--control) + var(--space-lg) * 2); }
+  body > div > main figure:has(> :is(pre, details) + button) > button {
     grid-area: code;
+    position: relative;
+    z-index: 1; /* above a folded block */
     justify-self: end;
     align-self: start;
     margin: var(--space-sm);
     background: var(--surface);
   }
-  body > div > main figure:has(> pre + button) > button { border: 1px solid var(--border); }
-  body > div > main figure:has(> pre + button) > button:hover { background: var(--bg); }
+  body > div > main figure:has(> :is(pre, details) + button) > button { border: 1px solid var(--border); }
+  body > div > main figure:has(> :is(pre, details) + button) > button:hover { background: var(--bg); }
+}
+
+/*
+ * Long code: a <details> whose first lines show while it's closed, fading out under
+ * "View code". Open, the button follows along the bottom of the window.
+ */
+@layer docs {
+  @media screen {
+    @supports selector(::details-content) {
+      body > div > main details:has(> summary + pre) {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        margin-block: var(--space-xl);
+        border: 1px solid var(--border);
+        border-radius: 0.875rem;
+        background: var(--surface);
+        scroll-margin-block-start: 5rem;
+        overflow: clip;
+
+        > pre { margin: 0; padding: var(--space-xl) 1.25rem; border: 0; background: none; font-size: 0.8125rem; }
+        > pre > code { font-size: inherit; }
+        &::details-content { min-inline-size: 0; overflow-clip-margin: 0px; }
+        &:not([open])::details-content {
+          block-size: 11rem;
+          content-visibility: visible;
+          mask: linear-gradient(black 2rem, transparent calc(100% - 1rem));
+        }
+
+        > summary {
+          order: 1;
+          position: sticky;
+          inset-block-end: var(--space-xl);
+          z-index: 1;
+          align-self: center;
+          margin-block: var(--space) var(--space-xl);
+          padding: 0 var(--space-lg);
+          border: 1px solid var(--border);
+          background: var(--bg);
+          font-size: var(--small);
+          transition: background-color var(--duration) ease;
+        }
+        > summary::after { content: none; }
+        > summary:hover { background: color-mix(in oklch, var(--fg) 8%, var(--bg)); text-decoration-line: none; }
+        &:not([open]) > summary { position: absolute; margin: 0; }
+        &:not([open]) > summary > span + span, &[open] > summary > span:first-child { display: none; }
+      }
+      /* In an example, the figure is the frame. */
+      body > div > main figure:has(> details + button) > details { margin: 0; border: 0; border-radius: 0; }
+    }
+  }
+  @media print { details > summary:has(+ pre) { display: none; } }
+}
+
+/* Demos that need a rule of their own. */
+@layer docs {
+  /* The breadcrumb divider demo: the same CSS its page shows. */
+  [aria-label="Change the divider example"] nav[aria-label^="Breadcrumb"] li + li::before {
+    content: "/" / "";
+    inline-size: auto;
+    block-size: auto;
+    background: none;
+    mask: none;
+    color: var(--muted);
+  }
 }
 
 /* Component pages: the "Example" heading is for screen readers and the outline only. */
@@ -1069,7 +1175,6 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
     body > div > aside a { display: flex; align-items: center; min-block-size: 2.75rem; }
     body > div > aside summary { min-block-size: 2.75rem; }
     body > div > main > nav a { min-block-size: 2.75rem; }
-    body > div > main > nav[aria-label="On this page"] a { display: inline-flex; align-items: center; }
     table[aria-labelledby^="group-"] tbody th { position: relative; }
     table[aria-labelledby^="group-"] tbody th > a::after { content: ""; position: absolute; inset: 0; }
     main > figure > figcaption > a { display: inline-block; padding-block: 0.75rem; }
