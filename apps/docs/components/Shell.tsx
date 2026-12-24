@@ -1,4 +1,4 @@
-import { patternsByGroup } from "@/content/patterns";
+import { patternsByGroup, tagsOf } from "@/content/patterns";
 import { comparisons } from "@/content/compare";
 import { examples } from "@/content/examples";
 import { guides } from "@/lib/guides";
@@ -72,6 +72,9 @@ export function Shell({ current, contents, children }: { current: string; conten
                         <a href={href} aria-current={mark(href)}>
                           {p.title}
                         </a>
+                        {tagsOf(p).map((tag) => (
+                          <small key={tag}>{tag}</small>
+                        ))}
                       </li>
                     );
                   })}

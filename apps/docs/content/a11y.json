@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "browser": "Chromium 159",
   "axe": "4.14.1",
   "patterns": {
@@ -200,6 +200,41 @@
       ],
       "motion": []
     },
+    "compare": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "slider \"Show more of the noon picture\""
+      ],
+      "tree": [
+        {
+          "label": "Before and after example",
+          "snapshot": "- group \"Before and after example\":\n  - figure \"The same valley at noon and at night.\":\n    - img \"The valley at noon, green under a clear sky\"\n    - img \"The same valley at night, blue under a full moon\"\n    - slider \"Show more of the noon picture\": \"50\"\n    - text: The same valley at noon and at night."
+        }
+      ],
+      "motion": []
+    },
+    "contents": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Route\"",
+        "link \"Weather\"",
+        "link \"Gear\"",
+        "region \"Notes\""
+      ],
+      "tree": [
+        {
+          "label": "On this page example",
+          "snapshot": "- group \"On this page example\":\n  - complementary:\n    - navigation \"Trip notes\":\n      - list:\n        - listitem:\n          - link \"Route\":\n            - /url: \"#notes-route\"\n        - listitem:\n          - link \"Weather\":\n            - /url: \"#notes-weather\"\n        - listitem:\n          - link \"Gear\":\n            - /url: \"#notes-gear\"\n  - region \"Notes\":\n    - heading \"Route\" [level=3]\n    - paragraph: Follow the stream to the bridge, then keep left. The path climbs through pines for an hour before it opens onto the meadow.\n    - heading \"Weather\" [level=3]\n    - paragraph: Clear until noon, with cloud from the west after two. Start early and be off the ridge by one.\n    - heading \"Gear\" [level=3]\n    - paragraph: Layers, two liters of water, a headlamp and the paper map. Leave the second stove at the hut."
+        }
+      ],
+      "motion": []
+    },
     "datalist": {
       "axe": {
         "light": [],
@@ -365,6 +400,42 @@
       ],
       "motion": []
     },
+    "gallery": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "list \"Landscapes\"",
+        "list \"Landscapes\"",
+        "list \"Landscapes\"",
+        "list \"Landscapes\"",
+        "list \"Landscapes\"",
+        "list \"Landscapes\"",
+        "list \"Landscapes\"",
+        "list \"Plan a trip\"",
+        "list \"Plan a trip\"",
+        "list \"Plan a trip\"",
+        "list \"Plan a trip\"",
+        "list \"Plan a trip\"",
+        "list \"Plan a trip\"",
+        "link \"Open the trail map\"",
+        "link \"See the weather\"",
+        "link \"Compare the huts\"",
+        "link \"Open the gear list\""
+      ],
+      "tree": [
+        {
+          "label": "Images example",
+          "snapshot": "- group \"Images example\":\n  - list \"Landscapes\":\n    - listitem \"1 of 5\":\n      - figure \"Dawn over the ridge\":\n        - img \"Pink dawn over layered blue ridges\"\n        - text: Dawn over the ridge\n    - listitem \"2 of 5\":\n      - figure \"Noon on the plateau\":\n        - img \"Bright noon sky over green hills\"\n        - text: Noon on the plateau\n    - listitem \"3 of 5\":\n      - figure \"Red desert\":\n        - img \"A low sun over red desert dunes\"\n        - text: Red desert\n    - listitem \"4 of 5\":\n      - figure \"Winter light\":\n        - img \"A pale sun over snowy blue mountains\"\n        - text: Winter light\n    - listitem \"5 of 5\":\n      - figure \"Moonrise\":\n        - img \"A full moon and stars over dark hills\"\n        - text: Moonrise"
+        },
+        {
+          "label": "Cards example",
+          "snapshot": "- group \"Cards example\":\n  - list \"Plan a trip\":\n    - listitem \"1 of 4\":\n      - article:\n        - heading \"Trail map\" [level=3]\n        - paragraph: Forty marked routes, with the steep ones left in.\n        - link \"Open the trail map\":\n          - /url: \"#trail-map\"\n    - listitem \"2 of 4\":\n      - article:\n        - heading \"Weather\" [level=3]\n        - paragraph: Wind and cloud for the next three mornings.\n        - link \"See the weather\":\n          - /url: \"#weather\"\n    - listitem \"3 of 4\":\n      - article:\n        - heading \"Huts\" [level=3]\n        - paragraph: Which ones have a stove, and which have a view.\n        - link \"Compare the huts\":\n          - /url: \"#huts\"\n    - listitem \"4 of 4\":\n      - article:\n        - heading \"Gear list\" [level=3]\n        - paragraph: Everything you need, and two things you don't.\n        - link \"Open the gear list\":\n          - /url: \"#gear\""
+        }
+      ],
+      "motion": []
+    },
     "grid": {
       "axe": {
         "light": [],
@@ -375,6 +446,24 @@
         {
           "label": "Grid example",
           "snapshot": "- group \"Grid example\":\n  - list:\n    - listitem:\n      - article:\n        - heading \"Starter\" [level=3]\n        - paragraph: For one person trying things out.\n    - listitem:\n      - article:\n        - heading \"Team\" [level=3]\n        - paragraph: For small teams who share work.\n    - listitem:\n      - article:\n        - heading \"Business\" [level=3]\n        - paragraph: For companies with many teams.\n    - listitem:\n      - article:\n        - heading \"Enterprise\" [level=3]\n        - paragraph: For organizations with custom needs."
+        }
+      ],
+      "motion": []
+    },
+    "lightbox": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Open photo: Dawn over the ridge\"",
+        "button \"Open photo: Noon on the plateau\"",
+        "button \"Open photo: Red desert\""
+      ],
+      "tree": [
+        {
+          "label": "Lightbox example",
+          "snapshot": "- group \"Lightbox example\":\n  - list:\n    - listitem:\n      - 'button \"Open photo: Dawn over the ridge\"':\n        - 'img \"Open photo: Dawn over the ridge\"'\n    - listitem:\n      - 'button \"Open photo: Noon on the plateau\"':\n        - 'img \"Open photo: Noon on the plateau\"'\n    - listitem:\n      - 'button \"Open photo: Red desert\"':\n        - 'img \"Open photo: Red desert\"'"
         }
       ],
       "motion": []
@@ -435,6 +524,15 @@
           "snapshot": "- group \"Page header example\":\n  - heading \"Release notes\" [level=2]\n  - paragraph: Everything that changed in native 0.1."
         }
       ],
+      "motion": []
+    },
+    "page-transitions": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [],
       "motion": []
     },
     "pagination": {
@@ -516,6 +614,22 @@
         {
           "label": "Range, color and file example",
           "snapshot": "- group \"Range, color and file example\":\n  - text: Altitude alarm, 500 to 4,000 m\n  - slider \"Altitude alarm, 500 to 4,000 m\": \"2400\"\n  - text: Volume\n  - slider \"Volume\": \"60\"\n  - text: Highlight color\n  - textbox \"Highlight color\": \"#ffcc00\"\n  - text: Attachment\n  - button \"Attachment\""
+        }
+      ],
+      "motion": []
+    },
+    "rating": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "radio \"4 stars\""
+      ],
+      "tree": [
+        {
+          "label": "Star rating example",
+          "snapshot": "- group \"Star rating example\":\n  - group \"How was the hike?\":\n    - text: How was the hike?\n    - radio \"1 star\"\n    - text: 1 star\n    - radio \"2 stars\"\n    - text: 2 stars\n    - radio \"3 stars\"\n    - text: 3 stars\n    - radio \"4 stars\" [checked]\n    - text: 4 stars\n    - radio \"5 stars\"\n    - text: 5 stars"
         }
       ],
       "motion": []
@@ -718,6 +832,20 @@
       ],
       "motion": []
     },
+    "timeline": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [],
+      "tree": [
+        {
+          "label": "Timeline example",
+          "snapshot": "- group \"Timeline example\":\n  - list:\n    - listitem:\n      - time: 6:10 AM\n      - heading \"Left the hut\" [level=3]\n      - paragraph: Frost on the door, stars still out.\n    - listitem:\n      - time: 9:30 AM\n      - heading \"Reached the saddle\" [level=3]\n      - paragraph: First sun, second breakfast.\n    - listitem:\n      - time: 12:05 PM\n      - heading \"On the summit\" [level=3]\n      - paragraph: Clear in every direction."
+        }
+      ],
+      "motion": []
+    },
     "toast": {
       "axe": {
         "light": [],
@@ -766,6 +894,24 @@
         {
           "label": "Tooltip example",
           "snapshot": "- group \"Tooltip example\":\n  - button \"Save\"\n  - button \"Share\""
+        }
+      ],
+      "motion": []
+    },
+    "tree": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "summary \"app\"",
+        "summary \"gallery\"",
+        "summary \"settings\""
+      ],
+      "tree": [
+        {
+          "label": "Tree example",
+          "snapshot": "- group \"Tree example\":\n  - list:\n    - listitem:\n      - group:\n        - text: app\n        - list:\n          - listitem:\n            - group:\n              - text: gallery\n              - list:\n                - listitem: layout.tsx\n                - listitem: page.tsx\n          - listitem:\n            - group: settings\n          - listitem: layout.tsx\n    - listitem: package.json"
         }
       ],
       "motion": []

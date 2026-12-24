@@ -20,6 +20,9 @@ Or link it with no install, from jsDelivr:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/native.css">
 \`\`\``;
 
+/** Which stylesheet to load as well, for the components native.css leaves out. */
+const addOn = (p: Pattern) => (p.addOn ? ` Add-on: load \`@neonanomaly/native/${p.addOn}.css\` after native.css.` : "");
+
 export function llms() {
   const lines = [
     `# ${site.name}`,
@@ -44,7 +47,7 @@ export function llms() {
     ...patternsByGroup().flatMap(({ group, items }) => [
       `### ${group}`,
       "",
-      ...items.map((p) => `- [${p.title}](${site.url}/components/${p.slug}/): \`${p.element}\` ${p.summary}`),
+      ...items.map((p) => `- [${p.title}](${site.url}/components/${p.slug}/): \`${p.element}\` ${p.summary}${addOn(p)}`),
       "",
     ]),
     "## Examples",
@@ -69,7 +72,7 @@ export function llmsFull() {
     ...items.flatMap((p) => [
       `### ${p.title}`,
       "",
-      `\`${p.element}\` ${p.summary}`,
+      `\`${p.element}\` ${p.summary}${addOn(p)}`,
       "",
       markup(p),
       "",
