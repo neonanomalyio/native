@@ -15,6 +15,8 @@ export type Pattern = {
   summary: string;
   /** An optional stylesheet, loaded after native.css: packages/native/addons/<name>.css. */
   addOn?: string;
+  /** Short labels shown beside the name, in the sidebar and the index. Add-ons get "Add-on" by themselves. */
+  tags?: string[];
   /** The demo markup. It is rendered as-is and shown as the code sample, so the two never drift. */
   html?: string;
   /** Longer patterns split into sections, each with its own example. Used instead of html. */
@@ -897,6 +899,8 @@ ${tabsScript}
 ];
 
 export const patterns: Pattern[] = [...basePatterns, ...morePatterns, ...textPatterns, ...layoutPatterns, ...addOnPatterns];
+
+export const tagsOf = (p: Pattern) => [...(p.addOn ? ["Add-on"] : []), ...(p.tags ?? [])];
 
 export function getPattern(slug: string) {
   return patterns.find((p) => p.slug === slug);

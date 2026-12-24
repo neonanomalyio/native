@@ -2,7 +2,7 @@ import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
 import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
-import { patternsByGroup, patterns } from "@/content/patterns";
+import { patternsByGroup, patterns, tagsOf } from "@/content/patterns";
 
 export const metadata: Metadata = pageMeta("/components/", pageSeo.components);
 
@@ -37,7 +37,9 @@ export default function Components() {
                 <tr key={p.slug}>
                   <th scope="row">
                     <a href={`/components/${p.slug}/`}>{p.title}</a>
-                    {p.addOn && <small>Add-on</small>}
+                    {tagsOf(p).map((tag) => (
+                      <small key={tag}>{tag}</small>
+                    ))}
                   </th>
                   <td>
                     <code>{p.element}</code>

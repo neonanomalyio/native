@@ -188,8 +188,8 @@
     > aside a[aria-current] { color: var(--fg); font-weight: 500; }
 
     @media (min-width: 60rem) {
-      grid-template-columns: 11.5rem minmax(0, 1fr);
-      column-gap: 5rem;
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      column-gap: 4rem;
 
       > main { padding-block: 4rem 5rem; }
       > aside {
@@ -996,9 +996,9 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
   body > div > main figure:has(> pre + button) > button:hover { background: var(--bg); }
 }
 
-/* Add-ons: a small tag beside the name of a component that has its own stylesheet. */
+/* Tags: small labels beside a component's name, like "Add-on". In the sidebar they line up on the right. */
 @layer docs {
-  :is(table[aria-labelledby^="group-"] th, main > hgroup > p, main > hgroup + p) > small {
+  :is(table:where([aria-labelledby^="group-"]) th, main > hgroup > p, main > hgroup + p, div > aside li) > small {
     display: inline-block;
     margin-inline-start: var(--space);
     padding: 0 var(--space-sm);
@@ -1009,6 +1009,9 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
     white-space: nowrap;
   }
   main > hgroup + p > small { margin-inline: 0; }
+  body > div > aside li:has(> small) { display: flex; align-items: center; }
+  body > div > aside li:has(> small) > a + small { margin-inline-start: auto; }
+  body > div > aside li:has(> small) > small { flex: none; font-size: 0.6875rem; }
   /* The "On this page" demo scrolls in its own box, so its marker can be seen moving. */
   [aria-label="On this page example"] [role="region"] { block-size: 14rem; overflow-y: auto; padding-inline: var(--space-xl); }
   [aria-label="On this page example"] aside { flex-basis: 8rem; position: static; }

@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/site";
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { Example } from "@/components/Example";
-import { getPattern, patterns } from "@/content/patterns";
+import { getPattern, patterns, tagsOf } from "@/content/patterns";
 import { Code } from "@/components/Guide";
 import { addOnSize } from "@/lib/add-ons";
 import { asset } from "@/lib/asset";
@@ -73,7 +73,9 @@ export default async function PatternPage({ params }: Props) {
       <hgroup>
         <p>
           <code>{pattern.element}</code>
-          {pattern.addOn && <small>Add-on</small>}
+          {tagsOf(pattern).map((tag) => (
+            <small key={tag}>{tag}</small>
+          ))}
         </p>
         <h1>{pattern.title}</h1>
         <p>{pattern.summary}</p>
