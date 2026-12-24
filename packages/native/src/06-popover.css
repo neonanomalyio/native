@@ -71,7 +71,7 @@
   }
 
   /*
-   * Listbox popup, as a script-driven combobox draws it (@neonanomaly/native-elements).
+   * Listbox popup, as a script-driven combobox draws it.
    * Options look like menu items. The script marks the active option with
    * aria-selected="true", the same attribute screen readers announce.
    */

@@ -72,8 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: toggle }} />
         {/* Docs only: runs the ARIA tabs demo. The library itself has no JavaScript. */}
         <script dangerouslySetInnerHTML={{ __html: tabsScript }} />
-        {/* The script wrappers (@neonanomaly/native-elements), for the combobox and menu demos. */}
-        <script type="module" src="/elements/index.js" />
         {/* Docs only: search. The index is loaded when the dialog first opens. */}
         <script type="module" src={asset("/search.js")} />
         {/* Docs only: copy buttons on install snippets. */}

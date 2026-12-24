@@ -87,7 +87,6 @@ Load `native-theme.css` after `native.css`.
 | Path | What |
 | --- | --- |
 | `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. |
-| `packages/elements` | `@neonanomaly/native-elements`: optional scripts (`<native-combobox>`, `<native-menu>`) that wrap markup which already works without them. |
 | `apps/docs` | The docs site (Next.js, static export). It is styled only by native. |
 | `examples` | Real-world pages (React, Next.js, Markdown, a CMS post, a server form) rendered with native.css alone. |
 

@@ -19,7 +19,6 @@ Fixes go into the newest release of `@neonanomaly/native`. Native is still at 0.
 ## What counts
 
 - **`@neonanomaly/native`:** the stylesheet, the `native` command and the theme code. For example, a theme hash that puts unexpected CSS into the generated file, or a command that writes where it shouldn't.
-- **`packages/elements`:** the `<native-combobox>` and `<native-menu>` scripts. For example, option text that runs as HTML.
 - **The docs site**, [native.neonanomaly.io](https://native.neonanomaly.io), and the workflows that build and release from this repository.
 
 Problems in a browser belong with that browser's maker. Unsafe HTML that an app puts on its own page is for that app to fix, because native only styles it.

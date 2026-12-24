@@ -25,7 +25,6 @@ pnpm dev   # docs at http://localhost:3000
 | --- | --- |
 | How an element looks | `packages/native/src`, one file per layer. `dist/native.css` is built from these, so don't edit it. |
 | The theme command | `packages/native/bin` and `packages/native/theme.mjs` |
-| The combobox and menu scripts | `packages/elements/src` |
 | A component's example or docs text | `apps/docs/content/patterns*.ts` |
 | Which browsers a component supports | `apps/docs/content/support.ts` |
 | What coding agents are told to write | `packages/native/DESIGN.md` |
@@ -35,7 +34,7 @@ pnpm dev   # docs at http://localhost:3000
 The [principles in the README](README.md#principles) decide what goes in. In practice:
 
 - Style elements, native attributes and ARIA states. Don't add classes or new `data-*` attributes.
-- Keep JavaScript out of `packages/native`'s stylesheet and markup. If a pattern can't work without a script, it belongs in `packages/elements`, and its HTML must work before the script loads.
+- Keep JavaScript out of `packages/native`'s stylesheet and markup. If a pattern can't work without a script, it doesn't belong in native.
 - Use the tokens in `01-tokens.css` for colors, sizes and motion, so themes and reduced motion keep working.
 - Put newer CSS behind `@supports`, so older browsers get a plain version that works.
 - Check your change in light and dark mode, with the keyboard alone, and in more than one browser if you can.
