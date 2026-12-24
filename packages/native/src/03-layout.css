@@ -155,6 +155,36 @@
   [role="region"]:has(> table) > table { margin-block-end: 0; }
 }
 
+/*
+ * Scroll hints: a wide table or a long row of tabs fades out at an edge that
+ * has more behind it, and stops fading at the end. A mask, tied to the scroll position.
+ */
+@property --native-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --native-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@layer native.layout {
+  @supports (animation-timeline: scroll()) {
+    [role="region"]:has(> table),
+    [role~="tablist"] {
+      --fade: 2.5rem;
+      --to: right;
+      --start: 0;
+      --end: 100%;
+      scroll-padding-inline: var(--fade);
+      mask:
+        linear-gradient(#000 0 0) no-clip subtract,
+        linear-gradient(to var(--to), #000, transparent) var(--start) 0 / var(--native-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--to), transparent, #000) var(--end) 0 / var(--native-fade-end) 100% no-repeat no-clip;
+      /* Any duration works, the scroll sets the pace. Without one, Next.js writes 0s, which breaks it. */
+      animation: native-fade-start 1ms linear both, native-fade-end 1ms linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade), calc(100% - var(--fade)) 100%;
+    }
+    :is([role="region"]:has(> table), [role~="tablist"]):dir(rtl) { --to: left; --start: 100%; --end: 0; }
+  }
+  @keyframes native-fade-start { to { --native-fade-start: var(--fade); } }
+  @keyframes native-fade-end { from { --native-fade-end: var(--fade); } }
+}
+
 @layer native.layout {
   /* Breadcrumbs: an ordered list inside a nav, separated by slashes. */
   nav ol {

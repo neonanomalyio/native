@@ -76,7 +76,7 @@ import "@neonanomaly/native";
 import "@neonanomaly/native/lightbox.css";
 ```
 
-There is a gallery, lightbox, before and after slider, star rating, timeline, tree, table of contents, gliding highlights, animated controls, scroll hints and page transitions. The [components page](https://native.neonanomaly.io/components/) marks them "Add-on".
+There is a gallery, lightbox, before and after slider, star rating, timeline, tree, table of contents and page transitions. The [components page](https://native.neonanomaly.io/components/) marks them "Add-on".
 
 ## Theming
 

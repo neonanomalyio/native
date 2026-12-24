@@ -28,9 +28,9 @@
     }
     figure:has(> img + img + input[type="range"]) > :is(img, input) { grid-area: 1 / 1; }
     figure > img:has(+ input[type="range"]) { clip-path: inset(0 0 0 calc(var(--native-divide) * 100%)); }
-    /* A slider's insides always run left to right. */
-    figure:dir(rtl):has(> img + img + input[type="range"]) { animation-direction: reverse; }
-    figure:dir(rtl) > img:has(+ input[type="range"]) { clip-path: inset(0 calc(var(--native-divide) * 100%) 0 0); }
+    /* A slider's insides always run left to right. The dir attribute, since Lightning CSS turns :dir() into languages. */
+    figure:is([dir="rtl"], [dir="rtl"] :not([dir="ltr"], [dir="ltr"] *)):has(> img + img + input[type="range"]) { animation-direction: reverse; }
+    figure:is([dir="rtl"], [dir="rtl"] :not([dir="ltr"], [dir="ltr"] *)) > img:has(+ input[type="range"]) { clip-path: inset(0 calc(var(--native-divide) * 100%) 0 0); }
 
     figure > img + img + input[type="range"] {
       appearance: none;
@@ -43,7 +43,11 @@
       background: none;
       cursor: ew-resize;
       outline: none;
+      animation: none;
     }
+    /* No track or value bubble. */
+    figure > img + img + input[type="range"]::before,
+    figure > img + img + input[type="range"]::after { content: none; }
     figure > img + img + input[type="range"]::-webkit-slider-runnable-track {
       block-size: 100%;
       overflow: hidden;

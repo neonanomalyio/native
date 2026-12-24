@@ -90,25 +90,10 @@ export const componentSeo: Record<string, Seo> = {
     description:
       "A folding file tree made from nested HTML lists and details elements. It needs no script, and find-in-page opens the branch that holds a match.",
   },
-  "scroll-hints": {
-    title: "CSS scroll fade for wide tables",
-    description:
-      "Fade the edge of a wide table or a long tab row when there is more to scroll to. Scroll-driven CSS does the work, with no scroll listener.",
-  },
   contents: {
     title: "CSS table of contents with scroll spy",
     description:
       "A table of contents that marks the section you are reading, in CSS alone. The browser tracks the headings, so there is no scroll listener to write.",
-  },
-  glide: {
-    title: "CSS sliding tab underline and menu hover",
-    description:
-      "Make the tab underline slide and the menu highlight follow the pointer, using CSS anchor positioning. Works on plain HTML with no script to load.",
-  },
-  controls: {
-    title: "CSS animated checkbox, switch and slider",
-    description:
-      "Animated checkboxes, radios, switches and range sliders on native inputs. The slider fills and shows its value as it moves, with no JavaScript.",
   },
   "page-transitions": {
     title: "CSS page transitions for any website",

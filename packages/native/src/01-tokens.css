@@ -64,6 +64,8 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    /* A light spring, for small parts that move under the pointer: it overshoots by about 5%. */
+    --ease-spring: linear(0, 0.013, 0.05, 0.2 9%, 0.63 21%, 0.87 29%, 1.01 37%, 1.05 44%, 1.053 50%, 1.012 68%, 0.998 83%, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {

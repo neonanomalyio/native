@@ -54,8 +54,9 @@ const groups: { id: string; title: string; intro: string; rows: [name: string, u
     rows: [
       ["--duration", "Every transition. Dialogs take 1.5 times as long, drawers 2 and toasts 2.5"],
       ["--ease-out", "Things that open, close or get pressed"],
-      ["--ease-in-out", "Things that move across the screen, like a switch's knob"],
+      ["--ease-in-out", "Things that move across the screen"],
       ["--ease-drawer", "Drawers"],
+      ["--ease-spring", "Small parts that land with a little bounce, like a switch's knob"],
     ],
   },
   {

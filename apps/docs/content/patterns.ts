@@ -146,6 +146,7 @@ const basePatterns: Pattern[] = [
       "Tab moves from the button straight into the popover, even though it lives in the top layer.",
       "Focus goes back to the button when the popover closes while focus is inside it.",
       "Only one auto popover is open at a time, so menus close each other.",
+      "One highlight follows the pointer from item to item. The keyboard's doesn't travel, so Tab feels instant.",
     ],
     add: [
       "Don't add role=\"menu\" unless your own script adds arrow keys, because that role promises them. Without it, this is a disclosure of links and buttons, and Tab is the right way to move through it.",
@@ -425,7 +426,11 @@ const basePatterns: Pattern[] = [
     title: "Table",
     element: "<table>",
     summary: "Data tables with real headers, scrolling sideways when they're too wide.",
-    html: `<div role="region" aria-labelledby="plans-caption" tabindex="0">
+    sections: [
+      {
+        id: "table-basic",
+        title: "Basic",
+        html: `<div role="region" aria-labelledby="plans-caption" tabindex="0">
   <table>
     <caption id="plans-caption">Plans</caption>
     <colgroup><col><col><col></colgroup>
@@ -442,11 +447,63 @@ const basePatterns: Pattern[] = [
     </tfoot>
   </table>
 </div>`,
+      },
+      {
+        id: "table-wide",
+        title: "Wide",
+        intro: "<p>Scroll it sideways: an edge fades while there is more behind it, and stops at the end.</p>",
+        html: `<div role="region" aria-label="Huts" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Hut</th>
+        <th scope="col">Altitude</th>
+        <th scope="col">Beds</th>
+        <th scope="col">Stove</th>
+        <th scope="col">Water</th>
+        <th scope="col">Open from</th>
+        <th scope="col">Open until</th>
+        <th scope="col">Phone signal</th>
+        <th scope="col">Nearest road</th>
+        <th scope="col">Last checked</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Saddle</th>
+        <td>2,410&nbsp;m</td>
+        <td>24</td>
+        <td>Wood</td>
+        <td>Spring</td>
+        <td>June&nbsp;1</td>
+        <td>October&nbsp;15</td>
+        <td>On&nbsp;the&nbsp;terrace</td>
+        <td>6.5&nbsp;km</td>
+        <td>September&nbsp;3</td>
+      </tr>
+      <tr>
+        <th scope="row">Lakeside</th>
+        <td>1,860&nbsp;m</td>
+        <td>40</td>
+        <td>Gas</td>
+        <td>Lake</td>
+        <td>May&nbsp;10</td>
+        <td>November&nbsp;1</td>
+        <td>None</td>
+        <td>2.1&nbsp;km</td>
+        <td>September&nbsp;9</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+      },
+    ],
     free: [
       "Screen readers announce the row and column headers as you move between cells.",
       "Table navigation commands let people move cell by cell.",
       "caption names the table.",
       "tfoot holds totals and stays at the bottom even if it comes earlier in the source.",
+      "The fade on a wide table follows the scroll position, with no script. When everything fits, nothing fades.",
     ],
     add: [
       "th with scope for header cells, and a caption.",
@@ -603,6 +660,8 @@ const basePatterns: Pattern[] = [
       "Space toggles a checkbox. Arrow keys move between radios with the same name.",
       "fieldset and legend name the group, and screen readers announce it when you enter.",
       "role=\"switch\" makes screen readers say \"on\" or \"off\" instead of \"checked\". native draws it as a toggle in every browser, so the role is the whole API.",
+      "Checks draw in, dots land and the switch's knob springs across. With reduced motion on, they change at once.",
+      "In forced colors, the browser draws its own controls.",
     ],
     add: [
       "A fieldset and legend for every group.",
@@ -672,6 +731,10 @@ const basePatterns: Pattern[] = [
     summary: "Sliders, color pickers and file uploads, using the OS's own pickers.",
     html: `<form action="#range-color-file">
   <div>
+    <label for="rcf-altitude">Altitude alarm, 500 to 4,000 m</label>
+    <input id="rcf-altitude" name="altitude" type="range" min="500" max="4000" step="50" value="2400">
+  </div>
+  <div>
     <label for="rcf-volume">Volume</label>
     <input id="rcf-volume" name="volume" type="range" min="0" max="100" value="60" list="rcf-ticks">
     <datalist id="rcf-ticks">
@@ -689,14 +752,20 @@ const basePatterns: Pattern[] = [
 </form>`,
     free: [
       "range: arrow keys, Page Up and Down, Home and End, with the value announced.",
+      "The slider fills up to its thumb and shows its value while you move it, with no script.",
       "color: the operating system's color picker.",
       "file: the OS file dialog, drag and drop onto the field, accept filters, and the camera on phones.",
     ],
     add: [
-      "A list pointing at a datalist draws tick marks, with no script. A live number next to the slider (an output) needs a script, so native leaves it out.",
+      "A list pointing at a datalist draws tick marks, with no script. That slider keeps the browser's look and shows no value.",
+      "The value is a whole number. For units or decimals, add an output with a script.",
+      "A vertical slider that fills from the bottom (writing-mode: vertical-lr; direction: rtl) also needs animation-direction: reverse.",
       "aria-valuetext on a range when the number alone isn't meaningful, like \"60 percent\".",
     ],
-    support: ["The color and file pickers look different on each OS."],
+    support: [
+      "The color and file pickers look different on each OS.",
+      "The filled slider and its value show in Chrome and Edge. Other browsers draw their own slider in your accent color.",
+    ],
   },
   {
     slug: "fieldset",
@@ -830,6 +899,7 @@ ${tabsScript}
     free: [
       "No script: the browser keeps one panel open, Tab and Enter work on every tab, and find-in-page opens the right panel.",
       "ARIA tabs: once the script runs, screen readers announce \"tab, 1 of 3, selected\" and arrow keys move between tabs.",
+      "One underline slides to the open tab. When a row of ARIA tabs is too long to fit, it scrolls and its edges fade.",
     ],
     add: [
       "No script: a shared name on every details, and open on the one that starts selected. Clicking the open tab closes it, leaving no panel shown.",
@@ -854,11 +924,11 @@ const order = [
   "typography", "quotes", "code", "changes", "footnotes", "dates-and-data", "math", "ruby",
   "stack", "cluster", "spread", "sidebar", "grid",
   "page-header", "description-list", "media", "audio", "embeds", "table", "card", "steps", "accordion", "carousel",
-  "gallery", "compare", "timeline", "tree", "scroll-hints",
-  "breadcrumbs", "pagination", "search", "tabs", "contents", "glide", "page-transitions",
+  "gallery", "compare", "timeline", "tree",
+  "breadcrumbs", "pagination", "search", "tabs", "contents", "page-transitions",
   "buttons", "toolbar",
   "text-fields", "textarea", "select", "listbox", "datalist", "date-and-time", "choices", "range-color-file", "fieldset", "validation",
-  "rating", "controls",
+  "rating",
   "progress-and-meter", "toast",
   "dialog", "lightbox", "drawer", "popover-menu", "tooltip",
 ];

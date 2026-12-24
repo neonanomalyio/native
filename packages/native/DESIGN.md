@@ -131,7 +131,7 @@ These need one more stylesheet, loaded after `native.css`: `import "@neonanomaly
 | File tree | `<ul>` whose `<li>`s hold `<details>` with a `<ul>` | `tree.css` |
 | Links that follow the reader | `<nav>` of `#` links in an `<aside>` | `contents.css` |
 
-`glide.css`, `controls.css`, `scroll-hints.css` and `page-transitions.css` add motion and hints to markup you already have.
+`page-transitions.css` cross-fades between the pages of a site and needs no markup.
 
 ## Do's and Don'ts
 
