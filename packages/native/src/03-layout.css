@@ -264,6 +264,10 @@
   [aria-roledescription~="carousel"] > * > :first-child { margin-block-start: 0; }
   [aria-roledescription~="carousel"] > * > :last-child { margin-block-end: 0; }
 
+  /* The buttons and dots do the scrollbar's job. Browsers without them keep it. */
+  @supports selector(::scroll-button(*)) {
+    [aria-roledescription~="carousel"] { scrollbar-width: none; }
+  }
   [aria-roledescription~="carousel"]::scroll-button(*) {
     position: absolute;
     position-anchor: --carousel;
