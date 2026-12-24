@@ -1,3 +1,4 @@
+import { Source } from "@/components/Source";
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
 import { Code, Command } from "@/components/Guide";
@@ -73,9 +74,7 @@ export default function Design() {
         You can also open it <a href="/design.md">as plain text</a>.
       </p>
       <figure>
-        <pre tabIndex={0}>
-          <code>{designMd()}</code>
-        </pre>
+        <Source>{designMd()}</Source>
         <button type="button" aria-label="Copy DESIGN.md" hidden suppressHydrationWarning>
           <svg aria-hidden="true">
             <use href={icon("copy")} />

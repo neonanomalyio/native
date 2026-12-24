@@ -1,4 +1,5 @@
 import { icon } from "@/lib/asset";
+import { Source } from "@/components/Source";
 
 /**
  * Renders a live example and its source from the same string,
@@ -8,9 +9,7 @@ export function Example({ html, label, live = true }: { html: string; label: str
   return (
     <figure>
       {live && <div role="group" aria-label={`${label} example`} dangerouslySetInnerHTML={{ __html: html }} />}
-      <pre tabIndex={0}>
-        <code>{html}</code>
-      </pre>
+      <Source>{html}</Source>
       {/* Shown by the copy script; without JavaScript the code is still selectable. */}
       <button type="button" aria-label={`Copy ${label} code`} hidden suppressHydrationWarning>
         <svg aria-hidden="true">

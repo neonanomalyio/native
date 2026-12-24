@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Source } from "@/components/Source";
 import { Shell } from "@/components/Shell";
 import { examples, getExample } from "@/content/examples";
 import { exampleSeo } from "@/content/seo";
@@ -70,9 +71,7 @@ export default async function ExamplePage({ params }: { params: Promise<{ slug: 
           <h3 id={`src-${file.replace(/\W/g, "-")}`}>
             <a href={`${folder}/${file}`}>{file}</a>
           </h3>
-          <pre tabIndex={0}>
-            <code>{read(slug, file)}</code>
-          </pre>
+          <Source>{read(slug, file)}</Source>
         </section>
       ))}
     </Shell>

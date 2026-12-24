@@ -1002,38 +1002,91 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
  * below it, and a copy button in the corner of the source.
  */
 @layer docs {
-  body > div > main figure:has(> pre + button) {
+  body > div > main figure:has(> :is(pre, details) + button) {
     display: grid;
     grid-template: "demo" auto "code" auto / minmax(0, 1fr);
     gap: 0;
     border: 1px solid var(--border);
     border-radius: 0.875rem;
-    overflow: hidden;
+    overflow: clip;
   }
-  body > div > main figure:has(> pre + button) > [role="group"] {
+  body > div > main figure:has(> :is(pre, details) + button) > [role="group"] {
     grid-area: demo;
     padding: 2.5rem var(--space-2xl);
     background: var(--bg);
     border-block-end: 1px solid var(--border);
   }
-  body > div > main figure:has(> pre + button) > pre {
+  body > div > main figure:has(> :is(pre, details) + button) > :is(pre, details) {
     grid-area: code;
     margin: 0;
     border: 0;
     border-radius: 0;
-    padding-inline-end: calc(var(--control) + var(--space-lg) * 2);
-    max-block-size: 28rem;
-    overflow: auto;
+    background: var(--surface);
   }
-  body > div > main figure:has(> pre + button) > button {
+  body > div > main figure:has(> :is(pre, details) + button) pre { padding-inline-end: calc(var(--control) + var(--space-lg) * 2); }
+  body > div > main figure:has(> :is(pre, details) + button) > button {
     grid-area: code;
+    position: relative;
+    z-index: 1; /* above a folded block */
     justify-self: end;
     align-self: start;
     margin: var(--space-sm);
     background: var(--surface);
   }
-  body > div > main figure:has(> pre + button) > button { border: 1px solid var(--border); }
-  body > div > main figure:has(> pre + button) > button:hover { background: var(--bg); }
+  body > div > main figure:has(> :is(pre, details) + button) > button { border: 1px solid var(--border); }
+  body > div > main figure:has(> :is(pre, details) + button) > button:hover { background: var(--bg); }
+}
+
+/*
+ * Long code: a <details> whose first lines show while it's closed, fading out under
+ * "View code". Open, the button follows along the bottom of the window.
+ */
+@layer docs {
+  @media screen {
+    @supports selector(::details-content) {
+      body > div > main details:has(> summary + pre) {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        margin-block: var(--space-xl);
+        border: 1px solid var(--border);
+        border-radius: 0.875rem;
+        background: var(--surface);
+        scroll-margin-block-start: 5rem;
+        overflow: clip;
+
+        > pre { margin: 0; padding: var(--space-xl) 1.25rem; border: 0; background: none; font-size: 0.8125rem; }
+        > pre > code { font-size: inherit; }
+        &::details-content { min-inline-size: 0; overflow-clip-margin: 0px; }
+        &:not([open])::details-content {
+          block-size: 11rem;
+          content-visibility: visible;
+          mask: linear-gradient(black 2rem, transparent calc(100% - 1rem));
+        }
+
+        > summary {
+          order: 1;
+          position: sticky;
+          inset-block-end: var(--space-xl);
+          z-index: 1;
+          align-self: center;
+          margin-block: var(--space) var(--space-xl);
+          padding: 0 var(--space-lg);
+          border: 1px solid var(--border);
+          background: var(--bg);
+          font-size: var(--small);
+          transition: background-color var(--duration) ease;
+        }
+        > summary::after { content: none; }
+        > summary:hover { background: color-mix(in oklch, var(--fg) 8%, var(--bg)); text-decoration-line: none; }
+        &:not([open]) > summary { position: absolute; margin: 0; }
+        &:not([open]) > summary > span + span, &[open] > summary > span:first-child { display: none; }
+      }
+      /* In an example, the figure is the frame. */
+      body > div > main figure:has(> details + button) > details { margin: 0; border: 0; border-radius: 0; }
+    }
+  }
+  @media print { details > summary:has(+ pre) { display: none; } }
 }
 
 /* Tags: small labels beside a component's name, like "Add-on". In the sidebar they line up on the right. */

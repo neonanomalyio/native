@@ -1,13 +1,10 @@
 import { icon } from "@/lib/asset";
+import { Source } from "@/components/Source";
 
 /** The parts the guides share: a code block and a command to copy. */
 
 export function Code({ children }: { children: string }) {
-  return (
-    <pre tabIndex={0}>
-      <code>{children}</code>
-    </pre>
-  );
+  return <Source>{children}</Source>;
 }
 
 /** One shell command. The copy button is shown by the copy script; without it the text is still selectable. */
