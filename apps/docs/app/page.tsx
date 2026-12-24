@@ -57,10 +57,10 @@ const elements = [
   ['[role="switch"]', "choices"],
   ["<datalist>", "datalist"],
   ["<figure>", "media"],
-  ["<nav>", "navigation"],
+  ["<nav>", "breadcrumbs"],
   ["<aside>", "sidebar"],
   [":user-invalid", "validation"],
-  ["[aria-current]", "navigation"],
+  ["[aria-current]", "pagination"],
   ["[aria-busy]", "buttons"],
   ["<search>", "search"],
 ] as const;

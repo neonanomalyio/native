@@ -41,9 +41,12 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
+// Old addresses that only send people on to another page, like components/navigation.
+const redirects = new Set(await readdir("apps/docs/public/components").catch(() => []));
+
 // Every built component page: apps/docs/out/components/<slug>/index.html.
 const slugs = (await readdir(join(out, "components"), { withFileTypes: true }).catch(() => []))
-  .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
+  .filter((d) => d.isDirectory() && !d.name.startsWith("_") && !redirects.has(d.name))
   .map((d) => d.name)
   .sort();
 if (!slugs.length) throw new Error("Build the docs first: pnpm --filter docs build");

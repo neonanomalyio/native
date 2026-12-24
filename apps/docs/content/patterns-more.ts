@@ -147,20 +147,34 @@ export const morePatterns: Pattern[] = [
     ],
   },
   {
-    slug: "navigation",
+    slug: "breadcrumbs",
     group: "Navigation",
-    title: "Breadcrumbs and pagination",
-    element: "<nav>",
-    summary: "Where you are and where to go next.",
+    title: "Breadcrumbs",
+    element: "<nav> with an <ol>",
+    summary: "Where this page sits in the site, with a link to each level above it.",
     html: `<nav aria-label="Breadcrumb">
   <ol>
     <li><a href="#home">Home</a></li>
     <li><a href="#patterns">Patterns</a></li>
     <li><a href="#navigation" aria-current="page">Navigation</a></li>
   </ol>
-</nav>
-
-<nav aria-label="Pagination">
+</nav>`,
+    free: [
+      "nav is a landmark that screen reader users can jump to.",
+      "An ordered list says how many levels there are, and in what order.",
+      "aria-current=\"page\" announces the current page.",
+      "The arrows between the links are CSS and aren't read aloud. They flip in right-to-left pages.",
+    ],
+    add: ["An aria-label on the nav, so it isn't confused with the page's other navs."],
+    support: [],
+  },
+  {
+    slug: "pagination",
+    group: "Navigation",
+    title: "Pagination",
+    element: "<nav> with a <ul>",
+    summary: "Links to the pages of a long list, with the current one marked.",
+    html: `<nav aria-label="Pagination">
   <ul>
     <li><a href="#page-1" rel="prev">Previous</a></li>
     <li><a href="#page-1">1</a></li>
@@ -171,12 +185,12 @@ export const morePatterns: Pattern[] = [
 </nav>`,
     free: [
       "nav is a landmark that screen reader users can jump to.",
-      "Lists announce how many items they have.",
+      "The list announces how many links it has.",
       "aria-current=\"page\" announces the current page.",
     ],
     add: [
-      "A distinct aria-label for each nav on the page.",
-      "Nothing for the separators: the slashes between breadcrumbs are CSS and aren't read aloud.",
+      "An aria-label on the nav, so it isn't confused with the page's other navs.",
+      "On the first page leave out Previous, and on the last page leave out Next.",
     ],
     support: [],
   },

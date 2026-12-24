@@ -43,6 +43,24 @@
       ],
       "motion": []
     },
+    "breadcrumbs": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Home\"",
+        "link \"Patterns\"",
+        "link \"Navigation\""
+      ],
+      "tree": [
+        {
+          "label": "Breadcrumbs example",
+          "snapshot": "- group \"Breadcrumbs example\":\n  - navigation \"Breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: \"#home\"\n      - listitem:\n        - link \"Patterns\":\n          - /url: \"#patterns\"\n      - listitem:\n        - link \"Navigation\":\n          - /url: \"#navigation\""
+        }
+      ],
+      "motion": []
+    },
     "buttons": {
       "axe": {
         "light": [],
@@ -541,29 +559,6 @@
       ],
       "motion": []
     },
-    "navigation": {
-      "axe": {
-        "light": [],
-        "dark": []
-      },
-      "keyboard": [
-        "link \"Home\"",
-        "link \"Patterns\"",
-        "link \"Navigation\"",
-        "link \"Previous\"",
-        "link \"1\"",
-        "link \"2\"",
-        "link \"3\"",
-        "link \"Next\""
-      ],
-      "tree": [
-        {
-          "label": "Breadcrumbs and pagination example",
-          "snapshot": "- group \"Breadcrumbs and pagination example\":\n  - navigation \"Breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: \"#home\"\n      - listitem:\n        - link \"Patterns\":\n          - /url: \"#patterns\"\n      - listitem:\n        - link \"Navigation\":\n          - /url: \"#navigation\"\n  - navigation \"Pagination\":\n    - list:\n      - listitem:\n        - link \"Previous\":\n          - /url: \"#page-1\"\n      - listitem:\n        - link \"1\":\n          - /url: \"#page-1\"\n      - listitem:\n        - link \"2\":\n          - /url: \"#page-2\"\n      - listitem:\n        - link \"3\":\n          - /url: \"#page-3\"\n      - listitem:\n        - link \"Next\":\n          - /url: \"#page-3\""
-        }
-      ],
-      "motion": []
-    },
     "page-header": {
       "axe": {
         "light": [],
@@ -585,6 +580,26 @@
       },
       "keyboard": [],
       "tree": [],
+      "motion": []
+    },
+    "pagination": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Previous\"",
+        "link \"1\"",
+        "link \"2\"",
+        "link \"3\"",
+        "link \"Next\""
+      ],
+      "tree": [
+        {
+          "label": "Pagination example",
+          "snapshot": "- group \"Pagination example\":\n  - navigation \"Pagination\":\n    - list:\n      - listitem:\n        - link \"Previous\":\n          - /url: \"#page-1\"\n      - listitem:\n        - link \"1\":\n          - /url: \"#page-1\"\n      - listitem:\n        - link \"2\":\n          - /url: \"#page-2\"\n      - listitem:\n        - link \"3\":\n          - /url: \"#page-3\"\n      - listitem:\n        - link \"Next\":\n          - /url: \"#page-3\""
+        }
+      ],
       "motion": []
     },
     "popover-menu": {

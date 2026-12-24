@@ -36,7 +36,7 @@ const groups: { id: string; title: string; intro: string; rows: Row[] }[] = [
       ["Error message", '<small role="alert">', "validation", "After the field. It shows while the field is invalid."],
       ["Disabled", "disabled", "buttons", 'Or aria-disabled="true", which keeps it focusable.'],
       ["Pressed", 'aria-pressed="true"', "buttons"],
-      ["Current page", 'aria-current="page"', "navigation"],
+      ["Current page", 'aria-current="page"', "breadcrumbs"],
       ["Sorted column", 'aria-sort="ascending"', "table"],
       ["Loading", 'aria-busy="true"', "buttons", "On any element."],
     ],

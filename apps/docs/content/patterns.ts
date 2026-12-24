@@ -911,7 +911,7 @@ const order = [
   "stack", "cluster", "spread", "sidebar", "grid",
   "page-header", "description-list", "media", "audio", "embeds", "table", "card", "steps", "accordion", "carousel",
   "gallery", "compare", "timeline", "tree", "scroll-hints",
-  "navigation", "search", "tabs", "contents", "glide", "page-transitions",
+  "breadcrumbs", "pagination", "search", "tabs", "contents", "glide", "page-transitions",
   "buttons", "toolbar",
   "text-fields", "textarea", "select", "listbox", "datalist", "date-and-time", "choices", "range-color-file", "fieldset", "validation",
   "rating", "controls",
