@@ -1,0 +1,21 @@
+name: Idea
+description: Suggest a component, a token or a change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to build?
+      description: Describe the need first, before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: HTML you'd like to write
+      description: Native has no classes, so use elements, native attributes and ARIA states. Leave it empty if you're not sure.
+      render: html
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today instead?
