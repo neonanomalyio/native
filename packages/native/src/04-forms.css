@@ -70,6 +70,58 @@
     block-size: 1rem;
     margin: 0;
   }
+  /*
+   * Checkboxes and radios are drawn, so the check can be ticked and the dot can
+   * land. Forced colors keep the browser's own, and so does Safari's switch attribute.
+   */
+  @media not (forced-colors: active) {
+    input:is([type="checkbox"]:where(:not([switch])), [type="radio"]) {
+      appearance: none;
+      flex: none;
+      display: inline-grid;
+      place-content: center;
+      vertical-align: -0.125em;
+      border: 1px solid var(--border-strong);
+      border-radius: calc(var(--radius) * 0.6);
+      background: var(--control-bg);
+      cursor: pointer;
+      transition: background-color var(--duration) ease, border-color var(--duration) ease;
+    }
+    input[type="radio"] { border-radius: 50%; }
+    input:is([type="checkbox"]:where(:not([switch])), [type="radio"])::before {
+      content: "";
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      background: var(--accent-fg);
+    }
+    input:is([type="checkbox"]:where(:not([switch])), [type="radio"]):is(:checked, :indeterminate:not([type="radio"])) {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    /* The check is wiped in along its stroke. Unchecking clears at once. */
+    input[type="checkbox"]::before {
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4L4.8 9.2 10 3.2' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      clip-path: inset(0 100% 0 0);
+    }
+    input[type="checkbox"]:is(:checked, :indeterminate)::before {
+      clip-path: inset(0);
+      transition: clip-path calc(var(--duration) * 1.5) var(--ease-out);
+    }
+    input[type="checkbox"]:indeterminate::before { mask: linear-gradient(#000 0 0) center / 0.5rem 1.5px no-repeat; }
+    input[type="radio"]::before {
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border-radius: 50%;
+      opacity: 0;
+      scale: 0.5;
+    }
+    input[type="radio"]:checked::before {
+      opacity: 1;
+      scale: 1;
+      transition: scale calc(var(--duration) * 2) var(--ease-spring);
+    }
+  }
+  input:is([type="checkbox"], [type="radio"], [type="range"]):disabled { cursor: not-allowed; }
   progress, meter { inline-size: 100%; }
 
   /*
@@ -112,6 +164,98 @@
     inline-size: 100%;
     min-block-size: var(--control);
     margin: 0;
+  }
+
+  /*
+   * Range: a drawn track that fills up to the thumb and shows the value while
+   * it moves. The thumb is a view timeline inside the track, so CSS knows where it is.
+   * Browsers that can't do that keep their own slider, in the accent color. The
+   * scroll-marker check limits this to Chromium, the only engine it's tested in.
+   */
+  @supports (inline-size: attr(x type(<length>))) and (timeline-scope: --x) and (scroll-marker-group: after) and selector(::-webkit-slider-thumb) {
+    @media not (forced-colors: active) {
+      input[type="range"]:not([list]) {
+        --min: attr(min type(<number>), 0);
+        --max: attr(max type(<number>), 100);
+        --step: attr(step type(<number>), 1);
+        appearance: none;
+        position: relative;
+        background: none;
+        cursor: pointer;
+        border-radius: var(--radius);
+        timeline-scope: --native-thumb;
+        animation: native-range linear both;
+        animation-timeline: --native-thumb;
+        animation-range: contain;
+      }
+      /*
+       * A slider's insides always run left to right. This reads the dir attribute, since
+       * Lightning CSS turns :dir() into a list of languages. A vertical slider that fills
+       * from the bottom (direction: rtl) needs animation-direction: reverse too.
+       */
+      input[type="range"]:not([list]):is([dir="rtl"], [dir="rtl"] :not([dir="ltr"], [dir="ltr"] *)) { animation-direction: reverse; }
+      input[type="range"]:not([list])::-webkit-slider-runnable-track {
+        position: relative;
+        block-size: var(--control);
+        overflow: hidden;
+        background: none;
+      }
+      input[type="range"]:not([list])::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block: calc(50% - 0.1875rem);
+        border-radius: 999px;
+        /* Padding, not a gradient, so the fill follows the text direction and vertical sliders. */
+        padding-inline-end: calc((1 - var(--native-range)) * 100%);
+        background: linear-gradient(var(--accent) 0 0) content-box, color-mix(in oklch, var(--fg) 14%, var(--bg));
+      }
+      input[type="range"]:not([list])::-webkit-slider-thumb {
+        appearance: none;
+        view-timeline: --native-thumb inline;
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+        margin-block-start: calc((var(--control) - 1.125rem) / 2);
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        background: var(--bg);
+        transition: border-width var(--duration) var(--ease-out);
+      }
+      input[type="range"]:not([list]):active::-webkit-slider-thumb { border-width: 5px; }
+      /* The value, above the thumb. Whole numbers only: a counter has no decimals. */
+      input[type="range"]:not([list], [step*="."], [step="any"], :disabled)::after {
+        --value: calc(var(--min) + round(var(--native-range) * (var(--max) - var(--min)), var(--step)));
+        counter-reset: value var(--value);
+        content: counter(value) / "";
+        position: absolute;
+        inset-block-end: calc(100% - 0.125rem);
+        inset-inline-start: calc(0.5625rem + var(--native-range) * (100% - 1.125rem));
+        padding: var(--space-2xs) var(--space-sm);
+        border-radius: var(--radius);
+        background: var(--fg);
+        color: var(--bg);
+        font: 500 0.75rem / 1.4 var(--font);
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        translate: -50% 0;
+        transform-origin: bottom;
+        opacity: 0;
+        scale: 0.9;
+        transition: opacity var(--duration) var(--ease-out), scale var(--duration) var(--ease-out);
+      }
+      input[type="range"]:not([list]):is([dir="rtl"], [dir="rtl"] :not([dir="ltr"], [dir="ltr"] *))::after { translate: 50% 0; }
+      input[type="range"]:not([list]):is(:active, :focus-visible)::after { opacity: 1; scale: 1; }
+    }
+  }
+  @property --native-range {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+  /* The timeline runs from the end of the track to its start. */
+  @keyframes native-range {
+    from { --native-range: 1; }
+    to { --native-range: 0; }
   }
 
   input[type="color"] {
@@ -375,41 +519,51 @@
  */
 @layer native.forms {
   /* Switch: a checkbox with role="switch" is announced as on/off and drawn as a toggle. */
-  input[type="checkbox"][role~="switch"] {
-    appearance: none;
-    inline-size: 2rem;
-    block-size: 1.125rem;
-    flex: none;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    background:
-      radial-gradient(circle, var(--muted) 0 0.3125rem, transparent calc(0.3125rem + 0.5px))
-      no-repeat left center / 1.125rem 100%,
-      var(--bg);
-    cursor: pointer;
-    transition:
-      background-position var(--duration) var(--ease-in-out),
-      background-color var(--duration) ease,
-      border-color var(--duration) ease;
-  }
-  input[type="checkbox"][role~="switch"]:checked {
-    border-color: var(--accent);
-    background:
-      radial-gradient(circle, var(--accent-fg) 0 0.3125rem, transparent calc(0.3125rem + 0.5px))
-      no-repeat right center / 1.125rem 100%,
-      var(--accent);
+  @media not (forced-colors: active) {
+    input[type="checkbox"][role~="switch"] {
+      appearance: none;
+      position: relative;
+      inline-size: 2rem;
+      block-size: 1.125rem;
+      flex: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--bg);
+      cursor: pointer;
+      transition:
+        background-color var(--duration) ease,
+        border-color var(--duration) ease;
+    }
+    /* The knob stretches toward the other side while pressed, then springs across. */
+    input[type="checkbox"][role~="switch"]::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0.1875rem;
+      margin-block: auto;
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-radius: 999px;
+      background: var(--muted);
+      mask: none;
+      clip-path: none;
+      transition:
+        inset-inline-start calc(var(--duration) * 2) var(--ease-spring),
+        inline-size var(--duration) var(--ease-out),
+        background-color var(--duration) ease;
+    }
+    input[type="checkbox"][role~="switch"]:checked { border-color: var(--accent); background: var(--accent); }
+    input[type="checkbox"][role~="switch"]:checked::before {
+      inset-inline-start: calc(100% - 0.8125rem);
+      background: var(--accent-fg);
+    }
+    input[type="checkbox"][role~="switch"]:active:not(:disabled)::before { inline-size: 0.875rem; }
+    input[type="checkbox"][role~="switch"]:active:checked:not(:disabled)::before { inset-inline-start: calc(100% - 1.0625rem); }
   }
   /* Addresses, emails and phone numbers read left to right, even on a right-to-left page. */
   input:is([type="url"], [type="email"], [type="tel"]):dir(rtl):not([dir]) {
     direction: ltr;
     text-align: end;
-  }
-  /* Right to left: the knob starts at the right and slides left. */
-  input[type="checkbox"][role~="switch"]:dir(rtl) { background-position: right center, 0 0; }
-  input[type="checkbox"][role~="switch"]:dir(rtl):checked { background-position: left center, 0 0; }
-  input[type="checkbox"][role~="switch"]:disabled { cursor: not-allowed; }
-  @media (forced-colors: active) {
-    input[type="checkbox"][role~="switch"] { appearance: auto; }
   }
 
   /*

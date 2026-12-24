@@ -65,6 +65,24 @@
   [popover] > ul > li > :is(a, button):is(:hover, :focus-visible) {
     background: var(--surface);
   }
+  /* One highlight follows the pointer from item to item. The keyboard's highlight doesn't travel. */
+  @media (hover: hover) {
+    @supports (anchor-scope: --x) {
+      [popover] > ul { position: relative; isolation: isolate; anchor-scope: --native-item; }
+      [popover] > ul > li > :is(a, button):hover { anchor-name: --native-item; }
+      [popover] > ul > li > :is(a, button):hover:not(:focus-visible) { background: transparent; }
+      [popover] > ul:has(> li > :is(a, button):hover)::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        position-anchor: --native-item;
+        inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+        border-radius: calc(var(--radius) * 0.75);
+        background: var(--surface);
+        transition: inset var(--duration) var(--ease-out);
+      }
+    }
+  }
   [popover] > ul > li > hr,
   [popover] > ul > hr {
     margin-block: var(--space-xs);
@@ -151,6 +169,9 @@
       }
     }
   }
+
+  /* Once one tooltip is open, the next one shows at once: the first wait was enough. */
+  :root:has([popover="hint"]:popover-open) [interestfor] { interest-delay-start: 0s; }
 
   /* Toast: a manual popover pinned to the bottom of the screen. */
   [popover="manual"][role~="status"],
