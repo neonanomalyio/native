@@ -43,6 +43,8 @@ ${themeScript}
 function write(slug, html, assets = []) {
   const dir = join(out, slug);
   mkdirSync(dir, { recursive: true });
+  // In the docs' frame, autofocus would pull focus away from the page around it.
+  html = html.replace(/(<div\b[^>]*) autofocus(?:="")?/g, "$1");
   // The docs show each demo in a frame. Search engines should list the docs page, not the frame.
   const head = html.indexOf("</head>");
   if (head < 0) throw new Error(`examples: ${slug} has no </head>`);

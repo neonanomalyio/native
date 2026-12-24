@@ -328,4 +328,117 @@ export const morePatterns: Pattern[] = [
     ],
     support: [],
   },
+  {
+    slug: "error-summary",
+    group: "Forms",
+    title: "Error summary",
+    element: "role=\"group\"",
+    summary: "A list of what went wrong at the top of a form, with a link to each field.",
+    sections: [
+      {
+        id: "list-the-errors",
+        title: "List the errors",
+        intro: "<p>Use it when the server sends a form back with errors, above all when the form is longer than the screen. Follow a link and the cursor lands in that field.</p>",
+        html: `<form action="#error-summary" novalidate>
+  <div role="group" aria-labelledby="signup-errors" tabindex="-1">
+    <p id="signup-errors" role="alert">There are 2 problems with the form.</p>
+    <ul>
+      <li><a href="#signup-email">Enter an email address like name@example.com.</a></li>
+      <li><a href="#signup-terms">Accept the terms to continue.</a></li>
+    </ul>
+  </div>
+  <div>
+    <label for="signup-email">Work email</label>
+    <input id="signup-email" name="email" type="email" required autocomplete="email"
+      value="alex@" aria-invalid="true" aria-describedby="signup-email-error">
+    <small id="signup-email-error" role="alert">Enter an email address like name@example.com.</small>
+  </div>
+  <div>
+    <label><input id="signup-terms" name="terms" type="checkbox" required
+      aria-invalid="true" aria-describedby="signup-terms-error"> I accept the terms</label>
+    <small id="signup-terms-error" role="alert">Accept the terms to continue.</small>
+  </div>
+  <button>Create account</button>
+</form>`,
+      },
+      {
+        id: "move-focus-to-it",
+        title: "Move focus to it",
+        intro: "<p>Focus should land on the summary, so people hear that something went wrong and the links are one Tab away. When the server renders the page, <code>autofocus</code> does that. When a script adds the summary, call <code>focus()</code> on it.</p>",
+        html: `<!-- The server rendered the page again -->
+<div role="group" aria-labelledby="signup-errors" tabindex="-1" autofocus>…</div>
+
+<!-- A script added the summary -->
+<script>
+  document.querySelector('[aria-labelledby="signup-errors"]').focus();
+</script>`,
+        live: false,
+      },
+    ],
+    free: [
+      "A link to a field's id scrolls to the field and moves focus into it, with no script. native leaves room above the field so its label stays in view.",
+      "role=\"group\" with aria-labelledby gives the summary a name, so screen readers say how many problems there are when focus lands on it.",
+      "autofocus works on any element that can take focus, not only on fields. tabindex=\"-1\" lets the summary take focus without adding a tab stop.",
+    ],
+    add: [
+      "One link per error, in the same order as the fields, pointing at the field's id. For a group of radios, point at the first one.",
+      "The same words in the summary and next to the field, saying how to fix it.",
+      "aria-invalid=\"true\" and a message on each field too. The summary doesn't replace them.",
+      "The problem at the start of the page's title, like \"Fix the form: Create your account\". It's the first thing a screen reader says after a page load.",
+      "Nothing for forms the browser checks: it stops the submit and focuses the first invalid field itself. The summary is for errors your server or your own script finds.",
+    ],
+    support: [
+      "Browsers from before spring 2023 may ignore autofocus on a div, so focus starts at the top of the page. The summary and its links still work.",
+    ],
+  },
+  {
+    slug: "empty-state",
+    group: "Feedback",
+    title: "Empty state",
+    element: "<section>",
+    summary: "What to show in place of a table or list that has nothing in it.",
+    sections: [
+      {
+        id: "nothing-yet",
+        title: "Nothing yet",
+        intro: "<p>Leave the table out and say what will appear here, then offer the action that adds the first one.</p>",
+        html: `<section aria-labelledby="no-projects">
+  <h3 id="no-projects">No projects yet</h3>
+  <p>Projects you create show up here, with their address and last deploy.</p>
+  <button type="button">Create a project</button>
+</section>`,
+      },
+      {
+        id: "no-results",
+        title: "No results",
+        intro: "<p>Keep the search and what was typed, repeat it in the heading, and give a way back to the full list.</p>",
+        html: `<search>
+  <form action="#no-results">
+    <div>
+      <label for="invoice-q">Search invoices</label>
+      <input id="invoice-q" name="q" type="search" value="acme">
+    </div>
+    <button>Search</button>
+  </form>
+</search>
+
+<section aria-labelledby="no-invoices">
+  <h3 id="no-invoices">No invoices match “acme”</h3>
+  <p>Check the spelling, or search by invoice number. <a href="#all-invoices">Show all invoices</a></p>
+</section>`,
+      },
+    ],
+    free: [
+      "The heading lets screen reader users find the message where they expected the table.",
+      "With no table on the page, nobody has to step through column headers that have no rows.",
+    ],
+    add: [
+      "A heading at the level the table's own heading would have.",
+      "Different words for the two cases. \"No projects yet\" is wrong when a filter is hiding them.",
+      "One next step: create the first item, or clear the search.",
+      "If a script updates the results in place, a role=\"status\" element that is on the page from the start, with the result count as its text. Then \"No results\" is announced too.",
+      "A separate message when loading failed. An error isn't an empty list.",
+    ],
+    support: [],
+  },
 ];

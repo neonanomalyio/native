@@ -306,6 +306,11 @@ export const componentSeo: Record<string, Seo> = {
     description:
       "Use required, type and pattern, and let the browser check the form. :user-invalid shows errors only after someone has touched a field.",
   },
+  "error-summary": {
+    title: "HTML form error summary with links",
+    description:
+      "List a form's errors at the top and link each one to its field. Focus moves with autofocus and plain links, so it works with no JavaScript or classes.",
+  },
 
   // Feedback
   "progress-and-meter": {
@@ -317,6 +322,11 @@ export const componentSeo: Record<string, Seo> = {
     title: "HTML toast notification with popover",
     description:
       "A status message in the corner that stays until it's dismissed, built on the popover attribute. role=\"status\" lets screen readers announce it.",
+  },
+  "empty-state": {
+    title: "HTML empty state for tables and search",
+    description:
+      "What to show when a table has no rows or a search finds nothing: a heading, one sentence and the next step. Semantic HTML with no classes to learn.",
   },
 
   // Overlays

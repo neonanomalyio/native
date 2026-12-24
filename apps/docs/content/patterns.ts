@@ -928,9 +928,9 @@ const order = [
   "gallery", "compare", "timeline", "tree",
   "breadcrumbs", "pagination", "search", "tabs", "contents", "page-transitions",
   "buttons", "toolbar",
-  "text-fields", "textarea", "select", "listbox", "datalist", "date-and-time", "choices", "range-color-file", "fieldset", "validation",
+  "text-fields", "textarea", "select", "listbox", "datalist", "date-and-time", "choices", "range-color-file", "fieldset", "validation", "error-summary",
   "rating",
-  "progress-and-meter", "toast",
+  "progress-and-meter", "toast", "empty-state",
   "dialog", "lightbox", "drawer", "popover-menu", "tooltip",
 ];
 
