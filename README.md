@@ -112,8 +112,14 @@ pnpm social-cards # the pictures shown when a docs link is shared (after a build
 - **Progressive by default.** New features sit behind `@supports`; older browsers get a working baseline.
 - **Yours to override.** Everything is in `native.*` cascade layers and `--*` custom properties, so your own CSS wins.
 
-MIT © Neon Anomaly
-
 ## Checks
 
 `pnpm check` scans every built docs page and fails on any `class`, `style` or inline event handler attribute, any `data-*` attribute other than `data-layout="tabs"`, and any HTML the W3C Nu validator rejects (needs Java). Build the docs first.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
+
+## License
+
+[MIT](LICENSE) © Neon Anomaly
