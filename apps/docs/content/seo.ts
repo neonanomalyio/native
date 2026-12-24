@@ -294,7 +294,7 @@ export const componentSeo: Record<string, Seo> = {
   datalist: {
     title: "HTML combobox with datalist",
     description:
-      "A text field with suggestions that the browser filters as you type, using input and datalist. An optional script adds a full ARIA combobox.",
+      "A text field with suggestions that the browser filters as you type, using input and datalist. It works with the keyboard and needs no JavaScript.",
   },
   choices: {
     title: "HTML checkbox, radio and switch styles",
@@ -348,7 +348,7 @@ export const componentSeo: Record<string, Seo> = {
   "popover-menu": {
     title: "HTML popover menu without JavaScript",
     description:
-      "A dropdown menu built on the popover attribute. It opens next to its button and closes when you click away. An optional script adds arrow keys.",
+      "A dropdown menu built on the popover attribute. It opens next to its button and closes when you click away or press Escape, with no classes.",
   },
   tooltip: {
     title: "HTML tooltip without JavaScript",

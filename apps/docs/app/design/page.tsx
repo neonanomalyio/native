@@ -46,6 +46,18 @@ export default function Design() {
       </p>
       <Code>Read DESIGN.md before you write any HTML.</Code>
 
+      <h2 id="check">Check the result</h2>
+      <p>
+        This finds mistakes against the file’s rules, such as a field with no label, a dialog that can’t be
+        closed, or a switch in a form with a submit button. Give it a built file, a folder or a URL:
+      </p>
+      <Command label="check">npx @neonanomaly/native check http://localhost:3000</Command>
+      <p>
+        It reads HTML, so for React or a template language check the page it makes. Each problem comes with
+        its line, a fix and the rule’s name. To skip rules, add <code>--ignore</code> and their names. It
+        exits with an error when it finds something, so it can run in CI.
+      </p>
+
       <h2 id="examples">Example pages</h2>
       <p>The file links to these, so an agent opens only the one it needs:</p>
       <ul>

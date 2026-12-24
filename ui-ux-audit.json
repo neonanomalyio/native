@@ -5,7 +5,6 @@
     "apps/docs/content/**/*.ts",
     "examples/**/*.{tsx,html,mjs,md}",
     "packages/native/**/*.md",
-    "packages/elements/**/*.md",
     "README.md"
   ],
   "exclude": ["**/node_modules/**", "**/dist/**", "apps/docs/content/compare.ts"],

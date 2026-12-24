@@ -261,17 +261,12 @@
         "dark": []
       },
       "keyboard": [
-        "combobox \"Favorite browser\"",
-        "combobox \"Framework\""
+        "combobox \"Favorite browser\""
       ],
       "tree": [
         {
-          "label": "No script example",
-          "snapshot": "- group \"No script example\":\n  - text: Favorite browser\n  - combobox \"Favorite browser\""
-        },
-        {
-          "label": "With native-elements example",
-          "snapshot": "- group \"With native-elements example\":\n  - text: Framework\n  - combobox \"Framework\""
+          "label": "Combobox example",
+          "snapshot": "- group \"Combobox example\":\n  - text: Favorite browser\n  - combobox \"Favorite browser\""
         }
       ],
       "motion": []
@@ -615,17 +610,12 @@
         "dark": []
       },
       "keyboard": [
-        "button \"Account\"",
-        "button \"File\""
+        "button \"Account\""
       ],
       "tree": [
         {
-          "label": "No script example",
-          "snapshot": "- group \"No script example\":\n  - button \"Account\""
-        },
-        {
-          "label": "With native-elements example",
-          "snapshot": "- group \"With native-elements example\":\n  - button \"File\""
+          "label": "Popover menu example",
+          "snapshot": "- group \"Popover menu example\":\n  - button \"Account\""
         }
       ],
       "motion": []

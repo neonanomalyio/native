@@ -65,6 +65,8 @@ Or link it with no install:
 
 [`packages/native/DESIGN.md`](packages/native/DESIGN.md) tells a coding agent what HTML to write: which element to use for what, how to lay out a page, example pages and a checklist. Read [how to add it to a project](https://native.neonanomaly.io/design/). The docs list every component's markup at [native.neonanomaly.io/llms.txt](https://native.neonanomaly.io/llms.txt) and [llms-full.txt](https://native.neonanomaly.io/llms-full.txt).
 
+To find mistakes against those rules, run `npx @neonanomaly/native check` on a built file, a folder or a URL.
+
 ## Add-ons
 
 `native.css` holds what most apps need. Everything else is its own small stylesheet, so an app loads only the ones it uses. Load them after native:
@@ -98,7 +100,6 @@ Load `native-theme.css` after `native.css`.
 | Path | What |
 | --- | --- |
 | `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. Optional stylesheets are in `addons/`. |
-| `packages/elements` | `@neonanomaly/native-elements`: optional scripts (`<native-combobox>`, `<native-menu>`) that wrap markup which already works without them. |
 | `apps/docs` | The docs site (Next.js, static export). It is styled only by native. |
 | `examples` | Real-world pages (React, Next.js, Markdown, a CMS post, a server form) rendered with native.css alone. |
 
@@ -123,8 +124,14 @@ pnpm social-cards # the pictures shown when a docs link is shared (after a build
 - **Progressive by default.** New features sit behind `@supports`; older browsers get a working baseline.
 - **Yours to override.** Everything is in `native.*` cascade layers and `--*` custom properties, so your own CSS wins.
 
-MIT © Neon Anomaly
-
 ## Checks
 
 `pnpm check` scans every built docs page and fails on any `class`, `style` or inline event handler attribute, any `data-*` attribute other than `data-layout="tabs"`, and any HTML the W3C Nu validator rejects (needs Java). Build the docs first.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
+
+## License
+
+[MIT](LICENSE) © Neon Anomaly
