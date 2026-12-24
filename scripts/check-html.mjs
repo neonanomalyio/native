@@ -2,8 +2,8 @@
 /*
  * Guards the goal: open any built page and see plain HTML.
  *
- *   1. No class attributes, no style attributes, no inline event handlers.
- *   2. No data-* attributes, except the few data-layout values HTML has no word for.
+ *   1. The rules `native check` gives everyone, from packages/native/check.mjs.
+ *   2. No inline event handlers, and no data-* attributes except data-layout.
  *   3. Valid HTML, checked by the W3C Nu validator (needs Java).
  *
  * Pages under demos/ are real-world HTML (a CMS post, Markdown output) that keeps its
@@ -16,12 +16,19 @@ import { join, relative } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { parse } from "parse5";
+import { checkHtml } from "../packages/native/check.mjs";
 
 const require = createRequire(import.meta.url);
 const root = process.argv[2] ?? "apps/docs/out";
 
-/* data-layout values that stay, because no element or attribute says the same thing. */
-const ALLOWED_LAYOUTS = new Set(["tabs"]);
+/* Where a docs page breaks a rule on purpose: [page, rule, message]. */
+const ON_PURPOSE = [
+  // The search is dismissed by clicking away or Escape, like a command palette.
+  [/./, "dialog-close", /commandfor="site-search"/],
+  // Examples that are right on their own, inside a page that has its own <h1> and <nav>s.
+  [/^components\/typography\//, "h1", /./],
+  [/^components\/sidebar\//, "nav-name", /./],
+];
 
 /* Validator messages about features newer than the validator itself. */
 const VALIDATOR_KNOWN = [/Attribute “interestfor” not allowed/];
@@ -47,18 +54,17 @@ for (const file of htmlFiles(root)) {
   pages++;
   const page = relative(root, file);
   if (page.startsWith("demos/")) continue;
-  const doc = parse(readFileSync(file, "utf8"), { sourceCodeLocationInfo: true });
+  const html = readFileSync(file, "utf8");
+  for (const { rule, line, column, message } of checkHtml(html)) {
+    if (ON_PURPOSE.some(([where, name, about]) => name === rule && where.test(page) && about.test(message))) continue;
+    problems.push(`${page}:${line}:${column} ${message} (${rule})`);
+  }
+  const doc = parse(html, { sourceCodeLocationInfo: true });
   for (const el of elements(doc)) {
     for (const { name, value } of el.attrs ?? []) {
       const where = `${page}:${el.sourceCodeLocation?.startLine ?? "?"} <${el.tagName}>`;
-      if (name === "class") problems.push(`${where} class="${value}"`);
-      else if (name === "style") problems.push(`${where} style="${value}"`);
-      else if (/^on[a-z]+$/.test(name)) problems.push(`${where} ${name}="${value}" (inline script)`);
-      else if (name === "data-layout") {
-        for (const v of value.split(/\s+/)) {
-          if (!ALLOWED_LAYOUTS.has(v)) problems.push(`${where} data-layout="${v}"`);
-        }
-      } else if (name.startsWith("data-")) problems.push(`${where} ${name}="${value}"`);
+      if (/^on[a-z]+$/.test(name)) problems.push(`${where} ${name}="${value}" (inline script)`);
+      else if (name.startsWith("data-") && name !== "data-layout") problems.push(`${where} ${name}="${value}"`);
     }
   }
 }
@@ -81,9 +87,9 @@ try {
   }
 }
 
-for (const p of problems) console.log(`attribute  ${p}`);
+for (const p of problems) console.log(`rule       ${p}`);
 for (const v of validator) console.log(`invalid    ${v}`);
 
 const total = problems.length + validator.length;
-console.log(`\n${pages} pages: ${problems.length} attribute problems, ${validator.length} validation errors.`);
+console.log(`\n${pages} pages: ${problems.length} rule problems, ${validator.length} validation errors.`);
 process.exit(total ? 1 : 0);
