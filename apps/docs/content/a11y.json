@@ -51,12 +51,19 @@
       "keyboard": [
         "link \"Home\"",
         "link \"Patterns\"",
+        "link \"Navigation\"",
+        "link \"Home\"",
+        "link \"Patterns\"",
         "link \"Navigation\""
       ],
       "tree": [
         {
-          "label": "Breadcrumbs example",
-          "snapshot": "- group \"Breadcrumbs example\":\n  - navigation \"Breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: \"#home\"\n      - listitem:\n        - link \"Patterns\":\n          - /url: \"#patterns\"\n      - listitem:\n        - link \"Navigation\":\n          - /url: \"#navigation\""
+          "label": "Default example",
+          "snapshot": "- group \"Default example\":\n  - navigation \"Breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: \"#home\"\n      - listitem:\n        - link \"Patterns\":\n          - /url: \"#patterns\"\n      - listitem:\n        - link \"Navigation\":\n          - /url: \"#navigation\""
+        },
+        {
+          "label": "Change the divider example",
+          "snapshot": "- group \"Change the divider example\":\n  - navigation \"Breadcrumbs with slashes\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: \"#home\"\n      - listitem:\n        - link \"Patterns\":\n          - /url: \"#patterns\"\n      - listitem:\n        - link \"Navigation\":\n          - /url: \"#navigation\""
         }
       ],
       "motion": []

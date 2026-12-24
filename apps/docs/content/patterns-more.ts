@@ -152,13 +152,44 @@ export const morePatterns: Pattern[] = [
     title: "Breadcrumbs",
     element: "<nav> with an <ol>",
     summary: "Where this page sits in the site, with a link to each level above it.",
-    html: `<nav aria-label="Breadcrumb">
+    sections: [
+      {
+        id: "breadcrumb",
+        title: "Default",
+        html: `<nav aria-label="Breadcrumb">
   <ol>
     <li><a href="#home">Home</a></li>
     <li><a href="#patterns">Patterns</a></li>
     <li><a href="#navigation" aria-current="page">Navigation</a></li>
   </ol>
 </nav>`,
+      },
+      {
+        id: "dividers",
+        title: "Change the divider",
+        intro: `<p>The divider is drawn before every item but the first. To use text instead of the arrow, set <code>content</code> and turn off the icon. The empty string after the slash keeps screen readers from reading it.</p>
+<pre tabindex="0"><code>nav[aria-label^="Breadcrumb"] li + li::before {
+  content: "/" / "";
+  inline-size: auto;
+  block-size: auto;
+  background: none;
+  mask: none;
+  color: var(--muted);
+}</code></pre>
+<p>To use your own icon, change only the image. Its shape is filled with the divider's color, so a plain one-color SVG works best.</p>
+<pre tabindex="0"><code>nav[aria-label^="Breadcrumb"] li + li::before {
+  mask-image: url("/divider.svg");
+}</code></pre>
+<p>Put these in your own stylesheet, outside any <code>@layer</code>, so they win over native. They match any label that starts with "Breadcrumb", so change the selector if yours says something else. With the slash, it looks like this:</p>`,
+        html: `<nav aria-label="Breadcrumbs with slashes">
+  <ol>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#patterns">Patterns</a></li>
+    <li><a href="#navigation" aria-current="page">Navigation</a></li>
+  </ol>
+</nav>`,
+      },
+    ],
     free: [
       "nav is a landmark that screen reader users can jump to.",
       "An ordered list says how many levels there are, and in what order.",

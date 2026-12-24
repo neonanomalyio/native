@@ -1012,6 +1012,15 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
   body > div > aside li:has(> small) { display: flex; align-items: center; }
   body > div > aside li:has(> small) > a + small { margin-inline-start: auto; }
   body > div > aside li:has(> small) > small { flex: none; font-size: 0.6875rem; }
+  /* The breadcrumb divider demo: the same CSS its page shows. */
+  [aria-label="Change the divider example"] nav[aria-label^="Breadcrumb"] li + li::before {
+    content: "/" / "";
+    inline-size: auto;
+    block-size: auto;
+    background: none;
+    mask: none;
+    color: var(--muted);
+  }
   /* The "On this page" demo scrolls in its own box, so its marker can be seen moving. */
   [aria-label="On this page example"] [role="region"] { block-size: 14rem; overflow-y: auto; padding-inline: var(--space-xl); }
   [aria-label="On this page example"] aside { flex-basis: 8rem; position: static; }
