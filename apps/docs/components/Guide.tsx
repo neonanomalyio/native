@@ -1,20 +1,6 @@
 import { icon } from "@/lib/asset";
 
-/** The parts the guides share: a page's contents list, a code block and a command to copy. */
-
-export function Contents({ items }: { items: readonly (readonly [id: string, label: string])[] }) {
-  return (
-    <nav aria-label="On this page">
-      <ul>
-        {items.map(([id, label]) => (
-          <li key={id}>
-            <a href={`#${id}`}>{label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+/** The parts the guides share: a code block and a command to copy. */
 
 export function Code({ children }: { children: string }) {
   return (

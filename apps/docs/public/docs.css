@@ -13,7 +13,7 @@
  * The docs' own page shells. native leaves those to each app; this file is the docs
  * site's, and the only CSS here besides the library.
  *
- * Every page scrolls as a normal page in one 70rem column, under the same sticky header.
+ * Every page scrolls as a normal page in one 70rem column (80rem in the docs), under the same sticky header.
  * Marketing pages (a <main> right in the body) fill the column; docs pages put a sidebar in it.
  */
 @layer docs {
@@ -21,8 +21,13 @@
     --column: 70rem;
     --gutter: max(var(--space-xl), (100% - var(--column)) / 2);
   }
+  /* The docs have a third column, "On this page", so theirs is wider. */
+  body:has(> div > aside) { --column: 80rem; }
   /* Links into a page stop below the sticky header. */
   html { scroll-padding-block-start: 6rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(nav[aria-label="On this page"]) { scroll-behavior: smooth; }
+  }
 
   /* A main that the skip link focuses gets no focus ring. */
   body main:focus { outline: none; }
@@ -168,7 +173,7 @@
 
 /* Docs pages: the sidebar and the page, side by side in the column. */
 @layer docs {
-  body > div:has(> aside:first-child + main) {
+  body > div:has(> aside:first-child ~ main) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     padding-inline: var(--gutter);
@@ -178,6 +183,8 @@
 
     /* Narrow: the sidebar is a closed <details> above the page. */
     > aside { border-block: 1px solid var(--border); }
+    > aside + aside { border-block-start: 0; }
+    > aside + aside h2 { display: none; }
     > aside details { border: 0; }
     > aside summary { font-size: var(--small); }
     > aside details > :last-child { margin-block-end: var(--space-xl); }
@@ -216,6 +223,45 @@
        * scrolled to the current page's link, with no script.
        */
       > aside li:has(> a[aria-current="page"]) { scroll-initial-target: nearest; scroll-snap-align: center; }
+
+      /* Not wide enough for three columns: "On this page" stays a closed bar, above the page. */
+      > aside:first-child { grid-row: 1 / span 2; }
+      > :is(aside + aside, main) { grid-column: 2; }
+      &:has(> aside + aside) { grid-template-rows: auto 1fr; }
+    }
+    @media (min-width: 60rem) and (max-width: 74.99rem) {
+      > aside + aside { position: static; max-block-size: none; margin-block-start: 3rem; padding-block: 0; border-block: 1px solid var(--border); mask: none; overflow: visible; }
+      > aside + aside summary { display: flex; }
+      > aside + aside details:not([open])::details-content { block-size: 0; content-visibility: hidden; }
+      > aside + aside + main { padding-block-start: var(--space-2xl); }
+    }
+    @media (min-width: 75rem) {
+      &:has(> aside + aside) { grid-template-columns: 12.5rem minmax(0, 1fr) 11rem; column-gap: 3.5rem; }
+      > aside:first-child, > aside + aside, > main { grid-row: 1; }
+      > aside + aside { grid-column: 3; border: 0; }
+      > aside + aside h2 { display: block; }
+    }
+
+    /* "On this page": the same rail and marker as the add-on, for this list only so the examples don't get it. */
+    > aside + aside ul {
+      scroll-target-group: auto;
+      position: relative;
+      anchor-scope: --here;
+      border-inline-start: 1px solid var(--border);
+      padding-inline-start: var(--space-lg);
+    }
+    > aside + aside a:target-current { color: var(--fg); font-weight: 500; anchor-name: --here; }
+    @supports (anchor-scope: --x) and selector(:target-current) {
+      > aside + aside ul::before {
+        content: "";
+        position: absolute;
+        position-anchor: --here;
+        inset-block: anchor(start) anchor(end);
+        inset-inline-start: -1px;
+        border-inline-start: 1px solid var(--fg);
+        transition: inset-block calc(var(--duration) * 1.5) var(--ease-out);
+      }
+      @media (forced-colors: active) { > aside + aside ul::before { border-inline-start: 3px solid Highlight; } }
     }
   }
 
@@ -248,10 +294,6 @@
     /* Swatches: four to a row. */
     > section > ul:has(> li > figure) { max-inline-size: none; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); }
     > section > ul:has(> li > figure > iframe) { grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
-
-    > nav[aria-label="On this page"] { margin-block-end: 3rem; font-size: var(--small); }
-    > nav[aria-label="On this page"] a { color: var(--muted); font-weight: 500; }
-    > nav[aria-label="On this page"] a:hover { color: var(--fg); }
 
     > nav[aria-label="Next"] { margin-block-start: 5rem; padding-block-start: var(--space-2xl); border-block-start: 1px solid var(--border); }
     > nav[aria-label="Next"] > a { display: inline-flex; align-items: center; gap: var(--space-sm); font-size: var(--small); font-weight: 500; }
@@ -410,7 +452,7 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 2.5rem var(--space-xl);
-    inline-size: min(70rem, 100% - 2 * var(--space-xl));
+    inline-size: min(var(--column), 100% - 2 * var(--space-xl));
     margin: 4rem auto var(--space-xl);
     padding: 6rem var(--pad) 1.5rem;
     border-radius: 1.5rem;
@@ -1099,7 +1141,6 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
     body > div > aside a { display: flex; align-items: center; min-block-size: 2.75rem; }
     body > div > aside summary { min-block-size: 2.75rem; }
     body > div > main > nav a { min-block-size: 2.75rem; }
-    body > div > main > nav[aria-label="On this page"] a { display: inline-flex; align-items: center; }
     table[aria-labelledby^="group-"] tbody th { position: relative; }
     table[aria-labelledby^="group-"] tbody th > a::after { content: ""; position: absolute; inset: 0; }
     main > figure > figcaption > a { display: inline-block; padding-block: 0.75rem; }

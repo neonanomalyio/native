@@ -31,7 +31,13 @@ export default async function ExamplePage({ params }: { params: Promise<{ slug: 
   const sandbox = `https://codesandbox.io/s/github/neonanomalyio/native/tree/main/examples/${slug}`;
 
   return (
-    <Shell current={`/examples/${slug}/`}>
+    <Shell
+      current={`/examples/${slug}/`}
+      contents={[
+        ["how", "How it was made"],
+        ["source", "Source"],
+      ]}
+    >
       <hgroup>
         <h1>{example.title}</h1>
         <p>{example.summary}</p>
@@ -51,14 +57,14 @@ export default async function ExamplePage({ params }: { params: Promise<{ slug: 
         </figcaption>
       </figure>
 
-      <h2>How it was made</h2>
+      <h2 id="how">How it was made</h2>
       <ul>
         {example.how.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
 
-      <h2>Source</h2>
+      <h2 id="source">Source</h2>
       {example.sources.map(({ file }) => (
         <section key={file} aria-labelledby={`src-${file.replace(/\W/g, "-")}`}>
           <h3 id={`src-${file.replace(/\W/g, "-")}`}>

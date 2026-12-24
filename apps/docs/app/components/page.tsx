@@ -8,7 +8,10 @@ export const metadata: Metadata = pageMeta("/components/", pageSeo.components);
 
 export default function Components() {
   return (
-    <Shell current="/components/">
+    <Shell
+      current="/components/"
+      contents={patternsByGroup().map(({ group }) => [`group-${group}`, group])}
+    >
       <hgroup>
         <h1>Components</h1>
         <p>

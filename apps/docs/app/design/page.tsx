@@ -10,7 +10,14 @@ export const metadata: Metadata = pageMeta("/design/", pageSeo.design);
 
 export default function Design() {
   return (
-    <Shell current="/design/">
+    <Shell
+      current="/design/"
+      contents={[
+        ["add", "Add it to your project"],
+        ["examples", "Example pages"],
+        ["file", "The file"],
+      ]}
+    >
       <hgroup>
         <h1>DESIGN.md</h1>
         <p>One file that teaches a coding agent to write HTML native can style.</p>
