@@ -32,6 +32,19 @@ function field({ id, label, control, hint, error }) {
       </div>`;
 }
 
+/** Every error at the top, linked to its field. autofocus moves focus here when the page loads. */
+function summary(errors) {
+  const entries = Object.entries(errors);
+  if (!entries.length) return "";
+  return `
+      <div role="group" aria-labelledby="errors" tabindex="-1" autofocus>
+        <p id="errors" role="alert">There ${entries.length === 1 ? "is 1 problem" : `are ${entries.length} problems`} with the form.</p>
+        <ul>
+          ${entries.map(([id, error]) => `<li><a href="#${id}">${escape(error)}</a></li>`).join("\n          ")}
+        </ul>
+      </div>`;
+}
+
 export function renderPage({ values = {}, errors = {}, done = false } = {}) {
   const count = Object.keys(errors).length;
   const body = done
@@ -41,8 +54,7 @@ export function renderPage({ values = {}, errors = {}, done = false } = {}) {
       <h1>Create your account</h1>
       <p>Free for 14 days. No card needed.</p>
     </hgroup>
-    ${count ? `<p role="alert">There ${count === 1 ? "is 1 problem" : `are ${count} problems`} with the form.</p>` : ""}
-    <form method="post" action="/" novalidate>
+    <form method="post" action="/" novalidate>${summary(errors)}
       ${field({ id: "name", label: "Full name", error: errors.name,
         control: (a) => `<input ${a} autocomplete="name" required value="${escape(values.name)}">` })}
       ${field({ id: "email", label: "Work email", hint: "We'll send a confirmation here.", error: errors.email,
@@ -57,7 +69,7 @@ export function renderPage({ values = {}, errors = {}, done = false } = {}) {
       ${field({ id: "about", label: "What will you build? (optional)",
         control: (a) => `<textarea ${a} rows="3">${escape(values.about)}</textarea>` })}
       <div>
-        <label><input type="checkbox" name="terms"${values.terms === "on" ? " checked" : ""}${errors.terms ? ' aria-invalid="true" aria-describedby="terms-error"' : ""}> I accept the <a href="#terms">terms</a></label>
+        <label><input id="terms" type="checkbox" name="terms"${values.terms === "on" ? " checked" : ""}${errors.terms ? ' aria-invalid="true" aria-describedby="terms-error"' : ""}> I accept the <a href="#terms">terms</a></label>
         ${errors.terms ? `<small id="terms-error" role="alert">${escape(errors.terms)}</small>` : ""}
       </div>
       <button>Create account</button>

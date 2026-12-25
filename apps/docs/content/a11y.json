@@ -364,6 +364,49 @@
       ],
       "motion": []
     },
+    "empty-state": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "button \"Create a project\"",
+        "searchbox \"Search invoices\"",
+        "button \"Search\"",
+        "link \"Show all invoices\""
+      ],
+      "tree": [
+        {
+          "label": "Nothing yet example",
+          "snapshot": "- group \"Nothing yet example\":\n  - region \"No projects yet\":\n    - heading \"No projects yet\" [level=3]\n    - paragraph: Projects you create show up here, with their address and last deploy.\n    - button \"Create a project\""
+        },
+        {
+          "label": "No results example",
+          "snapshot": "- group \"No results example\":\n  - search:\n    - text: Search invoices\n    - searchbox \"Search invoices\": acme\n    - button \"Search\"\n  - region \"No invoices match “acme”\":\n    - heading \"No invoices match “acme”\" [level=3]\n    - paragraph:\n      - text: Check the spelling, or search by invoice number.\n      - link \"Show all invoices\":\n        - /url: \"#all-invoices\""
+        }
+      ],
+      "motion": []
+    },
+    "error-summary": {
+      "axe": {
+        "light": [],
+        "dark": []
+      },
+      "keyboard": [
+        "link \"Enter an email address like name@example.com.\"",
+        "link \"Accept the terms to continue.\"",
+        "textbox \"Work email\"",
+        "checkbox \"I accept the terms\"",
+        "button \"Create account\""
+      ],
+      "tree": [
+        {
+          "label": "List the errors example",
+          "snapshot": "- group \"List the errors example\":\n  - group \"There are 2 problems with the form.\":\n    - alert: There are 2 problems with the form.\n    - list:\n      - listitem:\n        - link \"Enter an email address like name@example.com.\":\n          - /url: \"#signup-email\"\n      - listitem:\n        - link \"Accept the terms to continue.\":\n          - /url: \"#signup-terms\"\n  - text: Work email\n  - textbox \"Work email\" [invalid]: alex@\n  - alert: Enter an email address like name@example.com.\n  - checkbox \"I accept the terms\" [invalid]\n  - text: I accept the terms\n  - alert: Accept the terms to continue.\n  - button \"Create account\""
+        }
+      ],
+      "motion": []
+    },
     "fieldset": {
       "axe": {
         "light": [],

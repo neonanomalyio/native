@@ -43,7 +43,7 @@ export const examples: Example[] = [
     how: [
       "layout.tsx imports @neonanomaly/native/native.css. That's the whole setup: no provider, no theme object, no className.",
       "page.tsx is a Server Component that renders the table. new-project.tsx is the one client component, for the form's state.",
-      "The demo is a real round trip: the docs build runs next build and next start, submits the form with no JavaScript, and shows what the server sends back. The errors are aria-invalid plus role=\"alert\", same as the plain Node form.",
+      "The demo is a real round trip: the docs build runs next build and next start, submits the form with no JavaScript, and shows what the server sends back. The errors are aria-invalid plus role=\"alert\", with a summary that links to each field, same as the plain Node form.",
     ],
     sources: [
       { file: "app/page.tsx", lang: "tsx" },
@@ -51,7 +51,7 @@ export const examples: Example[] = [
       { file: "app/actions.ts", lang: "ts" },
       { file: "app/layout.tsx", lang: "tsx" },
     ],
-    uses: ["table", "select", "validation"],
+    uses: ["table", "select", "validation", "error-summary"],
     height: 1000,
   },
   {
@@ -90,10 +90,11 @@ export const examples: Example[] = [
     how: [
       "server.mjs is a whole app in one file: Node's http module, no framework, no client script.",
       "It validates the POST on the server and renders the form again with aria-invalid on each bad field and a role=\"alert\" message after it.",
+      "A summary above the form links to each bad field. autofocus moves focus to it when the page loads.",
       "native draws the error state from those two attributes. Run it yourself with node examples/server-form/server.mjs.",
     ],
     sources: [{ file: "server.mjs", lang: "js" }],
-    uses: ["validation", "text-fields", "textarea", "fieldset"],
+    uses: ["validation", "error-summary", "text-fields", "textarea", "fieldset"],
     height: 820,
   },
 ];

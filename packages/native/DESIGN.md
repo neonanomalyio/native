@@ -90,6 +90,7 @@ Structure makes the layout. Add a wrapper only where this file asks for one.
 | Sorted column | `<th aria-sort="ascending">` |
 | Loading | `aria-busy="true"` |
 | Invalid | `aria-invalid="true"`, with a `role="alert"` message after the field |
+| Nothing to show | A `<section>` in place of the table or list, as in Empty state below |
 
 ### Field
 
@@ -108,6 +109,36 @@ Group each label with its control, hint and error in a `<div>`. The attributes c
 Leave out `aria-invalid` until there is an error, and the message stays hidden. `required`, `type` and `pattern` mark a field by themselves once someone has used it.
 
 A checkbox or radio goes inside its label: `<label><input type="checkbox" name="terms"> I agree</label>`.
+
+### Error summary
+
+When the server or your script rejects a form, list the errors at the top of it, in field order, and link each one to its field's `id`. Keep the message on each field too.
+
+```html
+<div role="group" aria-labelledby="errors" tabindex="-1" autofocus>
+  <p id="errors" role="alert">There are 2 problems with the form.</p>
+  <ul>
+    <li><a href="#email">Enter a full email address.</a></li>
+    <li><a href="#terms">Accept the terms to continue.</a></li>
+  </ul>
+</div>
+```
+
+`autofocus` moves focus there on a page load. If a script adds the summary, call `focus()` on it. Leave the summary out while there are no errors.
+
+### Empty state
+
+When a table or list has no rows, leave it out and write this in its place:
+
+```html
+<section aria-labelledby="empty">
+  <h2 id="empty">No projects yet</h2>
+  <p>Projects you create show up here.</p>
+  <button type="button">Create a project</button>
+</section>
+```
+
+When a search or filter hides everything, keep the search form, name what was searched ("No invoices match “acme”") and link back to the full list.
 
 ### Without a script
 

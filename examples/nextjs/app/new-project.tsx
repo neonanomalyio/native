@@ -2,7 +2,7 @@
 
 // The form posts to a Server Action. Before hydration it's a normal POST and the server
 // renders the result; after hydration React submits it without a reload. Same HTML either way.
-import { useActionState, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { createProject, type FormState } from "./actions";
 import { frameworks } from "../lib/projects";
 
@@ -27,9 +27,28 @@ function Field({ id, label, hint, error, children }: {
 export function NewProject() {
   const [state, action, pending] = useActionState(createProject, initial);
   const { values, errors } = state;
+  const problems = Object.entries(errors);
+
+  // autoFocus covers the page the server renders. This covers a submit without a reload.
+  const summary = useRef<HTMLDivElement>(null);
+  useEffect(() => summary.current?.focus(), [state]);
 
   return (
     <form action={action} noValidate aria-busy={pending || undefined}>
+      {problems.length > 0 && (
+        <div ref={summary} role="group" aria-labelledby="errors" tabIndex={-1} autoFocus>
+          <p id="errors" role="alert">
+            {problems.length === 1 ? "There is 1 problem" : `There are ${problems.length} problems`} with the form.
+          </p>
+          <ul>
+            {problems.map(([id, error]) => (
+              <li key={id}>
+                <a href={`#${id}`}>{error}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {state.saved && <p role="status">Created {state.saved}.</p>}
       <Field id="name" label="Name" error={errors.name}>
         {(a) => <input {...a} required autoComplete="off" defaultValue={values.name} key={values.name} />}

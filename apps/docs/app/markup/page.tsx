@@ -33,11 +33,13 @@ const groups: { id: string; title: string; intro: string; rows: Row[] }[] = [
       ["Required field", "required", "text-fields", "Or aria-required. Adds the marker to the label."],
       ["Invalid field", 'aria-invalid="true"', "validation", "From your server. The browser's own :user-invalid needs nothing."],
       ["Error message", '<small role="alert">', "validation", "After the field. It shows while the field is invalid."],
+      ["Error summary", '<div role="group" tabindex="-1">', "error-summary", "At the top of the form, with a link to each field."],
       ["Disabled", "disabled", "buttons", 'Or aria-disabled="true", which keeps it focusable.'],
       ["Pressed", 'aria-pressed="true"', "buttons"],
       ["Current page", 'aria-current="page"', "breadcrumbs"],
       ["Sorted column", 'aria-sort="ascending"', "table"],
       ["Loading", 'aria-busy="true"', "buttons", "On any element."],
+      ["Empty", "<section> with a heading", "empty-state", "In place of the table or list."],
     ],
   },
   {

@@ -43,6 +43,8 @@ export const needs: Record<string, Needs> = {
   accordion: { core: ["details-name"], enhance: { "details-content": "Panels open instantly", "interpolate-size": "Panels open instantly" } },
   select: { core: ["select"], enhance: { "customizable-select": "A regular select; extra markup in options is ignored" } },
   validation: { core: ["user-pseudos"] },
+  "error-summary": {},
+  "empty-state": {},
   typography: {},
   table: { enhance: { has: "Wide tables overflow instead of scrolling", "scroll-driven-animations": "The edges don't fade" } },
   buttons: {},

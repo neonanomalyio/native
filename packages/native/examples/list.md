@@ -33,3 +33,12 @@ Search, a table that can scroll sideways, and pagination. Only `<main>` is shown
   </nav>
 </main>
 ```
+
+When the search finds nothing, keep the search form with what was typed, and replace the table and pagination:
+
+```html
+<section aria-labelledby="no-invoices">
+  <h2 id="no-invoices">No invoices match “acme”</h2>
+  <p>Check the spelling, or search by invoice number. <a href="/invoices">Show all invoices</a></p>
+</section>
+```

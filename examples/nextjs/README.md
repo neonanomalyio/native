@@ -9,7 +9,8 @@ Server Components for the page, a Server Action for the form, `useActionState` f
 - `app/new-project.tsx` is the one client component. The form works before hydration
   (a normal POST, rendered by the server) and after it (React submits without a reload).
   Errors come back as `aria-invalid` on the field and a `role="alert"` message after it,
-  which is all native needs to draw them. While the action runs the form gets `aria-busy`.
+  which is all native needs to draw them. A summary at the top of the form links to each
+  field and takes focus. While the action runs the form gets `aria-busy`.
 
 Run it (outside this repo, swap the `workspace:*` version for the one on npm):
 
