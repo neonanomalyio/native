@@ -1,0 +1,71 @@
+/*
+ * Gallery: a carousel with one item at center stage, for cards or images. Write
+ * aria-roledescription="gallery carousel" on the list. The word "carousel" brings
+ * native's own swiping, arrows and dots; "gallery" adds the stage. The neighbors
+ * turn away as they leave the middle.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+/* Phosphor's arrow-left and arrow-right (MIT), as a font so they take the text color. Without it, plain arrows. */
+@font-face {
+  font-family: "Native Arrows";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAFMAAoAAAAAArgAAAECAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAPAqBPIEtATYCJAMICwgABCAFBgcgG/ABKIYHvrX0z84mvHdBVhEOQaiwInAkcSKhREKSMVUqtu3z1bfu+Dt9fuCrnOC3J9480UwDC7AtSgJOIAowveEjKQ6PhcjndjEX3qmSEzYE5p4z/G74Q0yVREzSYjVDRJsooE1uFNVyQXaTKxXCWS8XL+cCACKoRoZxrAByQBD6+q4fftaXNr8+dHx5ajv8JLUffX7uhOVG+fnX9deg6TiPT9xZLz19l340lNeQN0fHQypGiqt/fx97Hr/1fBscfCyKx8FBc2xV+1UxYuzijKpiug8EBErb63M75en/tTEHf1bjc5hL5mPKfiPKQOBFykmKSUAfhhySJCDqE0DG9dUiAAA=") format("woff2");
+  font-display: block;
+  unicode-range: U+2190, U+2192;
+}
+@layer native.patterns {
+  [aria-roledescription~="gallery"] {
+    --item: min(76%, 22rem);
+    grid-auto-columns: 100%; /* of the space between the paddings: one item */
+    grid-template-columns: none;
+    gap: 0;
+    padding-inline: calc((100% - var(--item)) / 2);
+    padding-block: var(--space);
+    anchor-scope: --carousel; /* several on a page keep their own arrows */
+  }
+  [aria-roledescription~="gallery"] > li {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    perspective: 60rem;
+  }
+  [aria-roledescription~="gallery"] > li > figure { margin: 0; }
+  [aria-roledescription~="gallery"] figure img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--radius) * 1.75);
+  }
+  [aria-roledescription~="gallery"] figcaption { text-align: center; }
+  @supports selector(::scroll-button(*)) {
+    [aria-roledescription~="gallery"]::scroll-button(*) { padding: 0; font: 1.125rem / 1 "Native Arrows", var(--font); }
+    [aria-roledescription~="gallery"]:dir(rtl)::scroll-button(inline-start) { content: "\2192" / "Previous"; }
+    [aria-roledescription~="gallery"]:dir(rtl)::scroll-button(inline-end) { content: "\2190" / "Next"; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Not right to left: Chromium places the timeline wrong there, so the neighbors stay flat. */
+      [aria-roledescription~="gallery"] > li { view-timeline: --native-stage inline; }
+      [aria-roledescription~="gallery"]:dir(ltr) > li > * {
+        animation: native-stage linear both;
+        animation-timeline: --native-stage;
+      }
+      /* Only pictures fade: text keeps its contrast. */
+      [aria-roledescription~="gallery"]:dir(ltr) > li > figure > img {
+        animation: native-stage-light linear both;
+        animation-timeline: --native-stage;
+      }
+    }
+  }
+  @keyframes native-stage {
+    0% { transform: translateX(-14%) rotateY(-32deg) scale(0.8); }
+    50% { transform: none; }
+    100% { transform: translateX(14%) rotateY(32deg) scale(0.8); }
+  }
+  @keyframes native-stage-light {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+}

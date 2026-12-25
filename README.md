@@ -67,6 +67,17 @@ Or link it with no install:
 
 To find mistakes against those rules, run `npx @neonanomaly/native check` on a built file, a folder or a URL.
 
+## Add-ons
+
+`native.css` holds what most apps need. Everything else is its own small stylesheet, so an app loads only the ones it uses. Load them after native:
+
+```js
+import "@neonanomaly/native";
+import "@neonanomaly/native/lightbox.css";
+```
+
+There is a gallery, lightbox, before and after slider, star rating, timeline, tree, table of contents and page transitions. The [components page](https://native.neonanomaly.io/components/) marks them "Add-on".
+
 ## Theming
 
 <picture>
@@ -88,7 +99,7 @@ Load `native-theme.css` after `native.css`.
 
 | Path | What |
 | --- | --- |
-| `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. |
+| `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. Optional stylesheets are in `addons/`. |
 | `apps/docs` | The docs site (Next.js, static export). It is styled only by native. |
 | `examples` | Real-world pages (React, Next.js, Markdown, a CMS post, a server form) rendered with native.css alone. |
 

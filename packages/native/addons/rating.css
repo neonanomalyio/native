@@ -1,0 +1,55 @@
+/*
+ * Star rating: radio buttons whose name starts with "rating", in a fieldset.
+ * Every star up to the chosen one fills, and hovering previews a choice.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  fieldset:has(> label > input[type="radio"][name^="rating"]) {
+    border: 0;
+    padding: 0;
+  }
+  fieldset:has(> label > input[type="radio"][name^="rating"]) > legend { padding: 0; margin-block-end: var(--space-xs); }
+  /* The label's words stay for screen readers; the star stands in for them. */
+  fieldset > label:has(> input[type="radio"][name^="rating"]) {
+    display: inline-flex;
+    margin: 0;
+    padding: var(--space-2xs);
+    font-size: 0;
+    cursor: pointer;
+  }
+  fieldset > label:has(> input[type="radio"][name^="rating"])::after { content: none; }
+  input[type="radio"][name^="rating"] {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    appearance: none;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    display: grid;
+    place-content: normal;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    cursor: inherit;
+  }
+  input[type="radio"][name^="rating"]::before {
+    content: "";
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+    background: var(--border-strong);
+    mask: var(--star) center / contain no-repeat;
+    scale: 1;
+    opacity: 1;
+    transition: scale calc(var(--duration) * 2) var(--ease-spring);
+  }
+  /* Filled: the chosen star and those before it, or the hovered star and those before it. */
+  fieldset:not(:has(> label:hover)) > label:is(:has(> input[name^="rating"]:checked), :has(~ label > input[name^="rating"]:checked)) > input[name^="rating"]::before,
+  fieldset > label:is(:hover, :has(~ label:hover)) > input[name^="rating"]::before {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background: var(--accent);
+  }
+  /* Forced colors would paint the stars in the page color. */
+  @media (forced-colors: active) {
+    fieldset > label > input[type="radio"][name^="rating"]::before { forced-color-adjust: none; background: CanvasText; }
+  }
+  fieldset > label:active > input[name^="rating"]::before { scale: 0.8; }
+}

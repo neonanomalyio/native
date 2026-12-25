@@ -55,5 +55,14 @@ export const needs: Record<string, Needs> = {
   "range-color-file": { core: ["input-range", "input-file"], enhance: { "scroll-markers": "Sliders keep the browser's look" } },
   fieldset: { core: ["fieldset"] },
   "progress-and-meter": { core: ["progress", "meter"] },
+  gallery: { enhance: { "scroll-buttons": "No arrow buttons or dots; swipe or scroll instead", "scroll-markers": "No arrow buttons or dots; swipe or scroll instead", "scroll-driven-animations": "The neighbors stay flat" } },
+  lightbox: { core: ["dialog", "invoker-commands"], enhance: { "dialog-closedby": "A backdrop click doesn't close it" } },
+  // The slider checks for scroll markers, to stay in the one engine it is tested in.
+  compare: { core: ["has"], enhance: { "scroll-markers": "No slider; the two images sit side by side" } },
+  rating: { core: ["has", "masks"] },
+  timeline: { core: ["has"] },
+  tree: { core: ["has"] },
+  contents: { core: ["has"], enhance: { "scroll-target-group": "The links work, but none is marked", "scroll-marker-targets": "The links work, but none is marked" } },
+  "page-transitions": { enhance: { "cross-document-view-transitions": "Pages change with no fade" } },
   tabs: { core: ["details-name"], enhance: { "details-content": "Shows as a stacked accordion", "anchor-positioning-animations": "The underline jumps instead of sliding" } },
 };

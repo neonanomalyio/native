@@ -37,6 +37,14 @@
   "exports": {
     ".": "./dist/native.css",
     "./native.css": "./dist/native.css",
+    "./compare.css": "./dist/compare.css",
+    "./contents.css": "./dist/contents.css",
+    "./gallery.css": "./dist/gallery.css",
+    "./lightbox.css": "./dist/lightbox.css",
+    "./page-transitions.css": "./dist/page-transitions.css",
+    "./rating.css": "./dist/rating.css",
+    "./timeline.css": "./dist/timeline.css",
+    "./tree.css": "./dist/tree.css",
     "./theme": {
       "types": "./theme.d.ts",
       "default": "./theme.mjs"

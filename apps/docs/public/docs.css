@@ -240,7 +240,7 @@
       > aside + aside h2 { display: block; }
     }
 
-    /* "On this page": a rail with a marker beside the section being read. */
+    /* "On this page": the same rail and marker as the add-on, for this list only so the examples don't get it. */
     > aside + aside ul {
       scroll-target-group: auto;
       position: relative;
@@ -1090,8 +1090,22 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
   @media print { details > summary:has(+ pre) { display: none; } }
 }
 
-/* Demos that need a rule of their own. */
+/* Tags: small labels beside a component's name, like "Add-on". In the sidebar they line up on the right. */
 @layer docs {
+  :is(table:where([aria-labelledby^="group-"]) th, main > hgroup > p, main > hgroup + p, div > aside li) > small {
+    display: inline-block;
+    margin-inline-start: var(--space);
+    padding: 0 var(--space-sm);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font: 500 0.75rem / 1.6 var(--font);
+    white-space: nowrap;
+  }
+  main > hgroup + p > small { margin-inline: 0; }
+  body > div > aside li:has(> small) { display: flex; align-items: center; }
+  body > div > aside li:has(> small) > a + small { margin-inline-start: auto; }
+  body > div > aside li:has(> small) > small { flex: none; font-size: 0.6875rem; }
   /* The breadcrumb divider demo: the same CSS its page shows. */
   [aria-label="Change the divider example"] nav[aria-label^="Breadcrumb"] li + li::before {
     content: "/" / "";
@@ -1101,6 +1115,9 @@ a:focus-visible { border-radius: calc(var(--radius) * 0.75); }
     mask: none;
     color: var(--muted);
   }
+  /* The "On this page" demo scrolls in its own box, so its marker can be seen moving. */
+  [aria-label="On this page example"] [role="region"] { block-size: 14rem; overflow-y: auto; padding-inline: var(--space-xl); }
+  [aria-label="On this page example"] aside { flex-basis: 8rem; position: static; }
 }
 
 /* Component pages: the "Example" heading is for screen readers and the outline only. */

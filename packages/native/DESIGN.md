@@ -117,6 +117,22 @@ A checkbox or radio goes inside its label: `<label><input type="checkbox" name="
 
 Every component, with its full HTML: https://native.neonanomaly.io/llms-full.txt
 
+### Add-ons
+
+These need one more stylesheet, loaded after `native.css`: `import "@neonanomaly/native/lightbox.css"`. Check that the project loads it before you use the markup, and don't add one nobody asked for.
+
+| You want | Write | Load |
+| --- | --- | --- |
+| Gallery of images or cards | `<ul aria-roledescription="gallery carousel">` | `gallery.css` |
+| Lightbox | `<button>` holding only an `<img>`, opening a `<dialog>` that starts with a `<figure>` | `lightbox.css` |
+| Before and after | `<figure>` with two `<img>`, then `<input type="range">` | `compare.css` |
+| Star rating | Radios with `name="rating"` in a `<fieldset>` | `rating.css` |
+| Timeline | `<ol>` whose `<li>`s each start with a `<time>` | `timeline.css` |
+| File tree | `<ul>` whose `<li>`s hold `<details>` with a `<ul>` | `tree.css` |
+| Links that follow the reader | `<nav>` of `#` links in an `<aside>` | `contents.css` |
+
+`page-transitions.css` cross-fades between the pages of a site and needs no markup.
+
 ## Do's and Don'ts
 
 - Do keep one primary action per form, named for what it does: "Save changes", not "Submit".
