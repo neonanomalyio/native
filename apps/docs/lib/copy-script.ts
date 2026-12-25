@@ -8,7 +8,7 @@ export const copyScript = `document.querySelectorAll(':is(pre, figure) > button[
   const icon = use.getAttribute('href');
   button.hidden = false;
   button.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(button.parentElement.querySelector(':scope > code, :scope > pre > code').textContent);
+    await navigator.clipboard.writeText(button.parentElement.querySelector(':scope > code, :scope > pre > code, :scope > details > pre > code').textContent);
     button.setAttribute('aria-label', 'Copied');
     use.setAttribute('href', icon.replace(/#.*/, '#check'));
     setTimeout(() => {

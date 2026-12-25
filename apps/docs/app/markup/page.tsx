@@ -1,6 +1,5 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
-import { Contents } from "@/components/Guide";
 import { getPattern } from "@/content/patterns";
 import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
@@ -36,7 +35,7 @@ const groups: { id: string; title: string; intro: string; rows: Row[] }[] = [
       ["Error message", '<small role="alert">', "validation", "After the field. It shows while the field is invalid."],
       ["Disabled", "disabled", "buttons", 'Or aria-disabled="true", which keeps it focusable.'],
       ["Pressed", 'aria-pressed="true"', "buttons"],
-      ["Current page", 'aria-current="page"', "navigation"],
+      ["Current page", 'aria-current="page"', "breadcrumbs"],
       ["Sorted column", 'aria-sort="ascending"', "table"],
       ["Loading", 'aria-busy="true"', "buttons", "On any element."],
     ],
@@ -58,7 +57,10 @@ const groups: { id: string; title: string; intro: string; rows: Row[] }[] = [
 
 export default function Markup() {
   return (
-    <Shell current="/markup/">
+    <Shell
+      current="/markup/"
+      contents={[...groups.map((g) => [g.id, g.title] as const), ["data-layout", "The one extra attribute"]]}
+    >
       <hgroup>
         <h1>Markup</h1>
         <p>
@@ -66,7 +68,6 @@ export default function Markup() {
           version and the good-looking version are the same HTML.
         </p>
       </hgroup>
-      <Contents items={[...groups.map((g) => [g.id, g.title] as const), ["data-layout", "The one extra attribute"]]} />
 
       {groups.map((g) => (
         <section key={g.id} aria-labelledby={g.id}>

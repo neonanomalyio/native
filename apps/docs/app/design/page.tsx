@@ -1,3 +1,4 @@
+import { Source } from "@/components/Source";
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
 import { Code, Command } from "@/components/Guide";
@@ -10,7 +11,14 @@ export const metadata: Metadata = pageMeta("/design/", pageSeo.design);
 
 export default function Design() {
   return (
-    <Shell current="/design/">
+    <Shell
+      current="/design/"
+      contents={[
+        ["add", "Add it to your project"],
+        ["examples", "Example pages"],
+        ["file", "The file"],
+      ]}
+    >
       <hgroup>
         <h1>DESIGN.md</h1>
         <p>One file that teaches a coding agent to write HTML native can style.</p>
@@ -66,10 +74,8 @@ export default function Design() {
         You can also open it <a href="/design.md">as plain text</a>.
       </p>
       <figure>
-        <pre tabIndex={0}>
-          <code>{designMd()}</code>
-        </pre>
-        <button type="button" aria-label="Copy DESIGN.md" hidden>
+        <Source>{designMd()}</Source>
+        <button type="button" aria-label="Copy DESIGN.md" hidden suppressHydrationWarning>
           <svg aria-hidden="true">
             <use href={icon("copy")} />
           </svg>

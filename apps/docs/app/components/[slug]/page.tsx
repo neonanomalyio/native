@@ -1,4 +1,4 @@
-import { Shell } from "@/components/Shell";
+import { Shell, type ContentsItem } from "@/components/Shell";
 import type { Metadata } from "next";
 import { componentSeo } from "@/content/seo";
 import { comparisons } from "@/content/compare";
@@ -47,8 +47,16 @@ export default async function PatternPage({ params }: Props) {
   const pattern = getPattern((await params).slug);
   if (!pattern) notFound();
 
+  const contents: ContentsItem[] = [
+    ...(pattern.sections?.map((s) => [s.id, s.title] as const) ?? [["example", "Example"] as const]),
+    ["browser-gives", "What the browser gives you"],
+    ["you-add", "What you add"],
+    ["browser-support", "Browser support"],
+    ["test-results", "Test results"],
+  ];
+
   return (
-    <Shell current={`/components/${pattern.slug}/`}>
+    <Shell current={`/components/${pattern.slug}/`} contents={contents}>
       <hgroup>
         <p>
           <code>{pattern.element}</code>
@@ -59,15 +67,6 @@ export default async function PatternPage({ params }: Props) {
 
       {pattern.sections ? (
         <>
-          <nav aria-label="On this page">
-            <ul>
-              {pattern.sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.title}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
           {pattern.sections.map((section) => (
             <section key={section.id} aria-labelledby={section.id}>
               <h2 id={section.id}>{section.title}</h2>

@@ -186,10 +186,15 @@ export const componentSeo: Record<string, Seo> = {
     description:
       "Tabs made from details elements that share a name, laid out with CSS and no script. When you need true tab semantics, use ARIA roles and a short script.",
   },
-  navigation: {
-    title: "HTML breadcrumbs and pagination",
+  breadcrumbs: {
+    title: "HTML breadcrumbs with no classes",
     description:
-      "Accessible breadcrumbs and pagination from a nav and a list of links. aria-current marks the current page and gives it its look, with no classes.",
+      "Accessible breadcrumbs from a nav and an ordered list of links. CSS draws the arrows between them, and aria-current marks the page you're on.",
+  },
+  pagination: {
+    title: "HTML pagination with no classes",
+    description:
+      "Accessible pagination from a nav and a list of links. aria-current marks the current page and gives it its look, with no classes and no JavaScript.",
   },
   search: {
     title: "HTML search element and search form",

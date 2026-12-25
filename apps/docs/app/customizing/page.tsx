@@ -1,6 +1,6 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
-import { Code, Command, Contents } from "@/components/Guide";
+import { Code, Command } from "@/components/Guide";
 import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 
@@ -101,26 +101,26 @@ panel.hidden = false;`;
 
 export default function Customizing() {
   return (
-    <Shell current="/customizing/">
+    <Shell
+      current="/customizing/"
+      contents={[
+        ["theme", "Theme"],
+        ["tokens", "Tokens"],
+        ["scoped", "One area"],
+        ["fonts", "Fonts"],
+        ["scheme", "Light and dark"],
+        ["selectors", "Your own rules"],
+        ["layers", "Layers"],
+        ["behavior", "Behavior"],
+        ["preferences", "Reader preferences"],
+        ["parts", "Only some parts"],
+        ["opt-out", "Opting out"],
+      ]}
+    >
       <hgroup>
         <h1>Customizing</h1>
         <p>It&apos;s one stylesheet, so customizing it is just CSS. Start at the top: most apps never need more than the first two.</p>
       </hgroup>
-      <Contents
-        items={[
-          ["theme", "Theme"],
-          ["tokens", "Tokens"],
-          ["scoped", "One area"],
-          ["fonts", "Fonts"],
-          ["scheme", "Light and dark"],
-          ["selectors", "Your own rules"],
-          ["layers", "Layers"],
-          ["behavior", "Behavior"],
-          ["preferences", "Reader preferences"],
-          ["parts", "Only some parts"],
-          ["opt-out", "Opting out"],
-        ]}
-      />
 
       <h2 id="theme">Start with a theme</h2>
       <p>

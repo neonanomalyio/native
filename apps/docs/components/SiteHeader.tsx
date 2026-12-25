@@ -20,7 +20,8 @@ export type Section = (typeof links)[number]["section"];
  * aria-current="page" on the page itself, "true" anywhere inside its section.
  *
  * The home page adds the x-ray switch. The switch and the buttons need a script, so they
- * ship hidden and their script shows them.
+ * ship hidden and their script shows them, before React loads. suppressHydrationWarning
+ * says that change is expected, here and on every copy button.
  */
 export async function SiteHeader({ section, current, xray = false }: { section?: Section; current?: string; xray?: boolean }) {
   const stars = await getStars();
@@ -43,7 +44,7 @@ export async function SiteHeader({ section, current, xray = false }: { section?:
       </nav>
       <div>
         {xray && (
-          <label hidden>
+          <label hidden suppressHydrationWarning>
             <input id="xray" type="checkbox" role="switch" defaultChecked /> X-ray
           </label>
         )}

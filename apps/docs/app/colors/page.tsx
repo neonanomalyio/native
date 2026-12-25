@@ -1,6 +1,6 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
-import { Chip, Contents } from "@/components/Guide";
+import { Chip } from "@/components/Guide";
 import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 import { contrast, schemes, toHex } from "@/lib/tokens";
@@ -112,20 +112,20 @@ function Sample({ scheme }: { scheme: "light" | "dark" }) {
 
 export default function Colors() {
   return (
-    <Shell current="/colors/">
+    <Shell
+      current="/colors/"
+      contents={[
+        ["roles", "Roles"],
+        ["status", "Status"],
+        ["modes", "Light and dark"],
+        ["contrast", "Contrast"],
+        ["palette", "Palette"],
+      ]}
+    >
       <hgroup>
         <h1>Colors</h1>
         <p>Grays with no hue, so nothing tints your content, and a few colors that only appear when they mean something.</p>
       </hgroup>
-      <Contents
-        items={[
-          ["roles", "Roles"],
-          ["status", "Status"],
-          ["modes", "Light and dark"],
-          ["contrast", "Contrast"],
-          ["palette", "Palette"],
-        ]}
-      />
 
       <section aria-labelledby="roles">
         <h2 id="roles">Roles</h2>

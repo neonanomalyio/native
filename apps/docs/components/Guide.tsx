@@ -1,27 +1,10 @@
 import { icon } from "@/lib/asset";
+import { Source } from "@/components/Source";
 
-/** The parts the guides share: a page's contents list, a code block and a command to copy. */
-
-export function Contents({ items }: { items: readonly (readonly [id: string, label: string])[] }) {
-  return (
-    <nav aria-label="On this page">
-      <ul>
-        {items.map(([id, label]) => (
-          <li key={id}>
-            <a href={`#${id}`}>{label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+/** The parts the guides share: a code block and a command to copy. */
 
 export function Code({ children }: { children: string }) {
-  return (
-    <pre tabIndex={0}>
-      <code>{children}</code>
-    </pre>
-  );
+  return <Source>{children}</Source>;
 }
 
 /** One shell command. The copy button is shown by the copy script; without it the text is still selectable. */
@@ -29,7 +12,7 @@ export function Command({ children, label }: { children: string; label: string }
   return (
     <pre>
       <code>{children}</code>
-      <button type="button" aria-label={`Copy ${label} command`} hidden>
+      <button type="button" aria-label={`Copy ${label} command`} hidden suppressHydrationWarning>
         <svg aria-hidden="true">
           <use href={icon("copy")} />
         </svg>

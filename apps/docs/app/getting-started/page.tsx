@@ -46,7 +46,16 @@ const brand = `/* Your CSS, after native */
 
 export default function GettingStarted() {
   return (
-    <Shell current="/getting-started/">
+    <Shell
+      current="/getting-started/"
+      contents={[
+        ["install", "Add the stylesheet"],
+        ["write-html", "Write HTML"],
+        ["make-it-yours", "Make it yours"],
+        ["see-it", "See it on real pages"],
+        ["agents", "Coding agents"],
+      ]}
+    >
       <hgroup>
         <h1>Getting started</h1>
         <p>native is one CSS file. Add it to a page and write normal HTML.</p>

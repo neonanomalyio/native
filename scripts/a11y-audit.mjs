@@ -7,7 +7,8 @@
  *   - axe-core violations, in light and in dark mode
  *   - the keyboard tab stops, in order, with their role and name
  *   - the accessibility tree, as Playwright's ARIA snapshot
- *   - whether anything still moves with prefers-reduced-motion: reduce
+ *   - whether anything still moves by itself with prefers-reduced-motion: reduce
+ *     (what only follows the scroll position or a slider doesn't count)
  *
  * Screen reader passes (VoiceOver, NVDA) can't be automated. They live in
  * apps/docs/content/a11y-manual.json, filled in by hand.
@@ -40,9 +41,12 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
+// Old addresses that only send people on to another page, like components/navigation.
+const redirects = new Set(await readdir("apps/docs/public/components").catch(() => []));
+
 // Every built component page: apps/docs/out/components/<slug>/index.html.
 const slugs = (await readdir(join(out, "components"), { withFileTypes: true }).catch(() => []))
-  .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
+  .filter((d) => d.isDirectory() && !d.name.startsWith("_") && !redirects.has(d.name))
   .map((d) => d.name)
   .sort();
 if (!slugs.length) throw new Error("Build the docs first: pnpm --filter docs build");
@@ -61,7 +65,7 @@ for (const slug of slugs) {
     await page.goto(url);
     await page.addScriptTag({ content: axeSource });
     const found = await page.evaluate(
-      (sel) => axe.run({ include: [...document.querySelectorAll(sel)] }, { resultTypes: ["violations"] }),
+      (sel) => document.querySelector(sel) ? axe.run({ include: [...document.querySelectorAll(sel)] }, { resultTypes: ["violations"] }) : { violations: [] },
       examples,
     );
     entry.axe[scheme] = found.violations.map((v) => `${v.id} (${v.nodes.length})`);
@@ -97,7 +101,7 @@ for (const slug of slugs) {
     entry.motion.push(
       ...(await group.evaluate((el) =>
         [el, ...el.querySelectorAll("*")]
-          .filter((e) => e.getAnimations().some((a) => a.playState === "running"))
+          .filter((e) => e.getAnimations().some((a) => a.playState === "running" && a.timeline instanceof DocumentTimeline))
           .map((e) => e.localName),
       )),
     );

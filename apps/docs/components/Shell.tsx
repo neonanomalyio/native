@@ -24,12 +24,18 @@ function trail(path: string): [name: string, path: string][] {
   return [[guides.find((g) => g.href === path)?.label ?? path, path]];
 }
 
+/** One link in "On this page": the heading's id and a label. */
+export type ContentsItem = readonly [id: string, label: string];
+
 /**
  * The docs' shell: the site header, then a sidebar that stays put beside the page. On narrow
  * screens the sidebar is a closed <details>; on wide ones docs.css holds it open, with no script. Rendered on the server for each page, so the current link is marked
  * with aria-current without any client JavaScript.
+ *
+ * `contents` lists the page's sections. It sits in a right column on wide screens, and is a second
+ * closed <details> above the page on the rest.
  */
-export function Shell({ current, children }: { current: string; children: React.ReactNode }) {
+export function Shell({ current, contents, children }: { current: string; contents?: ContentsItem[]; children: React.ReactNode }) {
   const mark = (href: string) => (href === current ? "page" : undefined);
   // Components pages list the components; everything else lists the guides and comparisons.
   const section = sectionOf(current);
@@ -119,6 +125,23 @@ export function Shell({ current, children }: { current: string; children: React.
             </details>
           </nav>
         </aside>
+        {contents && (
+          <aside>
+            <nav aria-label="On this page">
+              <details>
+                <summary>On this page</summary>
+                <h2>On this page</h2>
+                <ul>
+                  {contents.map(([id, label]) => (
+                    <li key={id}>
+                      <a href={`#${id}`}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </nav>
+          </aside>
+        )}
         <main id="content" tabIndex={-1}>
           {children}
           {next && (

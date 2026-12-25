@@ -1,6 +1,7 @@
 import { asset } from "@/lib/asset";
 import { tabsScript } from "@/lib/tabs-script";
 import { copyScript } from "@/lib/copy-script";
+import { foldScript } from "@/lib/fold-script";
 import { highlightScript } from "@/lib/highlight-script";
 import { telemetryEnabled, telemetryScript } from "@/lib/telemetry-script";
 import { SearchDialog } from "@/components/SearchDialog";
@@ -76,6 +77,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="module" src={asset("/search.js")} />
         {/* Docs only: copy buttons on install snippets. */}
         <script dangerouslySetInnerHTML={{ __html: copyScript }} />
+        {/* Docs only: closing a long code block keeps its place on the page. */}
+        <script dangerouslySetInnerHTML={{ __html: foldScript }} />
         {/* Docs only: syntax colors via the CSS Custom Highlight API (no spans added). */}
         <script dangerouslySetInnerHTML={{ __html: highlightScript }} />
         {/* Docs only: cookieless analytics, on only when the deploy sets POSTHOG_KEY. */}

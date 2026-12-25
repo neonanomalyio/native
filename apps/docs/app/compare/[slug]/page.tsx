@@ -41,7 +41,16 @@ export default async function ComparePage({ params }: Props) {
   if (!c) notFound();
 
   return (
-    <Shell current={`/compare/${c.slug}/`}>
+    <Shell
+      current={`/compare/${c.slug}/`}
+      contents={[
+        ["glance", "At a glance"],
+        ["same-dialog", "The same dialog"],
+        ["choose-them", `Choose ${c.name} when`],
+        ["choose-native", "Choose native when"],
+        ["both", "Using both"],
+      ]}
+    >
       <hgroup>
         <h1>native vs {c.name}</h1>
         <p>Two ways to get accessible UI. Which one fits depends on what you&apos;re building.</p>
@@ -57,7 +66,7 @@ export default async function ComparePage({ params }: Props) {
       </figure>
       <p>{c.summary}</p>
 
-      <h2>At a glance</h2>
+      <h2 id="glance">At a glance</h2>
       <div role="region" aria-labelledby={`${c.slug}-glance`} tabIndex={0}>
         <table>
           <caption id={`${c.slug}-glance`}>native and {c.name} compared</caption>
@@ -83,7 +92,7 @@ export default async function ComparePage({ params }: Props) {
         </table>
       </div>
 
-      <h2>The same dialog</h2>
+      <h2 id="same-dialog">The same dialog</h2>
       <p>A confirmation dialog in each, trimmed to the essentials.</p>
       <div>
         <section aria-labelledby="their-dialog">
@@ -119,7 +128,7 @@ export default async function ComparePage({ params }: Props) {
         </section>
       </div>
 
-      <h2>Using both</h2>
+      <h2 id="both">Using both</h2>
       <p>{c.together}</p>
 
       <p>

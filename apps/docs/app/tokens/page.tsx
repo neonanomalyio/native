@@ -1,6 +1,6 @@
 import { Shell } from "@/components/Shell";
 import type { Metadata } from "next";
-import { Contents, Code } from "@/components/Guide";
+import { Code } from "@/components/Guide";
 import { pageSeo } from "@/content/seo";
 import { pageMeta } from "@/lib/site";
 import { token, tokens } from "@/lib/tokens";
@@ -95,7 +95,10 @@ const pixels = (name: string) => {
 
 export default function Tokens() {
   return (
-    <Shell current="/tokens/">
+    <Shell
+      current="/tokens/"
+      contents={groups.map((g) => [g.id, g.title])}
+    >
       <hgroup>
         <h1>Tokens</h1>
         <p>
@@ -103,7 +106,6 @@ export default function Tokens() {
           everything that uses it follows.
         </p>
       </hgroup>
-      <Contents items={groups.map((g) => [g.id, g.title])} />
       <Code>{`:root {\n  --radius: 0.75rem;\n  --control: 2.5rem;\n}`}</Code>
 
       {groups.map((g) => (
