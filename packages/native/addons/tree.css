@@ -1,0 +1,40 @@
+/*
+ * Tree: a list whose branches are <details> holding another list, like a file
+ * browser or a nested sidebar.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  ul:has(> li > details > ul),
+  ul:has(> li > details > ul) ul {
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--small);
+  }
+  ul:has(> li > details > ul):not(ul ul) { margin-block-end: var(--space-xl); }
+  li > details:has(> ul) { border: 0; margin: 0; }
+  li > details:has(> ul) > summary {
+    justify-content: flex-start;
+    gap: var(--space-sm);
+    padding-block: var(--space-2xs);
+    min-block-size: 1.75rem;
+  }
+  /* The caret comes first, and points at the name while the branch is closed. */
+  li > details:has(> ul) > summary::after { order: -1; rotate: -90deg; }
+  li > details:has(> ul):dir(rtl) > summary::after { rotate: 90deg; }
+  li > details[open]:has(> ul) > summary::after { rotate: 0deg; }
+  /* Each branch hangs from a line under its caret. */
+  li > details:has(> ul) > ul:last-child {
+    margin: 0;
+    margin-inline-start: calc(0.5rem - 0.5px);
+    padding-inline-start: var(--space-lg);
+    border-inline-start: 1px solid var(--border);
+  }
+  /* Leaves have no caret, so they line up with the names beside them. */
+  ul:has(> li > details > ul) li:not(:has(> details)) {
+    padding-block: var(--space-2xs);
+    padding-inline-start: calc(1rem + var(--space-sm));
+    min-block-size: 1.75rem;
+  }
+}

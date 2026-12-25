@@ -1,0 +1,35 @@
+/*
+ * On this page: a nav of same-page links follows the reader. The browser marks
+ * the link whose section is in view (:target-current), with no script.
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@layer native.patterns {
+  nav ul:has(> li > a[href^="#"]) { scroll-target-group: auto; }
+  nav li > a[href^="#"]:target-current { color: var(--fg); font-weight: 500; }
+  aside nav ul:has(> li > a[href^="#"]) {
+    position: relative;
+    anchor-scope: --native-section;
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: var(--space-lg);
+  }
+  aside nav li > a[href^="#"] { color: var(--muted); }
+  aside nav li > a[href^="#"]:is(:hover, :target-current) { color: var(--fg); }
+  @supports (anchor-scope: --x) and selector(:target-current) {
+    aside nav li > a[href^="#"]:target-current { anchor-name: --native-section; }
+    aside nav ul:has(> li > a[href^="#"])::before {
+      content: "";
+      position: absolute;
+      position-anchor: --native-section;
+      inset-block: anchor(start) anchor(end);
+      inset-inline-start: -1px;
+      border-inline-start: 1px solid var(--fg);
+      transition: inset-block calc(var(--duration) * 1.5) var(--ease-out);
+    }
+    @media (forced-colors: active) {
+      aside nav ul:has(> li > a[href^="#"])::before { border-inline-start: 3px solid Highlight; }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(nav li > a[href^="#"]) { scroll-behavior: smooth; }
+  }
+}

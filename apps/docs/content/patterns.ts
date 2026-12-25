@@ -1,6 +1,7 @@
 import { morePatterns } from "./patterns-more";
 import { textPatterns } from "./patterns-text";
 import { layoutPatterns } from "./patterns-layout";
+import { addOnPatterns } from "./patterns-add-ons";
 import { tabsScript } from "../lib/tabs-script";
 
 export const groups = ["Text", "Layout", "Content", "Navigation", "Actions", "Forms", "Feedback", "Overlays"] as const;
@@ -12,6 +13,10 @@ export type Pattern = {
   title: string;
   element: string;
   summary: string;
+  /** An optional stylesheet, loaded after native.css: packages/native/addons/<name>.css. */
+  addOn?: string;
+  /** Short labels shown beside the name, in the sidebar and the index. Add-ons get "Add-on" by themselves. */
+  tags?: string[];
   /** The demo markup. It is rendered as-is and shown as the code sample, so the two never drift. */
   html?: string;
   /** Longer patterns split into sections, each with its own example. Used instead of html. */
@@ -908,7 +913,9 @@ ${tabsScript}
   },
 ];
 
-export const patterns: Pattern[] = [...basePatterns, ...morePatterns, ...textPatterns, ...layoutPatterns];
+export const patterns: Pattern[] = [...basePatterns, ...morePatterns, ...textPatterns, ...layoutPatterns, ...addOnPatterns];
+
+export const tagsOf = (p: Pattern) => [...(p.addOn ? ["Add-on"] : []), ...(p.tags ?? [])];
 
 export function getPattern(slug: string) {
   return patterns.find((p) => p.slug === slug);
@@ -918,11 +925,13 @@ const order = [
   "typography", "quotes", "code", "changes", "footnotes", "dates-and-data", "math", "ruby",
   "stack", "cluster", "spread", "sidebar", "grid",
   "page-header", "description-list", "media", "audio", "embeds", "table", "card", "steps", "accordion", "carousel",
-  "breadcrumbs", "pagination", "search", "tabs",
+  "gallery", "compare", "timeline", "tree",
+  "breadcrumbs", "pagination", "search", "tabs", "contents", "page-transitions",
   "buttons", "toolbar",
   "text-fields", "textarea", "select", "listbox", "datalist", "date-and-time", "choices", "range-color-file", "fieldset", "validation",
+  "rating",
   "progress-and-meter", "toast",
-  "dialog", "drawer", "popover-menu", "tooltip",
+  "dialog", "lightbox", "drawer", "popover-menu", "tooltip",
 ];
 
 /** Patterns in sidebar order: grouped, in the order the groups are listed. */

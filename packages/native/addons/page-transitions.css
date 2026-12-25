@@ -1,0 +1,13 @@
+/*
+ * Page transitions: links between pages of the same site cross-fade instead of
+ * flashing. Only for full page loads. To turn it off: @view-transition { navigation: none; }
+ */
+@layer native.tokens, native.base, native.layout, native.forms, native.patterns;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+@layer native.base {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation-duration: var(--duration); }
+}
