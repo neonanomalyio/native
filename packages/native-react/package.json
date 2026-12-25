@@ -1,0 +1,58 @@
+{
+  "name": "@neonanomaly/native-react",
+  "version": "0.1.0",
+  "description": "React components for native: typed, accessible and styled by one stylesheet.",
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "accessibility",
+    "a11y",
+    "server-components",
+    "native-html"
+  ],
+  "homepage": "https://native.neonanomaly.io",
+  "bugs": "https://github.com/neonanomalyio/native/issues",
+  "license": "MIT",
+  "author": "Neon Anomaly (https://neonanomaly.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neonanomalyio/native.git",
+    "directory": "packages/native-react"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "test": "pnpm run build && pnpm --filter @neonanomaly/native build && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@neonanomaly/native": ">=0.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@neonanomaly/native": "workspace:*",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.0",
+    "playwright": "1.63.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

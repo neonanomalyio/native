@@ -26,6 +26,7 @@ pnpm dev   # docs at http://localhost:3000
 | How an element looks | `packages/native/src`, one file per layer. `dist/native.css` is built from these, so don't edit it. |
 | The theme command | `packages/native/bin` and `packages/native/theme.mjs` |
 | What `native check` looks for | `packages/native/check.mjs`, with a case for each rule in `check.test.mjs` |
+| The React components | `packages/native-react/src`, with a case for each one in `test/html.test.mjs` |
 | A component's example or docs text | `apps/docs/content/patterns*.ts` |
 | Which browsers a component supports | `apps/docs/content/support.ts` |
 | What coding agents are told to write | `packages/native/DESIGN.md` |
@@ -49,7 +50,7 @@ pnpm --filter docs build
 pnpm check        # native's own rules, and valid HTML
 ```
 
-If you changed the CLI or its checks, run `pnpm test` too.
+If you changed the CLI, its checks or the React components, run `pnpm test` too. The React tests need Chromium, installed as below.
 
 If you changed a component's CSS or example, run the accessibility audit too. It updates `apps/docs/content/a11y.json`, which you should commit.
 

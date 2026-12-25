@@ -100,6 +100,7 @@ Load `native-theme.css` after `native.css`.
 | Path | What |
 | --- | --- |
 | `packages/native` | The library. Source in `src/`, one file per layer; `pnpm build` writes `dist/native.css`. Optional stylesheets are in `addons/`. |
+| `packages/native-react` | React components that render native's HTML. |
 | `apps/docs` | The docs site (Next.js, static export). It is styled only by native. |
 | `examples` | Real-world pages (React, Next.js, Markdown, a CMS post, a server form) rendered with native.css alone. |
 
