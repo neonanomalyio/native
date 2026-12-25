@@ -46,6 +46,7 @@
 
     /* Tabs with no script print as sections, each under its own title. */
     [data-layout~="tabs"] { display: block; }
+    :is([data-layout~="tabs"], [role~="tablist"])::before { content: none; }
     [data-layout~="tabs"] > details > summary {
       border: 0;
       color: var(--fg);

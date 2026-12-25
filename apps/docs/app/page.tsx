@@ -169,7 +169,7 @@ export default function Home() {
 
         <section aria-label="native in numbers">
           <p>
-            <strong>0 classes</strong> to learn. <strong>0 lines</strong> of JavaScript. <strong>15 KB</strong> gzipped.
+            <strong>0 classes</strong> to learn. <strong>0 lines</strong> of JavaScript. <strong>18 KB</strong> gzipped.
           </p>
         </section>
 

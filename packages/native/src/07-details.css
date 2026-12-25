@@ -109,4 +109,20 @@
   [data-layout~="tabs"] > details:not([open])::details-content { display: none; }
   [data-layout~="tabs"] > details { border: 0; }
   [data-layout~="tabs"] > details > :not(summary) { margin-inline: 0; }
+
+  /* That underline is one line that slides to the open tab. Without anchor positioning, it jumps. */
+  @supports (anchor-scope: --x) {
+    [data-layout~="tabs"] { position: relative; anchor-scope: --native-tab; }
+    [data-layout~="tabs"] > details[open] > summary { anchor-name: --native-tab; border-block-end-color: transparent; }
+    [data-layout~="tabs"]::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      position-anchor: --native-tab;
+      inset: calc(anchor(bottom) - 2px) anchor(right) auto anchor(left);
+      block-size: 2px;
+      background: var(--fg);
+      transition: left calc(var(--duration) * 1.5) var(--ease-out), right calc(var(--duration) * 1.5) var(--ease-out);
+    }
+  }
 }

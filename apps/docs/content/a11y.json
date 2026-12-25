@@ -507,6 +507,7 @@
         "dark": []
       },
       "keyboard": [
+        "slider \"Altitude alarm, 500 to 4,000 m\"",
         "slider \"Volume\"",
         "input \"Highlight color\"",
         "button \"Attachment: No file chosen\""
@@ -514,7 +515,7 @@
       "tree": [
         {
           "label": "Range, color and file example",
-          "snapshot": "- group \"Range, color and file example\":\n  - text: Volume\n  - slider \"Volume\": \"60\"\n  - text: Highlight color\n  - textbox \"Highlight color\": \"#ffcc00\"\n  - text: Attachment\n  - button \"Attachment\""
+          "snapshot": "- group \"Range, color and file example\":\n  - text: Altitude alarm, 500 to 4,000 m\n  - slider \"Altitude alarm, 500 to 4,000 m\": \"2400\"\n  - text: Volume\n  - slider \"Volume\": \"60\"\n  - text: Highlight color\n  - textbox \"Highlight color\": \"#ffcc00\"\n  - text: Attachment\n  - button \"Attachment\""
         }
       ],
       "motion": []
@@ -639,12 +640,17 @@
         "dark": []
       },
       "keyboard": [
-        "region \"Plans\""
+        "region \"Plans\"",
+        "region \"Huts\""
       ],
       "tree": [
         {
-          "label": "Table example",
-          "snapshot": "- group \"Table example\":\n  - region \"Plans\":\n    - table \"Plans\":\n      - caption: Plans\n      - rowgroup:\n        - row \"Plan Seats Price\":\n          - columnheader \"Plan\"\n          - columnheader \"Seats\"\n          - columnheader \"Price\"\n      - rowgroup:\n        - row \"Solo 1 $0\":\n          - rowheader \"Solo\"\n          - cell \"1\"\n          - cell \"$0\"\n        - row \"Team 10 $40\":\n          - rowheader \"Team\"\n          - cell \"10\"\n          - cell \"$40\"\n        - row \"Org Unlimited $200\":\n          - rowheader \"Org\"\n          - cell \"Unlimited\"\n          - cell \"$200\"\n      - rowgroup:\n        - row \"Total 11+ $240\":\n          - rowheader \"Total\"\n          - cell \"11+\"\n          - cell \"$240\""
+          "label": "Basic example",
+          "snapshot": "- group \"Basic example\":\n  - region \"Plans\":\n    - table \"Plans\":\n      - caption: Plans\n      - rowgroup:\n        - row \"Plan Seats Price\":\n          - columnheader \"Plan\"\n          - columnheader \"Seats\"\n          - columnheader \"Price\"\n      - rowgroup:\n        - row \"Solo 1 $0\":\n          - rowheader \"Solo\"\n          - cell \"1\"\n          - cell \"$0\"\n        - row \"Team 10 $40\":\n          - rowheader \"Team\"\n          - cell \"10\"\n          - cell \"$40\"\n        - row \"Org Unlimited $200\":\n          - rowheader \"Org\"\n          - cell \"Unlimited\"\n          - cell \"$200\"\n      - rowgroup:\n        - row \"Total 11+ $240\":\n          - rowheader \"Total\"\n          - cell \"11+\"\n          - cell \"$240\""
+        },
+        {
+          "label": "Wide example",
+          "snapshot": "- group \"Wide example\":\n  - region \"Huts\":\n    - table:\n      - rowgroup:\n        - row \"Hut Altitude Beds Stove Water Open from Open until Phone signal Nearest road Last checked\":\n          - columnheader \"Hut\"\n          - columnheader \"Altitude\"\n          - columnheader \"Beds\"\n          - columnheader \"Stove\"\n          - columnheader \"Water\"\n          - columnheader \"Open from\"\n          - columnheader \"Open until\"\n          - columnheader \"Phone signal\"\n          - columnheader \"Nearest road\"\n          - columnheader \"Last checked\"\n      - rowgroup:\n        - row \"Saddle 2,410 m 24 Wood Spring June 1 October 15 On the terrace 6.5 km September 3\":\n          - rowheader \"Saddle\"\n          - cell \"2,410 m\"\n          - cell \"24\"\n          - cell \"Wood\"\n          - cell \"Spring\"\n          - cell \"June 1\"\n          - cell \"October 15\"\n          - cell \"On the terrace\"\n          - cell \"6.5 km\"\n          - cell \"September 3\"\n        - row \"Lakeside 1,860 m 40 Gas Lake May 10 November 1 None 2.1 km September 9\":\n          - rowheader \"Lakeside\"\n          - cell \"1,860 m\"\n          - cell \"40\"\n          - cell \"Gas\"\n          - cell \"Lake\"\n          - cell \"May 10\"\n          - cell \"November 1\"\n          - cell \"None\"\n          - cell \"2.1 km\"\n          - cell \"September 9\""
         }
       ],
       "motion": []
@@ -753,12 +759,13 @@
         "dark": []
       },
       "keyboard": [
-        "button \"Save\""
+        "button \"Save\"",
+        "button \"Share\""
       ],
       "tree": [
         {
           "label": "Tooltip example",
-          "snapshot": "- group \"Tooltip example\":\n  - button \"Save\""
+          "snapshot": "- group \"Tooltip example\":\n  - button \"Save\"\n  - button \"Share\""
         }
       ],
       "motion": []

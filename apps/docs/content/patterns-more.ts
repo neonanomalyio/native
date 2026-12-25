@@ -285,13 +285,14 @@ export const morePatterns: Pattern[] = [
     title: "Tooltip",
     element: "popover=\"hint\"",
     summary: "A short hint that appears on hover or focus, with no script.",
-    html: `<button type="button" interestfor="save-tip" aria-describedby="save-tip">
-  Save
-</button>
-<div id="save-tip" popover="hint">Saves a copy to your drafts.</div>`,
+    html: `<button type="button" interestfor="save-tip" aria-describedby="save-tip">Save</button>
+<button type="button" interestfor="share-tip" aria-describedby="share-tip">Share</button>
+<div id="save-tip" popover="hint">Saves a copy to your drafts.</div>
+<div id="share-tip" popover="hint">Anyone with the link can view.</div>`,
     free: [
       "interestfor opens the hint on hover, keyboard focus, or a long press on touch, and closes it when interest moves away.",
       "Hint popovers don't close other open popovers, like menus.",
+      "Once one tooltip is open, the next one shows without a wait.",
     ],
     add: [
       "aria-describedby pointing at the hint, so its text is read in every browser.",

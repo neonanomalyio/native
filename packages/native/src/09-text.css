@@ -217,6 +217,20 @@
     color: var(--fg);
     border-block-end-color: var(--fg);
   }
+  /* That underline is one line that slides to the selected tab. Without anchor positioning, it jumps. */
+  @supports (anchor-scope: --x) {
+    [role~="tablist"] { position: relative; anchor-scope: --native-tab; }
+    button[role~="tab"][aria-selected="true"] { anchor-name: --native-tab; border-block-end-color: transparent; }
+    [role~="tablist"]::before {
+      content: "";
+      position: absolute;
+      position-anchor: --native-tab;
+      inset: calc(anchor(bottom) - 2px) anchor(right) auto anchor(left);
+      block-size: 2px;
+      background: var(--fg);
+      transition: left calc(var(--duration) * 1.5) var(--ease-out), right calc(var(--duration) * 1.5) var(--ease-out);
+    }
+  }
   [role~="tabpanel"] > :first-child { margin-block-start: 0; }
   [role~="tabpanel"] > :last-child { margin-block-end: 0; }
 }
@@ -250,6 +264,7 @@
     button[role~="tab"] { border-block-end-color: Canvas; }
     [data-layout~="tabs"] > details[open] > summary,
     button[role~="tab"][aria-selected="true"] { border-block-end-color: Highlight; }
+    :is([data-layout~="tabs"], [role~="tablist"])::before { content: none; }
     [role~="option"][aria-selected="true"] {
       forced-color-adjust: none;
       background: SelectedItem;
