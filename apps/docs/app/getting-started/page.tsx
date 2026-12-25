@@ -65,7 +65,7 @@ export default function GettingStarted() {
       <p>Install it from npm:</p>
       <Command label="install">npm install @neonanomaly/native</Command>
       <p>Then import it once, in your root layout or entry file:</p>
-      <Code>{`import "@neonanomaly/native";`}</Code>
+      <Code label="import line">{`import "@neonanomaly/native";`}</Code>
       <p>No build step? Link it from a CDN instead. This is a whole page:</p>
       <Code>{page}</Code>
 

@@ -59,7 +59,7 @@ function AddOn({ name }: { name: string }) {
       </p>
       <Code>{`import "@neonanomaly/native";\nimport "@neonanomaly/native/${name}.css";`}</Code>
       <p>Or link it with no install:</p>
-      <Code>{`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/${name}.css">`}</Code>
+      <Code label="link tag">{`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neonanomaly/native@0/dist/${name}.css">`}</Code>
     </section>
   );
 }

@@ -45,7 +45,7 @@ export default function Design() {
         Then mention it in the file your agent reads first, such as <code>AGENTS.md</code> or{" "}
         <code>CLAUDE.md</code>:
       </p>
-      <Code>Read DESIGN.md before you write any HTML.</Code>
+      <Code label="prompt">Read DESIGN.md before you write any HTML.</Code>
 
       <h2 id="check">Check the result</h2>
       <p>
