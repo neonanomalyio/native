@@ -100,6 +100,7 @@ const basePatterns: Pattern[] = [
     free: [
       "The dialog role and modal state are exposed to assistive tech.",
       "Everything behind the dialog becomes inert, so Tab can't leave it and screen readers can't wander out.",
+      "The page behind it doesn't scroll, and doesn't shift when its scrollbar goes away.",
       "Escape closes it. With closedby=\"any\", a click on the backdrop does too.",
       "Focus moves into the dialog on open and returns to the button that opened it on close.",
       "It renders in the top layer, so no z-index fights.",
